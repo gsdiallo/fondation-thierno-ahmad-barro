@@ -7,7 +7,7 @@
   "use strict";
 
   var header = document.querySelector(".site-header");
-  var nav = document.querySelector(".nav");
+  var nav = document.querySelector(".site-header .nav, .nav");
   var slot = document.querySelector(".site-header .nav-slot");
   if (!header || !nav) return;
 
@@ -28,8 +28,38 @@
   /* Le menu est positionné par la feuille de style (bord droit du logo + 120 px).
      On n'écrit plus --nav-x : cette variable forçait le menu sur le slot et le
      collait au logo. On garde la largeur des actions pour le reste du site. */
+  /* Le menu occupe la colonne libre de la barre creme, entre le logo et les
+     boutons (Rechercher, langues, Soutenir) : meme haut que la barre du logo,
+     meme hauteur, donc il se pose DANS la barre et plus sous le bandeau. */
   function positionNav() {
     var acts = header.querySelector(".header__actions");
+    var bar = header.querySelector(".header__inner") || header.querySelector(".shell");
+    if (!nav || !bar) return;
+
+    if (mqMobile.matches) {
+      ["top", "left", "width", "height", "right"].forEach(function (k) { nav.style.removeProperty(k); });
+      return;
+    }
+
+    var r = bar.getBoundingClientRect();
+    if (!r.height) return;
+    var brand = header.querySelector(".brand");
+    var debut = brand ? brand.getBoundingClientRect().right + 26 : r.left + 24;
+    var fin = acts ? acts.getBoundingClientRect().left - 24 : r.right - 24;
+    if (fin - debut < 320) return;
+
+    var g = nav.style;
+    g.setProperty("top", Math.round(r.top) + "px", "important");
+    g.setProperty("height", Math.round(r.height) + "px", "important");
+    g.setProperty("left", Math.round(debut) + "px", "important");
+    g.setProperty("width", Math.round(fin - debut) + "px", "important");
+    g.setProperty("right", "auto", "important");
+    g.setProperty("transform", "none", "important");
+    g.setProperty("translate", "none", "important");
+    g.setProperty("z-index", "900", "important");
+    g.setProperty("pointer-events", "auto", "important");
+    g.setProperty("background", "transparent", "important");
+
     if (acts) {
       var ar = acts.getBoundingClientRect();
       if (ar.width) root.style.setProperty("--actions-w", px(ar.width));
@@ -51,10 +81,10 @@
     var link = openLinkOf(item);
     if (!panel || !link) return;
     var margin = 16;
-    var groupe = nav.querySelector(".nav__list--main") || nav.querySelector(".nav__list") || nav.querySelector(".nav__item") || nav;
 
     /* --- reprise a zero : aucune valeur d'une ouverture precedente --- */
     panel.style.setProperty("left", "", "important");
+    panel.style.setProperty("top", "", "important");
     panel.style.setProperty("--panel-y", "", "important");
     panel.style.setProperty("--panel-shift", "0px");
 
@@ -69,23 +99,13 @@
     if (finalLeft < margin) finalLeft = margin;
     panel.style.setProperty("left", finalLeft + "px", "important");
 
-    /* --- vertical : le haut du panneau = le bas du groupe d'onglets ---
-       En position fixe, il se pose en coordonnees fenetre (--panel-y lu par la
-       feuille de style). Si un parent transforme fait de l'onglet son repere
-       (Safari), le haut devient relatif a l'onglet : on mesure, on releve,
-       puis on fige (data-placed) pour sortir de la boucle. */
-    var basGroupe = groupe.getBoundingClientRect().bottom;
-    document.documentElement.style.setProperty("--panel-y", Math.round(basGroupe) + "px");
-    /* Le haut pose par la feuille donnait-il deja le bon resultat ? Si oui, ne
-       rien ajouter. Sinon (repere transforme par un ancetre), on releve. */
-    if (panel.getAttribute("data-placed") === "1") return;
-    panel.setAttribute("data-placed", "1");
-    var dedans = item.getBoundingClientRect().top + nav.getBoundingClientRect().top;
-    if (dedans - basGroupe > 8) panel.style.setProperty("--panel-y", Math.round(dedans) + "px", "important");
-    /* le panneau change de place : etat ouvert (mise en page des grilles) remis
-       a jour tout de suite et au tour suivant */
-    panel.offsetWidth;
-    setTimeout(function () { positionPanel(item); }, 50);
+    /* --- vertical : le panneau s'ouvre sous la barre creme, sous SON onglet ---
+       Position posee en pixels, en coordonnees fenetre (panneau en position
+       fixed). On ne se repere plus sur le bas d'un groupe d'onglets mesure au
+       fil de la page : c'est ce calcul qui renvoyait les panneaux en bas. */
+    var barre = header.querySelector(".header__inner") || header.querySelector(".shell");
+    var bas = (barre ? barre.getBoundingClientRect().bottom : tabRect.bottom) + 8;
+    panel.style.setProperty("top", Math.round(bas) + "px", "important");
   }
 
   /* ------------------------------------------------------ ouverture/fermeture */

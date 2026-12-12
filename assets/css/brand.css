@@ -326,44 +326,53 @@ html body > .site-header .header__search {
 }
 html body > .site-header .header__search input { color: var(--ink, #123a3a) !important; }
 html body > .site-header .header__search svg { color: var(--muted, #5b6b6f) !important; }
+/* Fr / En / Ar : trois pastilles cote a cote dans une seule capsule */
 html body > .site-header .lang-switch {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  gap: 2px !important;
+  padding: 2px !important;
+  min-width: 104px !important;
+  width: 104px !important;
+  height: auto !important;
+  white-space: nowrap !important;
   background: transparent !important;
   border: 1px solid var(--line, rgba(22, 71, 74, .18)) !important;
+  border-radius: 999px !important;
   color: var(--ink, #123a3a) !important;
 }
-html body > .site-header .lang-switch a { color: var(--ink-soft, #16474a) !important; }
+html body > .site-header .lang-switch a {
+  flex: 1 1 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 24px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  text-decoration: none !important;
+  border-radius: 999px !important;
+  color: var(--ink-soft, #16474a) !important;
+}
 html body > .site-header .lang-switch .is-active,
 html body > .site-header .lang-switch [aria-pressed="true"] { background: var(--ink, #123a3a) !important; color: #ffffff !important; }
 html body > .site-header .menu-toggle { color: var(--ink, #123a3a) !important; border-color: var(--line, rgba(22, 71, 74, .2)) !important; background: transparent !important; }
 
-/* ---- menu principal + sous-menus : position d'origine sous la barre ---- */
-/* Le menu reste colle a la bande creme en permanence : dans sa colonne a cote
-   du logo, et juste sous le bandeau. Il ne doit plus etre recalcule a part. */
-/* --nav-y vaut deja 102 px : le haut du bandeau (bandeau d'infos + barre du
-   logo) mesure en direct. On l'utilise tel quel, sans ajouter --header-h. */
+/* ---- menu principal : DANS la barre creme ------------------------------
+   Un seul emplacement : le menu est fixe, et sa place (haut de la barre du
+   logo, colonne libre entre le logo et les boutons) est posee en pixels par
+   header.js, qui mesure le bandeau. Aucune regle ne calcule plus de `top`
+   ici : c'est justement ce qui chassait le menu hors de la barre. */
 html body > #site-nav.nav {
   position: fixed !important;
-  top: var(--nav-y, 102px) !important;
   bottom: auto !important;
-  left: auto !important;              /* la colonne du menu : centrage propre au bandeau */
+  justify-content: center !important;
+  align-items: center !important;
   transform: none !important;
-}
-/* Quatre regles plus anciennes redonnent un `top` calcule (lignes 197, 226, 532,
-   564 de ce fichier). On les neutralise : un seul emplacement, --nav-y. */
-html body > #site-nav.nav,
-html body > .site-header > #site-nav.nav {
-  top: var(--nav-y, 102px) !important;
-  bottom: auto !important;
-}
-
-/* Le menu occupe la colonne libre entre le logo et les actions, dans la barre
-   du logo : ses onglets restent a l'interieur et ne debordent plus du bandeau. */
-@media (min-width: 861px) {
-  html body > #site-nav.nav {
-    left: calc(50% + 176px - (100vw - 150px) / 2) !important;
-    width: calc(100vw - 150px - 352px) !important;
-    justify-content: center !important;
-  }
+  translate: none !important;
+  background: transparent !important;
 }
 @media (min-width: 861px) {
   html body > nav.site-nav,
@@ -562,26 +571,21 @@ html body > #site-nav.nav { z-index: 130 !important; }
   html body > nav.site-nav .nav__item,
   html body > .site-header .site-nav .nav__item { position: static !important; }
 
-  /* le panneau s'ouvre juste sous le menu pose par header.js (--nav-y + 40 px) */
+  /* le panneau s'ouvre juste sous SON onglet : haut et gauche sont poses en
+     pixels par header.js (bas de la barre creme, bord gauche de l'onglet). */
   html body > .site-header .site-nav.nav .nav__panel,
   html body > #site-nav.nav .nav__panel {
     position: fixed !important;
     transform: none !important;           /* neutralise les anciens centrages */
-    /* haut du panneau : le bas du groupe d'onglets, pose par header.js
-       (--panel-y). A defaut, le bas du menu (--nav-y + 40 px). */
-    top: var(--panel-y, calc(var(--nav-y, 102px) + 40px)) !important;
     left: auto !important; right: auto !important;
     margin-top: 0 !important;             /* plus de marge heritee (-6 px) */
-    max-height: calc(100vh - var(--nav-y, 102px) - 96px) !important;
+    /* le panneau demarre a 124 px : il garde 120 px sous lui, et defile
+       plutot que de sortir de l'ecran sur les grands menus (Programmes) */
+    max-height: calc(100vh - 244px) !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
     z-index: 125 !important;
   }
-  /* 1er onglet : saut de 1 · 2e : saut de 2,75 · 3e : saut de 4,5 */
-  html body > nav.site-nav .nav__item:nth-of-type(1) .nav__panel { left: calc(50% - 4px) !important; }
-  html body > nav.site-nav .nav__item:nth-of-type(2) .nav__panel { left: calc(50% + calc(2.75 * var(--nav-gap, 105px)) + 2px) !important; }
-  html body > nav.site-nav .nav__item:nth-of-type(3) .nav__panel,
-  html body > nav.site-nav .nav__item:nth-of-type(4) .nav__panel,
-  html body > nav.site-nav .nav__item:nth-of-type(5) .nav__panel,
-  html body > nav.site-nav .nav__item:nth-of-type(n+3) .nav__panel { left: auto !important; right: 16px !important; }
 }
 
 @media (min-width: 861px) {
