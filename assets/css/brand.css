@@ -659,7 +659,9 @@ html body > .site-header .site-nav.nav {
   margin: 0 !important;
   padding: 0 !important;
   transform: none !important;
-  translate: 0 var(--nav-y, 102px) !important;
+  /* place en pixels par header.js : pas de translate ici, il ferait
+     decaler le menu depuis le haut de la fenetre (il passait hors ecran) */
+  translate: none !important;
   align-items: center !important;
   justify-content: center !important;
   gap: 0 !important;
@@ -820,20 +822,19 @@ html body > #site-nav.nav .nav__panel .nav__col > .nav__list { margin-block-star
 }
 
 /* ==========================================================================
-   Menu principal : onglets lisibles sur le bandeau sombre.
-   Le menu est pose sur la bande teal de l'en-tete fixe (pas sur la barre
-   creme) : les onglets prennent la couleur creme de la maquette de reference
-   et la chevron passe en ochre. Le !important est indispensable : deux regles
-   plus haut (lignes 306 et 378) imposent la couleur sombre pour l'ancienne
-   place du menu dans la barre creme. Ces regles-ci sont les dernieres de la
-   feuille et l'emportent.
+   Menu principal : onglets sur la barre creme.
+   Le menu occupe la colonne libre de la bande creme (header.js pose sa
+   place) : les onglets sont teal, la chevron ochre, et l'onglet survole ou
+   ouvert s'eclaircit en ochre fonce avec son soulignement. Les regles
+   visant l'ancienne bande teal (couleur creme #f4efe3) sont remplacees.
    ========================================================================== */
-html body > nav.site-nav .nav__item > .nav__link { color: #f4efe3 !important; }
-html body > nav.site-nav .nav__item > .nav__link:visited { color: #f4efe3 !important; }
-html body > nav.site-nav .nav__item > .nav__link::after { background: #e2b46f !important; }
+html body > nav.site-nav .nav__item > .nav__link { color: #123a3a !important; }
+html body > nav.site-nav .nav__item > .nav__link:visited { color: #123a3a !important; }
+html body > nav.site-nav .nav__item > .nav__link::after { background: #b97a3d !important; }
 html body > nav.site-nav .nav__item > .nav__link svg,
-html body > nav.site-nav .nav__item > .nav__link svg path { stroke: #e2b46f !important; }
+html body > nav.site-nav .nav__item > .nav__link svg path { stroke: #b97a3d !important; }
 html body > nav.site-nav .nav__item > .nav__link:hover,
-html body > nav.site-nav .nav__item > .nav__link:focus-visible { color: #ffffff !important; }
+html body > nav.site-nav .nav__item > .nav__link:focus-visible,
+html body > nav.site-nav .nav__item.is-open > .nav__link { color: #8a5524 !important; }
 html body > nav.site-nav .nav__item.is-current > .nav__link,
-html body > nav.site-nav .nav__item > .nav__link[aria-current="page"] { color: #f2c98e !important; }
+html body > nav.site-nav .nav__item > .nav__link[aria-current="page"] { color: #8a5524 !important; }
