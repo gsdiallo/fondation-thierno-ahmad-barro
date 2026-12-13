@@ -196,12 +196,23 @@ body.nav-open .site-header .menu-toggle .icon-close { display: block; }
 
 /* ============================================================== 2. MENU */
 .site-nav {
-  position: fixed;
-  top: var(--nav-y, 12px);   /* pose par header.js : bas du bandeau, et il ne bouge plus au defilement */
-  left: var(--nav-x, 430px);
+  /* POSITIONNEMENT PAR LE NAVIGATEUR, PLUS PAR CALCUL :
+     le menu est absolu dans la barre creme (header__inner est en
+     position: relative) et se cale a DROITE de cette barre. Il ne peut donc
+     jamais chevaucher le nom : l'espace libre est celui qui reste a droite
+     de la marque et a gauche des boutons. Aucune valeur `left` en pixels.
+     Pour le placer APRES la marque plutot que sur le bord de la barre, ajoutez
+     `margin-left: 26px` a la marque du titre (brand) dans brand.css. */
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  left: auto;
   height: 40px;
   display: flex;
   align-items: center;
+  justify-content: flex-end;
+  max-width: calc(100% - 300px);   /* jamais par-dessus le nom */
   gap: 4px;
   z-index: 520;
   font-family: var(--sans);

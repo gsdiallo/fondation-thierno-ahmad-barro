@@ -287,8 +287,10 @@ html body > .site-header .topbar__social svg { width: 15px; height: 15px; }
   html body > .site-header .topbar__contact a span { font-size: 9.5px; letter-spacing: 0; }
 }
 
-/* le menu se place sous le bandeau (46 px calculÃ© pour un bandeau de 64 px seulement) */
-html body > nav.site-nav { top: calc(46px + var(--topbar-h, 34px)) !important; }
+/* Le menu occupe toute la hauteur de la bande creme (au-dessus de 861 px) :
+   son haut et sa hauteur sont poses par header.js, sur la barre elle-meme.
+   L'ancien decalage fixe (haut du bandeau + 46 px) le faisait chevaucher le
+   contenu de la page. */
 /* ==========================================================================
    Bandeau final : bande crÃ¨me (logo, menu, recherche, soutien)
    + bande de contact vert foncÃ© au-dessus, filet cuivre entre les deux
@@ -574,6 +576,9 @@ html body > .site-header .brand__text { gap: 0 !important; }
 }
 
 /* --- derniÃ¨re passe : bloc logo centrÃ©, trois lignes contenues, barre calculÃ©e --- */
+/* ancre du menu : le menu principal est absolu DANS cette barre et se cale a
+   ses bords droits, sans aucune coordonnee calculee en pixels */
+html body > .site-header .header__inner { position: relative !important; }
 html body > .site-header { --header-h: 78px !important; }
 html body > .site-header > .shell,
 html body > .site-header .header__inner { height: 78px !important; min-height: 78px !important; flex: 0 0 78px !important; }
@@ -909,6 +914,7 @@ html body > #site-nav.nav .nav__list { display: flex !important; justify-content
   html body > #site-nav.nav .nav__item { flex: 0 0 auto !important; }
 }
 html body > #site-nav.nav > .shell > .nav__list { justify-content: center !important; }
+html body > #site-nav.nav > .shell > .nav__list, html body > #site-nav.nav > .nav__list { padding-left: 0 !important; padding-right: 0 !important; margin: 0 auto !important; }
 html body > #site-nav.nav .nav__item {
   position: static !important;     /* un parent positionne deviendrait le repere du panneau fixe */
   top: auto !important; left: auto !important;
@@ -1432,4 +1438,102 @@ footer.site-footer .footer__brand .brand__tag {
     white-space: normal !important;
     line-height: 1.15 !important;
   }
+}
+/* ==========================================================================
+Menu : densite adaptee a la place reelle (classe posee par header.js)
+`nav--serre` resserre les onglets ; `nav--dense` retire l'icone « + » des
+defilements de sous-menu et compacte encore, pour que les six onglets
+tiennent toujours entre le nom et les boutons de la barre.
+========================================================================== */
+html body > nav.site-nav.nav--serre .nav__link { padding: 0 9px !important; font-size: .8rem !important; }
+/* l'ecart de 28 px faisait deborder 16 px d'onglets hors de la boite du menu
+   (leurs largeurs reelles tiennent dans 655 px) : 24 px les remet dedans */
+html body > nav.site-nav.nav--serre .nav__item { margin-right: 0 !important; }
+html body > nav.site-nav.nav--dense .nav__link { padding: 0 4px !important; font-size: .7rem !important; letter-spacing: -.02em !important; }
+/* `::after` est le trait ocre d'activite : on ne touche qu'au chevron */
+html body > nav.site-nav.nav--dense .nav__link .chev { display: none !important; }
+
+/* ==========================================================================
+   MENU PRINCIPAL : PLACE PAR LE NAVIGATEUR, PAS PAR CALCUL
+   Le menu est absolu dans la barre creme (header__inner : position relative)
+   et se cale sur son bord droit, juste a gauche des boutons. Le navigateur
+   repartit l'espace restant ; aucune coordonnee n'est calculee en pixels,
+   donc le menu ne peut jamais recouvrir le nom, a aucune largeur.
+   La police des onglets est ensuite reduite par header.js (mesure reelle)
+   jusqu'a ce que les six rubriques tiennent : elles restent toutes visibles.
+   ========================================================================== */
+@media (min-width: 861px) {
+  html body > nav.site-nav {
+    position: absolute !important;
+    top: 50% !important;
+    right: 0 !important;
+    left: auto !important;
+    bottom: auto !important;
+    margin: 0 !important;
+    transform: translateY(-50%) !important;
+    height: 40px !important;
+    width: auto !important;
+    max-width: calc(100% - 320px) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex-wrap: nowrap !important;
+    gap: var(--nav-gap, 12px) !important;
+    background: transparent !important;
+    z-index: 900 !important;
+    pointer-events: auto !important;
+  }
+  /* onglets : ils ne se replient jamais, ils se resserrent */
+  html body > nav.site-nav > .nav__item {
+    display: inline-flex !important;
+    align-items: center !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+  }
+  /* la police vient de header.js (--nav-fs, pose par mesure) */
+  html body > nav.site-nav .nav__link {
+    padding: 0 9px !important;
+    font-size: var(--nav-fs, .84rem) !important;
+    letter-spacing: -.005em !important;
+    white-space: nowrap !important;
+  }
+  /* sous ~1180 px le chevron n'apporte rien et coute 12 px par onglet */
+  @media (max-width: 1180px) {
+    html body > nav.site-nav .nav__link .chev { display: none !important; }
+    html body > nav.site-nav .nav__link { padding: 0 7px !important; }
+  }
+}
+/* ==========================================================================
+   MENU DANS SA CASE : HEADER.JS LE DEPLACE DANS `div.nav-slot`
+   Une fois dans la barre, le menu n'est plus un element flottant : il occupe
+   la case libre entre la marque et les boutons et le navigateur repartit
+   l'espace seul. Plus aucune coordonnee en pixels a calculer, donc plus aucun
+   risque de chevauchement avec le nom, a aucune largeur.
+   ========================================================================== */
+html body > .site-header .header__inner > .nav-slot { display: contents !important; }
+html body .header__inner > .nav-slot > nav.site-nav.nav--in-slot {
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  left: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  translate: none !important;
+  float: none !important;
+  flex: 1 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 78px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 18px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  flex-wrap: nowrap !important;
+  gap: var(--nav-gap, 12px) !important;
+  background: transparent !important;
+  z-index: 5 !important;
+  overflow: visible !important;
 }
