@@ -1135,7 +1135,7 @@ html body > nav.site-nav .nav__panel .nav__col + .nav__col { margin-top: 0; }
   html body > nav.site-nav {
     position: absolute !important;
     top: 38px !important;
-    right: calc(var(--actions-w, 316px) + 20px + 12px) !important;
+    right: calc(var(--actions-w, 316px) + 28px + 28px) !important;
     left: auto !important;
     bottom: auto !important;
     height: 78px !important;

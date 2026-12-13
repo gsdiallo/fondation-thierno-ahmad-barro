@@ -909,14 +909,14 @@ html body > #site-nav.nav {
   /* Il s'arrete au bord GAUCHE du groupe Rechercher / langues / Soutenir,
      dont la largeur reelle est publiee par header.js dans --actions-w.
      Valeur de repli 300 px si le script n'a pas encore tourne. */
-  right: calc(var(--actions-w, 300px) + 12px) !important;
+  right: calc(var(--actions-w, 300px) + 20px + 28px) !important;
   bottom: auto !important;
   left: auto !important;
   width: auto !important;
   /* `right` decale la boite MAIS le menu garde sa largeur naturelle : un
      `max-width` demesure le laissait deborder par la gauche. On cale donc la
      largeur maximale sur la place reelle apres 366 px de marque. */
-  max-width: calc(100vw - 366px - var(--actions-w, 300px) - 20px) !important;
+  max-width: calc(100vw - 366px - var(--actions-w, 300px) - 20px - 24px) !important;
   max-height: none !important;
   height: 78px !important;
   min-height: 0 !important;
@@ -1564,4 +1564,38 @@ footer.site-footer .footer__brand .brand__tag {
     html body > nav.site-nav .nav__link { padding: 0 5px !important; font-size: .8rem !important; }
     html body > nav.site-nav { gap: 3px !important; }
   }
+}
+
+/* ============================================================
+   PIED DE PAGE — GRILLE DES COLONNES
+   Le pied herite de `grid-template-columns: 1fr 1fr` de la regle
+   mobile de styles.css (max-width: 1024px), ce qui cassait les
+   libelles (« Qui sommes-, nous »). Ici les colonnes de liens
+   prennent la largeur de leur texte, la marque recoit le reste.
+   ============================================================ */
+@media (min-width: 1025px) {
+  html body footer.site-footer .footer__top {
+    grid-template-columns: minmax(0, 1fr) max-content max-content max-content !important;
+    column-gap: clamp(36px, 4.5vw, 72px) !important;
+    align-items: start !important;
+  }
+  html body footer.site-footer .footer__top > div:not(.footer__brand) { min-width: 0 !important; }
+  html body footer.site-footer .footer__top > div:not(.footer__brand) a,
+  html body footer.site-footer .footer__top > div:not(.footer__brand) h4 { white-space: nowrap !important; }
+  html body footer.site-footer .footer__brand { padding-right: 32px !important; min-width: 0 !important; }
+  /* la marque se pose sur une ligne : embleme (184 px) + filet + nom sur une seule ligne */
+  html body footer.site-footer .footer__brand .brand { flex-wrap: nowrap !important; align-items: center !important; max-width: 100% !important; }
+  html body footer.site-footer .footer__brand .brand__mark,
+  html body footer.site-footer .footer__brand .footer__mark { width: 112px !important; height: auto !important; flex: none !important; }
+  html body footer.site-footer .footer__brand .brand__text { flex: 1 1 auto !important; min-width: 0 !important; }
+  html body footer.site-footer .footer__brand .brand__name { white-space: nowrap !important; font-size: 17px !important; letter-spacing: 0 !important; }
+}
+
+@media (min-width: 861px) and (max-width: 1024px) {
+  html body footer.site-footer .footer__top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    column-gap: 40px !important;
+    row-gap: 40px !important;
+  }
+  html body footer.site-footer .footer__brand { grid-column: 1 / -1 !important; padding-right: 0 !important; }
 }
