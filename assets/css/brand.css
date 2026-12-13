@@ -1,9 +1,9 @@
 
 /* ==========================================================================
-   Bandeau — logo  (feuille dédiée, chargée en dernier)
+   Bandeau â€” logo  (feuille dÃ©diÃ©e, chargÃ©e en dernier)
    ========================================================================== */
 html body > .site-header .brand {
-  position: static !important;          /* la règle héritée le posait contre le bord haut */
+  position: static !important;          /* la rÃ¨gle hÃ©ritÃ©e le posait contre le bord haut */
   transform: none !important;
   display: flex !important;
   align-items: center !important;
@@ -15,7 +15,7 @@ html body > .site-header .brand {
   text-decoration: none !important;
 }
 
-/* médaillon : anneau cuivré très discret, fond papier, ombre courte */
+/* mÃ©daillon : anneau cuivrÃ© trÃ¨s discret, fond papier, ombre courte */
 html body > .site-header .brand__mark {
   display: grid !important;
   place-items: center !important;
@@ -87,7 +87,7 @@ html body > .site-header .brand__tag::before {
   background: var(--ochre);
 }
 
-/* moins d'espace : le menu revient à sa place */
+/* moins d'espace : le menu revient Ã  sa place */
 @media (min-width: 861px) {
   html body > .site-header .shell {
     grid-template-columns: 246px 84px minmax(0, 1fr) auto !important;
@@ -107,13 +107,78 @@ html body > .site-header .brand__tag::before {
   html body > .site-header .brand__text { display: flex !important; }
 }
 
-/* bandeau replié : le médaillon reste net sur fond papier */
+/* bandeau repliÃ© : le mÃ©daillon reste net sur fond papier */
 html body > .site-header.is-scrolled .brand__mark { background: var(--paper) !important; }
+
+/* bloc marque : le nom tient dans la barre crÃ¨me de 64 px, sans debordement
+   sous la barre (ancienne 3e ligne). La mention Â« reconnue d'utilite
+   publique Â» reste dans le pied de page, la page d'accueil et la page a
+   propos : elle est retiree de l'en-tete pour laisser la marque respirer. */
+html body > .site-header .brand__tag,
+html body > .site-header .brand .brand__tag,
+html body > .site-header .brand__text .brand__tag { display: none !important; }
+html body > .site-header .brand__name { line-height: 1.12 !important; }
+html body > .site-header .brand { align-items: center !important; }
+
+/* medaillon 3D de l'en-tete : pose sur une pastille creme, comme un sceau */
+html body > .site-header .brand__mark {
+  background: #f7f3ea !important;
+  border-radius: 50% !important;
+}
+html body > .site-header .brand__mark img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+
+/* pied de page : la meme marque que l'en-tete (medaillon, barre, nom,
+   mention), en version large. Rien n'est pose sur une plaque : elle se
+   dessine directement sur le teal. */
+footer.site-footer .footer__brand {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+}
+footer.site-footer .footer__brand .brand {
+  background: transparent !important;
+}
+footer.site-footer .brand__lock {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+footer.site-footer .footer__mark {
+  display: block;
+  width: 150px;
+  height: auto;
+  flex: none;
+}
+footer.site-footer .brand__rule {
+  background: #6bbf95;
+}
+footer.site-footer .brand__name {
+  font-size: 21px;
+  color: #f3ecdc !important;
+}
+footer.site-footer .brand__tag {
+  font-size: 12px;
+  color: #d9ebdf !important;
+  background: #1b5a47 !important;
+  border-color: #6bbf95 !important;
+}
+@media (max-width: 640px) {
+  footer.site-footer .footer__mark { width: 112px; }
+  footer.site-footer .brand__lock { gap: 12px; }
+  footer.site-footer .brand__name { font-size: 16px; letter-spacing: .04em; }
+  footer.site-footer .brand__tag { font-size: 10.5px; }
+}
+}
 
 /* ==========================================================================
    Bande de contact (au-dessus du menu)
    ========================================================================== */
-/* le bandeau est en flex : sans direction, bande et barre se posent côte à côte */
+/* le bandeau est en flex : sans direction, bande et barre se posent cÃ´te Ã  cÃ´te */
 html body > .site-header { --topbar-h: 34px; height: calc(64px + var(--topbar-h)) !important; flex-direction: column !important; flex-wrap: nowrap !important; align-items: stretch !important; }
 html body > .site-header > .topbar { flex: 0 0 var(--topbar-h) !important; }
 html body > .site-header > .shell { flex: 1 1 auto !important; width: 100% !important; }
@@ -190,8 +255,8 @@ html body > .site-header .topbar__social a:focus-visible {
 }
 html body > .site-header .topbar__social svg { width: 15px; height: 15px; }
 
-/* la langue quitte les actions du bandeau : elle est déjà dans la bande de contact */
-/* (le switch existant reste en place ; on ne le replie qu'en dessous de 1180 px via sa règle) */
+/* la langue quitte les actions du bandeau : elle est dÃ©jÃ  dans la bande de contact */
+/* (le switch existant reste en place ; on ne le replie qu'en dessous de 1180 px via sa rÃ¨gle) */
 
 /* le menu se recale sous la bande */
 /* (position du menu : bloc unique en fin de feuille) */
@@ -203,7 +268,7 @@ html body > .site-header .topbar__social svg { width: 15px; height: 15px; }
   html body > .site-header .topbar__contact li:nth-child(2),
   html body > .site-header .topbar__follow { display: none; }
   html body > .site-header .topbar__social { gap: 6px; }
-  /* le burger reste dans la barre, sous la bande (il était posé en fixed à 12 px du haut) */
+  /* le burger reste dans la barre, sous la bande (il Ã©tait posÃ© en fixed Ã  12 px du haut) */
   html body > .site-header .header__actions .menu-toggle {
     top: calc(var(--topbar-h) + 10px) !important;
   }
@@ -222,13 +287,11 @@ html body > .site-header .topbar__social svg { width: 15px; height: 15px; }
   html body > .site-header .topbar__contact a span { font-size: 9.5px; letter-spacing: 0; }
 }
 
-/* le menu se place sous le bandeau (46 px calculé pour un bandeau de 64 px seulement) */
+/* le menu se place sous le bandeau (46 px calculÃ© pour un bandeau de 64 px seulement) */
 html body > nav.site-nav { top: calc(46px + var(--topbar-h, 34px)) !important; }
-@media (max-width: 860px) { html body > nav.site-nav { top: calc(12px + var(--topbar-h, 32px)) !important; } }
-
 /* ==========================================================================
-   Bandeau final : bande crème (logo, menu, recherche, soutien)
-   + bande de contact vert foncé au-dessus, filet cuivre entre les deux
+   Bandeau final : bande crÃ¨me (logo, menu, recherche, soutien)
+   + bande de contact vert foncÃ© au-dessus, filet cuivre entre les deux
    ========================================================================== */
 html body > .site-header {
   --topbar-h: 38px !important;
@@ -257,7 +320,7 @@ html body > .site-header .topbar__contact a { height: var(--topbar-h); }
 html body > .site-header .topbar__social a:hover,
 html body > .site-header .topbar__social a:focus-visible { color: #123a3a; background: #e6c091; }
 
-/* ---- barre principale (crème) ---- */
+/* ---- barre principale (crÃ¨me) ---- */
 html body > .site-header > .shell,
 html body > .site-header .header__inner {
   background: transparent !important;
@@ -271,7 +334,7 @@ html body > .site-header > .shell {
   align-items: center !important;
 }
 
-/* ---- logo : emblème de charte, posé sur la bande (aucun médaillon) ---- */
+/* ---- logo : emblÃ¨me de charte, posÃ© sur la bande (aucun mÃ©daillon) ---- */
 html body > .site-header,
 html body > .site-header .brand {
   color: var(--ink, #123a3a) !important;
@@ -302,7 +365,7 @@ html body > .site-header .brand__name small { color: var(--ink-soft, #16474a) !i
 html body > .site-header .brand__tag { color: var(--muted, #5b6b6f) !important; }
 html body > .site-header .brand__tag::before { background: var(--ochre, #b97a3d) !important; width: 46px; }
 
-/* ---- menu : texte sombre, centré verticalement ---- */
+/* ---- menu : texte sombre, centrÃ© verticalement ---- */
 html body > .site-header .site-nav .nav__link { color: var(--ink, #123a3a); }
 html body > .site-header .site-nav .nav__link:hover,
 html body > .site-header .site-nav .nav__link:focus-visible,
@@ -310,7 +373,7 @@ html body > .site-header .site-nav .nav__item.is-open > .nav__link { color: var(
 html body > .site-header .site-nav .nav__indicator,
 html body > .site-header .site-nav .nav__link::after { background: var(--ochre, #b97a3d) !important; }
 
-/* ---- actions : recherche, langue, soutien, centrées ---- */
+/* ---- actions : recherche, langue, soutien, centrÃ©es ---- */
 html body > .site-header .header__actions {
   position: relative !important;
   right: auto !important; top: auto !important;
@@ -365,6 +428,7 @@ html body > .site-header .menu-toggle { color: var(--ink, #123a3a) !important; b
    logo, colonne libre entre le logo et les boutons) est posee en pixels par
    header.js, qui mesure le bandeau. Aucune regle ne calcule plus de `top`
    ici : c'est justement ce qui chassait le menu hors de la barre. */
+
 html body > #site-nav.nav {
   position: fixed !important;
   bottom: auto !important;
@@ -402,7 +466,7 @@ html body > #site-nav.nav {
   html body > .site-header .brand__mark img { width: 40px !important; height: 40px !important; }
 }
 
-/* couleur crème réellement appliquée + hauteur utile de la barre */
+/* couleur crÃ¨me rÃ©ellement appliquÃ©e + hauteur utile de la barre */
 html body > .site-header,
 html body > .site-header:not(.is-scrolled),
 html body > .site-header.is-scrolled,
@@ -432,7 +496,7 @@ html body > .site-header .topbar { background: #123a3a !important; background-im
   html body > .site-header .brand__tag { margin-top: 4px !important; }
 }
 
-/* menu principal et sous-menus : ancres sous le bas réel du bandeau (bande + barre) */
+/* menu principal et sous-menus : ancres sous le bas rÃ©el du bandeau (bande + barre) */
 
 /* centrage vertical strict : logo, menu et bloc recherche sur l'axe de la barre */
 html body > .site-header > .shell { display: flex !important; }
@@ -448,9 +512,9 @@ html body > .site-header .brand__text { transform: none !important; }
   html body > .site-header > .shell .header__inner { height: 64px !important; }
 }
 
-/* menu principal dans la barre crème, centré avec le logo (structure GoHUB) */
+/* menu principal dans la barre crÃ¨me, centrÃ© avec le logo (structure GoHUB) */
 
-/* sous-menus : ancienne regle (bas de la barre creme) — RETIREE.
+/* sous-menus : ancienne regle (bas de la barre creme) â€” RETIREE.
    Le haut du panneau vient maintenant de --panel-y pose par header.js,
    dans le bloc "#site-nav" plus bas dans cette feuille. */
 
@@ -466,7 +530,7 @@ html body > .site-header .brand__tag {
 }
 html body > .site-header .brand__text { max-width: none !important; overflow: visible !important; }
 
-/* mobile : plus aucun fond sur l'emblème, bouton de menu toujours visible */
+/* mobile : plus aucun fond sur l'emblÃ¨me, bouton de menu toujours visible */
 @media (max-width: 860px) {
   html body > .site-header .brand .brand__mark,
   html body > .site-header .header__inner .brand .brand__mark,
@@ -509,7 +573,7 @@ html body > .site-header .brand__text { gap: 0 !important; }
   html body > .site-header .brand__tag { font-size: 7.5px !important; letter-spacing: .1em !important; }
 }
 
-/* --- dernière passe : bloc logo centré, trois lignes contenues, barre calculée --- */
+/* --- derniÃ¨re passe : bloc logo centrÃ©, trois lignes contenues, barre calculÃ©e --- */
 html body > .site-header { --header-h: 78px !important; }
 html body > .site-header > .shell,
 html body > .site-header .header__inner { height: 78px !important; min-height: 78px !important; flex: 0 0 78px !important; }
@@ -554,11 +618,21 @@ html body > .site-header .brand__tag::before { width: 92px !important; height: 2
   html body > .site-header .brand__tag::before { width: 64px !important; }
 }
 
+/* ---- logo 3D du bandeau : embleme rond, detoure proprement ---- */
+html body > .site-header .brand__mark {
+  overflow: visible !important;
+  background: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+html body > .site-header .brand__mark img { object-fit: contain !important; background: transparent !important; }
+html body > .site-header .brand { gap: 12px !important; }
+
 /* (position et hauteur du menu : bloc unique en fin de feuille) */
 
 /* ==========================================================================
-   Sous-menus : chacun s'ouvre sous SON onglet (CSS pur, mesuré en direct)
-   largeurs réelles : wide 900 · medium 700 · standard 640
+   Sous-menus : chacun s'ouvre sous SON onglet (CSS pur, mesurÃ© en direct)
+   largeurs rÃ©elles : wide 900 Â· medium 700 Â· standard 640
    ========================================================================== */
 /* le menu ouvert ne cede jamais devant le contenu de la page.
    Le bandeau garde son rang 800 (header-menu.css) : le menu, pose a sa
@@ -601,27 +675,122 @@ html body > .site-header .site-nav .nav__panel[data-panel="standard"] { width: 6
 html body > .site-header .site-nav .nav__panel[data-panel="medium"] { width: 700px !important; max-width: calc(100vw - 32px) !important; }
 
 /* largeurs : Programmes et La Fondation 640, Impact 560, Agir / Actualites 480 */
-html body > .site-header .site-nav .nav__item:nth-child(1) .nav__panel { width: 640px !important; }
-html body > .site-header .site-nav .nav__item:nth-child(2) .nav__panel { width: 640px !important; }
-html body > .site-header .site-nav .nav__item:nth-child(3) .nav__panel { width: 560px !important; }
-html body > .site-header .site-nav .nav__item:nth-child(4) .nav__panel { width: 480px !important; }
-html body > .site-header .site-nav .nav__item:nth-child(5) .nav__panel { width: 480px !important; }
+html body > .site-header .site-nav .nav__item:nth-child(1) .nav__panel { width: 900px !important; }
+html body > .site-header .site-nav .nav__item:nth-child(2) .nav__panel { width: 940px !important; }
+html body > .site-header .site-nav .nav__item:nth-child(3) .nav__panel { width: 860px !important; }
+html body > .site-header .site-nav .nav__item:nth-child(4) .nav__panel { width: 860px !important; }
+html body > .site-header .site-nav .nav__item:nth-child(5) .nav__panel { width: 820px !important; }
 
-/* largeur par rubrique, quelle que soit la structure du menu */
-html body .site-nav .nav__panel[aria-label="La Fondation"] { width: 640px !important; }
-html body .site-nav .nav__panel[aria-label="Programmes"] { width: 640px !important; }
-html body .site-nav .nav__panel[aria-label="Impact"] { width: 560px !important; }
-html body .site-nav .nav__panel[aria-label="Agir"] { width: 580px !important; }
-html body .site-nav .nav__panel[aria-label="Actualités"] { width: 520px !important; }
+/* largeur par rubrique, quelle que soit la structure du menu.
+   Demandes de l'utilisateur : panneaux plus larges, colonnes plus aerees
+   et photos entieres (plus de recadrage). */
+html body .site-nav .nav__panel[aria-label="La Fondation"] { width: 900px !important; }
+html body .site-nav .nav__panel[aria-label="Programmes"] { width: 940px !important; }
+html body .site-nav .nav__panel[aria-label="Impact"] { width: 860px !important; }
+html body .site-nav .nav__panel[aria-label="Agir"] { width: 860px !important; }
+html body .site-nav .nav__panel[aria-label="ActualitÃ©s"] { width: 820px !important; }
 
-/* colonnes du panneau : la vignette garde sa largeur, les listes prennent le
-   reste. Sans cela, les deux colonnes de liens partagent la largeur a parts
-   egales et les textes tombent a quatre mots par ligne. */
-html body .site-nav .nav__panel .nav__links { grid-template-columns: 1fr 1fr !important; }
-html body .site-nav .nav__panel .nav__column { flex: 0 0 150px !important; width: 150px !important; min-width: 150px !important; }
+/* --- gabarit des sous-menus --------------------------------------------
+   Reference (gohub) : les listes sont dans une COLONNE interne (nav__links)
+   posee a gauche avec la marge du panneau, et la photo est dans une SECONDE
+   colonne (nav__column) posee en bord a bord sur toute la hauteur : elle
+   prend les angles arrondis a droite. Le panneau garde donc un padding
+   normal ; ce sont ses COLONNES que l'on pose, pas un padding annule.
+   Avant : le .nav__links restait "display: block" (donc une colonne unique)
+   et la photo retombait dans une 3e piste vide de 218 px.
+   Ici : colonne 1 = la seule colonne de liens (les groupes s'empilent),
+   colonne 2 = la photo, callee sur les bords du panneau. */
+@media (min-width: 861px) {
+  html body .site-nav .nav__panel {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) var(--promo-w, 340px) !important;
+    column-gap: 28px !important;
+    align-content: start !important;
+    align-items: stretch !important;
+  }
+  html body .site-nav .nav__panel[aria-label="Programmes"] { --promo-w: 380px; }
+  html body .site-nav .nav__panel[aria-label="ActualitÃ©s"] { --promo-w: 360px; }
+
+  html body .site-nav .nav__panel > .nav__links {
+    display: block !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    align-self: start !important;
+    min-width: 0 !important;
+  }
+  html body .site-nav .nav__panel > .nav__column {
+    grid-column: 2 !important;
+    grid-row: 1 / -1 !important;
+    align-self: stretch !important;
+    min-width: 0 !important;
+    /* annule la marge du panneau : la photo va jusqu'aux bords */
+    margin: -24px -24px -24px 0 !important;
+  }
+}
+
+/* la colonne photo : la vignette fait au moins toute la hauteur du panneau
+   (photo a sa taille naturelle + bloc de texte SOUS la photo). Quand photo
+   et texte depassent la hauteur du panneau, la colonne defile ; sinon elle
+   s'etire et la photo prend tout l'espace. Aucun vide teal sous l'image. */
+html body .site-nav .nav__panel > .nav__column,
+html body .site-nav .nav__panel .nav__column {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 100% !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+  align-items: stretch !important;
+  border-radius: 0 16px 16px 0 !important;
+  background: #f7f3ea !important;
+}
 html body .site-nav .nav__panel .nav__column > * { max-width: 100% !important; box-sizing: border-box; }
-html body .site-nav .nav__panel[aria-label="Actualités"] .nav__links { grid-template-columns: 1fr !important; }
-html body .site-nav .nav__panel[aria-label="Actualités"] .nav__column { flex: 0 0 160px !important; width: 160px !important; min-width: 160px !important; }
+html body .site-nav .nav__panel .nav__column .nav__promo {
+  flex: 1 0 auto !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+
+/* --- photos des sous-menus : entieres, sans recadrage -------------------
+   La vignette est une colonne portrait : une photo paysage n'y tient pas
+   entiere (hauteur = 300 x 3/2 = 450 px, plus que le panneau). On remplit
+   donc la colonne en gardant le CADRE ENTIER (on ajoute de la marge au lieu
+   de couper) : aucune partie du cadre n'est perdue. */
+html body .site-nav .nav__panel .nav__promo {
+  display: flex !important;
+  flex-direction: column !important;
+  position: relative !important;
+  overflow: hidden !important;
+  background: #1a4c59 !important;
+}
+/* la photo : sa taille naturelle (toute la largeur, cadre entier, jamais
+   recadree), puis le bloc de texte SOUS la photo sur le teal. */
+html body .site-nav .nav__panel .nav__promo img {
+  position: static !important;
+  display: block !important;
+  flex: 0 1 auto !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  align-self: center !important;
+  object-fit: contain !important;
+  opacity: 1 !important;
+  transform: none !important;
+  z-index: 0 !important;
+}
+/* plus de degrade par-dessus la vignette : la decoupe photo / texte est nette */
+html body .site-nav .nav__panel .nav__promo::after {
+  content: none !important;
+  background: none !important;
+}
+html body .site-nav .nav__panel .nav__promo-body { position: relative !important; z-index: 2 !important; flex: 0 0 auto !important; background: #1a4c59 !important; }
+html body .site-nav .nav__panel .nav__promo:hover img { transform: none !important; opacity: 1 !important; }
+
 html body .site-nav .nav__panel { max-width: calc(100vw - 32px) !important; }
 
 @media (min-width: 861px) {
@@ -838,3 +1007,429 @@ html body > nav.site-nav .nav__item > .nav__link:focus-visible,
 html body > nav.site-nav .nav__item.is-open > .nav__link { color: #8a5524 !important; }
 html body > nav.site-nav .nav__item.is-current > .nav__link,
 html body > nav.site-nav .nav__item > .nav__link[aria-current="page"] { color: #8a5524 !important; }
+
+/* ==========================================================================
+   Mobile : le menu est un TIROIR pose sous la barre creme.
+   Il doit battre la regle de barre 40 px (html body > #site-nav.nav) : le
+   selecteur est donc plus specifique et le bloc est en fin de feuille.
+   Ferme, il est glisse hors champ a gauche (translateX -100 %) ; ouvert
+   (classe is-open posee par header.js), il revient a sa place.
+   ========================================================================== */
+@media (max-width: 860px) {
+  html body > #site-nav.nav,
+  html body > nav.site-nav {
+    top: calc(var(--topbar-h, 38px) + 64px) !important;
+    height: calc(100dvh - var(--topbar-h, 38px) - 64px) !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    overflow-y: auto !important;
+    background: var(--paper, #f6f9fc) !important;
+    transform: translateX(-100%) !important;
+    transition: transform .28s cubic-bezier(.2, .7, .2, 1) !important;
+    z-index: 810 !important;
+  }
+  html body > #site-nav.nav.is-open,
+  html body > nav.site-nav.is-open { transform: none !important; }
+}
+
+/* ==========================================================================
+   Verrou 3D de l'en-tete : UNE image (embleme + nom + mention), posee sur le
+   creme de la barre. Remplace le medaillon + le bloc de texte : plus aucune
+   piece ne peut depasser sous la barre, ni au defilement.
+   Hauteur 52 px dans la barre de 78 px ; 34 px quand le bandeau est reduit.
+   ========================================================================== */
+/* le lien .brand prend exactement la boite du verrou : aucune largeur
+   heritee, aucun fond, aucun padding ne vient le rogner ou le colorer. */
+html body > .site-header .brand,
+html body > .site-header .header__inner .brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+html body > .site-header .brand__verrou {
+  display: block !important;
+  width: 210px !important;
+  height: 43px !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: 703 / 144 !important;
+  object-fit: contain !important;
+  object-position: left center !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+html body > .site-header .brand__mark,
+html body > .site-header .brand__text { display: none !important; }
+/* barre reduite au defilement : le verrou descend avec elle (la marque reste
+   au-dessus du filet, jamais coupee) */
+
+@media (max-width: 1100px) and (min-width: 861px) {
+  html body > .site-header .brand__verrou { width: 112px !important; height: 61px !important; aspect-ratio: 112 / 61 !important; }
+}
+@media (max-width: 860px) {
+  html body > .site-header .brand__verrou {
+    width: 150px !important;
+    height: 54px !important;
+    aspect-ratio: 98 / 54 !important;
+  }
+  html body > .site-header .brand { max-width: none !important; }
+}
+
+/* --- le verrou se reduit et reste ENTIER dans la barre au defilement --- */
+html body > .site-header.is-scrolled .brand__verrou {
+  width: 152px !important;
+  height: 32px !important;
+  aspect-ratio: 703 / 144 !important;
+}
+
+/* --- recadrage : le verrou entier dans la barre, centre verticalement --- */
+html body > .site-header .brand,
+html body > .site-header .header__inner .brand {
+  align-items: center !important;
+  align-self: center !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  transform: none !important;
+}
+html body > .site-header .brand__verrou {
+  align-self: center !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+
+/* le `top: 50%` herite du gabarit n'a pas de sens dans un conteneur flex :
+   il decalait le bloc marque de 11 px hors de la barre. */
+html body > .site-header .brand,
+html body > .site-header .header__inner .brand {
+  position: static !important;
+  top: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+}
+
+/* ==========================================================================
+   LA MARQUE DU LOGO FOURNI (en-tete et pied de page)
+   --------------------------------------------------------------------------
+   Structure, la meme aux deux endroits :
+     medaillon detoure | barre | FONDATION THIERNO AHMAD BARRO
+                                    pastille « Reconnue d'utilite publique »
+   Le nom est en Montserrat 800, la mention en Montserrat 600 — la police du
+   logotype fourni. Tout est du texte : net a toutes les tailles.
+
+   Hauteur bornee : le verrou fait ~46 px (medaillon 44 px, pastille 21 px),
+   donc il ne peut pas deborder de la barre de 64 px ni toucher le bandeau
+   d'accueil, qui commence sous l'en-tete.
+   ========================================================================== */
+:root {
+  --brand-font: "Montserrat", "Inter", "Segoe UI", system-ui, sans-serif;
+  --brand-vert: #1a664f;
+  --brand-pastille-fond: #e6f2e7;
+  --brand-pastille-bord: #2e7d5a;
+  --brand-pastille-texte: #1e583e;
+}
+
+html body > .site-header .brand,
+html body > .site-header .header__inner .brand {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  height: 100%;
+  max-width: none !important;
+  padding: 0 !important;
+  text-decoration: none;
+}
+
+/* en-tete : le medaillon — `overflow` coupe l'onde circulaire des feuilles,
+   qui debordait au-dessus et sous le disque et teintait la barre et le
+   bandeau */
+html body > .site-header .header__inner .brand > .brand__lock,
+html body > .site-header .header__inner .brand__lock {
+  display: block !important;
+  width: 44px !important;
+  height: 44px !important;
+  flex: none !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  overflow: hidden !important;
+  line-height: 0 !important;
+}
+html body > .site-header .header__inner .brand__lock img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+/* la barre verticale, entre le medaillon et le nom */
+html body > .site-header .header__inner .brand__rule {
+  display: block !important;
+  width: 3px !important;
+  height: 40px !important;
+  flex: none !important;
+  background: var(--brand-vert) !important;
+  border-radius: 2px;
+}
+
+html body > .site-header .header__inner .brand__text {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  max-width: none !important;
+  line-height: 1 !important;
+}
+html body > .site-header .header__inner .brand__name,
+html body > .site-header .header__inner .brand__text .brand__name {
+  display: block !important;
+  font-family: var(--brand-font) !important;
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: .035em !important;
+  line-height: 1.1 !important;
+  text-transform: uppercase !important;
+  color: #153f33 !important;
+  white-space: nowrap !important;
+}
+
+/* la pastille « Reconnue d'utilite publique » */
+html body > .site-header .header__inner .brand__tag,
+html body > .site-header .header__inner .brand .brand__tag,
+html body > .site-header .header__inner .brand__text .brand__tag {
+  display: inline-flex !important;
+  align-items: center;
+  height: 21px !important;
+  padding: 0 11px !important;
+  margin: 0 !important;
+  font-family: var(--brand-font) !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: .01em !important;
+  line-height: 1 !important;
+  text-transform: none !important;
+  white-space: nowrap !important;
+  color: var(--brand-pastille-texte) !important;
+  background: var(--brand-pastille-fond) !important;
+  border: 1px solid var(--brand-pastille-bord) !important;
+  border-radius: 999px !important;
+}
+
+/* bandeau replie au defilement */
+html body > .site-header.is-scrolled .header__inner .brand__lock { width: 38px !important; height: 38px !important; }
+html body > .site-header.is-scrolled .header__inner .brand__rule { height: 34px !important; }
+
+/* ecrans intermediaires : le nom se resserre pour rester entier */
+@media (max-width: 1240px) {
+  html body > .site-header .header__inner .brand__name { font-size: 11.5px !important; }
+}
+@media (max-width: 1120px) {
+  html body > .site-header .header__inner .brand__name { font-size: 12.5px !important; }
+  html body > .site-header .header__inner .brand__tag { font-size: 10px !important; }
+  html body > .site-header .brand { gap: 10px !important; }
+}
+@media (max-width: 1024px) {
+  html body > .site-header .header__inner .brand__name { font-size: 10.5px !important; }
+  html body > .site-header .header__inner .brand__tag { font-size: 9.5px !important; height: 19px !important; }
+}
+
+/* telephone : medaillon, nom, mention — sans barre pour gagner la place */
+@media (max-width: 860px) {
+  html body > .site-header .brand { gap: 8px !important; }
+  html body > .site-header .header__inner .brand__lock { width: 34px !important; height: 34px !important; }
+  html body > .site-header .header__inner .brand__rule { display: none !important; }
+  html body > .site-header .header__inner .brand__name { font-size: 10px !important; letter-spacing: .02em !important; }
+  html body > .site-header .header__inner .brand__text .brand__tag {
+    height: 17px !important;
+    padding: 0 7px !important;
+    font-size: 9px !important;
+    letter-spacing: .02em !important;
+  }
+}
+
+/* pied de page : nom et mention en Montserrat, sur le teal */
+footer.site-footer .brand__lock {
+  font-family: var(--brand-font);
+}
+footer.site-footer .brand__name {
+  font-family: var(--brand-font) !important;
+  font-weight: 800 !important;
+  letter-spacing: .035em !important;
+  line-height: 1.1 !important;
+  text-transform: uppercase !important;
+  white-space: nowrap;
+}
+footer.site-footer .brand__tag {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 12px;
+  font-family: var(--brand-font) !important;
+  font-weight: 600 !important;
+  line-height: 1;
+  white-space: nowrap;
+  border: 1px solid #6bbf95 !important;
+  border-radius: 999px !important;
+}
+footer.site-footer .brand__rule {
+  display: block;
+  width: 3px;
+  height: 46px;
+  flex: none;
+  border-radius: 2px;
+}
+footer.site-footer .brand__text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* MARQUE DU PIED : version large, plus large que celle de l'en-tete */
+/* le nom de l'en-tete n'est pas un flex en colonne (regle ancienne) : il se
+   tronquait des qu'il touchait le bord du bloc. Il reprend sa ligne complete. */
+/* `header-menu.css` (mini 861 px) fixe la marque a 232 px et coupe le nom en
+   « FONDATION THIER… ». La marque prend sa largeur propre ; la place du menu
+   est reservee par `.nav-slot`, et `header.js` repositionne le menu apres. */
+html body > .site-header .header__inner .brand {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  max-width: none !important;
+  overflow: visible !important;
+}
+html body > .site-header .header__inner .brand__text {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 0 0 auto !important;
+  width: max-content !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  align-items: flex-start !important;
+  overflow: visible !important;
+}
+html body > .site-header .header__inner .brand__name {
+  display: block !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+
+footer.site-footer .footer__brand .brand {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 18px !important;
+  text-align: left;
+  text-decoration: none;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+footer.site-footer .footer__brand .brand__lock {
+  display: flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+  flex-wrap: nowrap !important;
+}
+footer.site-footer .footer__brand .footer__mark {
+  display: block !important;
+  width: 184px !important;
+  max-width: none !important;
+  height: auto !important;
+  margin: 0 !important;
+  flex: none !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+footer.site-footer .footer__brand .brand__rule {
+  display: block !important;
+  width: 3px !important;
+  height: 54px !important;
+  flex: none !important;
+  background: #6bbf95 !important;
+  border-radius: 2px;
+}
+footer.site-footer .footer__brand .brand__text {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 7px !important;
+  line-height: 1.1 !important;
+}
+footer.site-footer .footer__brand .brand__name {
+  display: block !important;
+  font-family: var(--brand-font) !important;
+  font-weight: 800 !important;
+  font-size: 20px !important;
+  letter-spacing: .035em !important;
+  line-height: 1.1 !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+  color: #f3ecdc !important;
+}
+footer.site-footer .footer__brand .brand__tag {
+  display: inline-flex !important;
+  align-items: center;
+  height: 23px !important;
+  padding: 0 12px !important;
+  margin: 0 !important;
+  font-family: var(--brand-font) !important;
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  letter-spacing: .01em !important;
+  line-height: 1 !important;
+  text-transform: none !important;
+  white-space: nowrap !important;
+  color: #d9ebdf !important;
+  background: #1b5a47 !important;
+  border: 1px solid #6bbf95 !important;
+  border-radius: 999px !important;
+}
+/* telephone : la marque s'empile (medaillon au-dessus, nom et mention en
+   dessous), en une colonne qui tient dans la largeur de l'ecran */
+@media (max-width: 860px) {
+  footer.site-footer .footer__brand .brand { width: 100% !important; }
+  footer.site-footer .footer__brand .brand__lock {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+  footer.site-footer .footer__brand .footer__mark { width: 76px !important; }
+  footer.site-footer .footer__brand .brand__rule { display: none !important; }
+  footer.site-footer .footer__brand .brand__text {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    min-width: 0 !important;
+    width: auto !important;
+  }
+  footer.site-footer .footer__brand .brand__name {
+    font-size: 13.5px !important;
+    letter-spacing: .02em !important;
+    white-space: normal !important;
+    line-height: 1.15 !important;
+  }
+  footer.site-footer .footer__brand .brand__tag { height: 19px !important; font-size: 10px !important; padding: 0 8px !important; }
+}
+
+@media (max-width: 640px) {
+  footer.site-footer .footer__brand .brand__name {
+    font-size: 12.5px !important;
+    white-space: normal !important;
+    line-height: 1.15 !important;
+  }
+}

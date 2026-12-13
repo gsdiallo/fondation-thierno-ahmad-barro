@@ -51,8 +51,13 @@
     var g = nav.style;
     g.setProperty("top", Math.round(r.top) + "px", "important");
     g.setProperty("height", Math.round(r.height) + "px", "important");
+    /* le menu commence tout de suite apres la marque et s'arrete avant les
+       boutons ; sa liste se repartit sur cette largeur, sans jamais recouvrir
+       le nom de la fondation */
     g.setProperty("left", Math.round(debut) + "px", "important");
     g.setProperty("width", Math.round(fin - debut) + "px", "important");
+    g.setProperty("min-width", "0", "important");
+    g.setProperty("max-width", Math.round(fin - debut) + "px", "important");
     g.setProperty("right", "auto", "important");
     g.setProperty("transform", "none", "important");
     g.setProperty("translate", "none", "important");
@@ -229,8 +234,6 @@
     }
   }
 
-  positionNav();
-  requestAnimationFrame(positionNav);
   /* ------------------------------------------------------- menu toujours fixe */
   /* Le menu est colle au bas du bandeau : meme hauteur que la barre du logo,
      calculee en direct (bandeau d'infos + barre). On ne depend plus d'une
@@ -270,20 +273,20 @@
     placeTabs();
   }
   window.addEventListener("scroll", placer, { passive: true });
-  window.addEventListener("resize", placer);
+  /* le menu ne se place pas ici : a cet instant la mise en page n'est pas
+     stable (pieces encore sur le disque), il se poserait a 430 px sous le nom.
+     Il est place au chargement complet, et a chaque redimensionnement. */
+  window.addEventListener("resize", function () { positionNav(); placer(); });
   placer();
 
   setTimeout(refresh, 120);
   setTimeout(refresh, 600);
-  window.addEventListener("resize", refresh);
   window.addEventListener("orientationchange", refresh);
   window.addEventListener("load", positionNav);
-  if (window.ResizeObserver) {
-    new ResizeObserver(positionNav).observe(slot || document.body);
-  }
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(positionNav);
-  }
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(positionNav); }
+  /* les repères de temps au-dessus tombent avant la fin de la mise en page ;
+     c'est le chargement complet qui décide de la place du menu */
+  window.addEventListener("load", function () { positionNav(); placer(); }, { once: true });
 
   /* hauteur réelle du bandeau exposée au reste du site */
   // minimum de 76 px : l'emblème (65 px) reste dans la barre, sans déborder sur la zone hero
