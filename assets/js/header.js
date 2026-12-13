@@ -46,23 +46,6 @@
     var bar = header.querySelector(".header__inner") || header.querySelector(".shell");
     if (!nav || !bar) return;
 
-    /* ---------------------------------------------------------------
-       LE MENU VIT DANS LA BARRE
-       Le <nav> est pose dans la page APRES la barre, sans conteneur : il
-       fallait alors lui donner un `left` en pixels, et ce calcul le faisait
-       chevaucher le nom des que la fenetre se resserrait.
-       La barre possede deja un emplacement libre pour lui, `div.nav-slot`,
-       entre la marque et les boutons : on y deplace le menu. Il devient un
-       enfant de la barre, en `flex: 1`, et le navigateur le place seul.
-       Aucune coordonnee n'est plus calculee : rien ne peut deborder.
-       --------------------------------------------------------------- */
-    var slot = bar.querySelector(".nav-slot");
-    if (slot && nav.parentNode !== slot && !mqMobile.matches) {
-      slot.appendChild(nav);
-      slot.setAttribute("aria-hidden", "false");
-      nav.classList.add("nav--in-slot");
-    }
-
     if (mqMobile.matches) {
       ["top", "left", "width", "height", "right"].forEach(function (k) { nav.style.removeProperty(k); });
       return;
@@ -91,7 +74,6 @@
        nom. La place REELLE qui lui reste = celle de la barre moins la marque
        et les boutons ; la police des onglets s'y adapte par mesure. */
     var place = fin - debut;
-    nav.classList.remove("nav--dense", "nav--serre");
     g.setProperty("visibility", "visible", "important");
     /* les onglets du menu principal sont poses cote a cote, comme dans le
        sous-menu : sans cela leur display block (defaut) les empile hors de
@@ -103,31 +85,6 @@
         c.style.setProperty("flex", "0 0 auto", "important");
       }
     });
-    /* LA POLICE S'AJUSTE A LA PLACE REELLE.
-       On part de la police pleine et on mesure le contenu des onglets (plus les
-       ecarts) ; s'il depasse la place, on reduit la police d'autant, par pas de
-       5 %, jusqu'a ce que les six rubriques tiennent. Elles restent donc toutes
-       visibles et cliquables, sans jamais rogner le nom. */
-    (function ajusterPolice() {
-      var ADULTES = 0.84;            /* police de depart, en rem */
-      var MINIMUME = 0.58;           /* sous ce seuil on ne descend plus */
-      var items = Array.prototype.filter.call(nav.children, function (c) {
-        return c.classList && c.classList.contains("nav__item");
-      });
-      if (!items.length) return;
-      nav.style.setProperty("--nav-fs", ADULTES + "rem", "important");
-      var tailles = [];
-      for (var i = 0; i < 10; i++) {
-        var lg = 0;
-        items.forEach(function (it) { lg += it.getBoundingClientRect().width; });
-        var gap = parseFloat(getComputedStyle(nav).columnGap) || 0;
-        var total = lg + gap * (items.length - 1);
-        tailles.push(total);
-        if (total <= place || ADULTES - i * 0.05 <= MINIMUME) break;
-        nav.style.setProperty("--nav-fs", (ADULTES - (i + 1) * 0.05).toFixed(2) + "rem", "important");
-      }
-    });
-
     /* la marque (logo + nom) peut etre plus haute que la barre : onglets,
        chevrons et boutons se centrent sur le NOM, jamais sur la pastille
        « Reconnue d'utilite publique » posee dessous */

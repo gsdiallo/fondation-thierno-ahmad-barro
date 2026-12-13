@@ -1440,20 +1440,6 @@ footer.site-footer .footer__brand .brand__tag {
   }
 }
 /* ==========================================================================
-Menu : densite adaptee a la place reelle (classe posee par header.js)
-`nav--serre` resserre les onglets ; `nav--dense` retire l'icone « + » des
-defilements de sous-menu et compacte encore, pour que les six onglets
-tiennent toujours entre le nom et les boutons de la barre.
-========================================================================== */
-html body > nav.site-nav.nav--serre .nav__link { padding: 0 9px !important; font-size: .8rem !important; }
-/* l'ecart de 28 px faisait deborder 16 px d'onglets hors de la boite du menu
-   (leurs largeurs reelles tiennent dans 655 px) : 24 px les remet dedans */
-html body > nav.site-nav.nav--serre .nav__item { margin-right: 0 !important; }
-html body > nav.site-nav.nav--dense .nav__link { padding: 0 4px !important; font-size: .7rem !important; letter-spacing: -.02em !important; }
-/* `::after` est le trait ocre d'activite : on ne touche qu'au chevron */
-html body > nav.site-nav.nav--dense .nav__link .chev { display: none !important; }
-
-/* ==========================================================================
    MENU PRINCIPAL : PLACE PAR LE NAVIGATEUR, PAS PAR CALCUL
    Le menu est absolu dans la barre creme (header__inner : position relative)
    et se cale sur son bord droit, juste a gauche des boutons. Le navigateur
@@ -1490,10 +1476,10 @@ html body > nav.site-nav.nav--dense .nav__link .chev { display: none !important;
     flex: 0 0 auto !important;
     margin: 0 !important;
   }
-  /* la police vient de header.js (--nav-fs, pose par mesure) */
+  /* police des onglets : sa valeur d'origine, rien n'est reduit */
   html body > nav.site-nav .nav__link {
     padding: 0 9px !important;
-    font-size: var(--nav-fs, .84rem) !important;
+    font-size: .84rem !important;
     letter-spacing: -.005em !important;
     white-space: nowrap !important;
   }
@@ -1502,38 +1488,4 @@ html body > nav.site-nav.nav--dense .nav__link .chev { display: none !important;
     html body > nav.site-nav .nav__link .chev { display: none !important; }
     html body > nav.site-nav .nav__link { padding: 0 7px !important; }
   }
-}
-/* ==========================================================================
-   MENU DANS SA CASE : HEADER.JS LE DEPLACE DANS `div.nav-slot`
-   Une fois dans la barre, le menu n'est plus un element flottant : il occupe
-   la case libre entre la marque et les boutons et le navigateur repartit
-   l'espace seul. Plus aucune coordonnee en pixels a calculer, donc plus aucun
-   risque de chevauchement avec le nom, a aucune largeur.
-   ========================================================================== */
-html body > .site-header .header__inner > .nav-slot { display: contents !important; }
-html body .header__inner > .nav-slot > nav.site-nav.nav--in-slot {
-  position: static !important;
-  top: auto !important;
-  right: auto !important;
-  left: auto !important;
-  bottom: auto !important;
-  transform: none !important;
-  translate: none !important;
-  float: none !important;
-  flex: 1 1 auto !important;
-  width: auto !important;
-  min-width: 0 !important;
-  max-width: none !important;
-  height: 78px !important;
-  min-height: 0 !important;
-  margin: 0 !important;
-  padding: 0 18px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: flex-end !important;
-  flex-wrap: nowrap !important;
-  gap: var(--nav-gap, 12px) !important;
-  background: transparent !important;
-  z-index: 5 !important;
-  overflow: visible !important;
 }
