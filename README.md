@@ -1,6 +1,6 @@
 # Fondation Thierno Ahmad Barro — site officiel
 
-Site vitrine statique de la **Fondation Thierno Ahmad Barro** (Mbour, Sénégal) — reconnue d'utilité publique par décret n° 721-2014 du 6 juin 2014.
+Site vitrine statique de la **Fondation Thierno Ahmad Barro** (Mbour, Sénégal) — reconnue d'utilité publique par décret n° 721-2014 du 6 juin 2014. Gorgui
 
 ## Contenu du dépôt
 
