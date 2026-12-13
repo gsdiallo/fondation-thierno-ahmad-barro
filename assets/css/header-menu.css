@@ -631,7 +631,6 @@ body.nav-open .site-header .menu-toggle .icon-close { display: block; }
     letter-spacing: .15em; text-transform: uppercase; color: var(--muted);
   }
   .site-header .nav-slot { width: 72px !important; flex: 0 0 72px !important; }
-  .site-header .site-nav { top: var(--nav-y, 12px) !important; left: var(--nav-x, 430px) !important; }
   .site-header .site-nav .nav__link { font-size: .78rem !important; padding: 0 6px !important; }
   .site-header .header__actions { flex: 0 0 auto; }
 }
@@ -643,10 +642,6 @@ body.nav-open .site-header .menu-toggle .icon-close { display: block; }
    ========================================================================== */
 html, body { transform: none !important; filter: none !important; perspective: none !important; contain: none !important; }
 body > .site-header { position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; z-index: 600 !important; }
-body > nav.site-nav { position: fixed !important; }
-@media (min-width: 861px) {
-  body > nav.site-nav { top: var(--nav-y, 12px) !important; left: var(--nav-x, 430px) !important; }
-}
 body > nav.site-nav.is-open { transform: none !important; }
 
 /* ==========================================================================
@@ -758,13 +753,9 @@ body:not(.has-hero) main { padding-top: 64px; }
     z-index: 2 !important;
   }
   html body > .site-header .menu-toggle { display: none !important; }
-  /* le menu, hors du bandeau, se cale sur le slot et s'arrête avant les actions */
-  html body > nav.site-nav {
-    left: var(--nav-x, 392px) !important;
-    top: var(--nav-y, 12px) !important;
-    max-width: calc(100vw - var(--nav-x, 392px) - var(--actions-w, 360px) - 16px) !important;
-    overflow: visible !important;
-  }
+  /* le menu, hors du bandeau : sa place est décidée par le bloc final
+     « PLACE DU MENU » de ce fichier. Rien n'est réécrit ici. */
+  html body > nav.site-nav { overflow: visible !important; }
 }
 
 /* ==========================================================================
@@ -776,17 +767,7 @@ html body > .site-header .nav-slot { display: block !important; width: 0 !import
   html body > .site-header .shell { display: block !important; position: static !important; min-height: 72px; }
   html body > .site-header .brand { position: absolute; left: 0; top: 50%; transform: translateY(-50%); }
   html body > .site-header .header__actions { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
-  html body > nav.site-nav {
-    position: absolute !important;
-    top: 50% !important;
-    height: auto !important;
-    max-height: none !important;
-    left: 230px !important;
-    right: var(--actions-w, 486px) !important;
-    transform: translateY(-50%) !important;
-    width: auto !important;
-    max-width: none !important;
-  }
+  /* la place du menu est décidée une seule fois, dans le bloc final */
   html body > nav.site-nav > .shell > .nav__list,
   html body > nav.site-nav > .nav__list { display: flex !important; justify-content: flex-end; gap: 2px; }
   html body > nav.site-nav .nav__link { padding: 0 10px !important; font-size: .8rem !important; }
@@ -797,7 +778,6 @@ html body > .site-header .nav-slot { display: block !important; width: 0 !import
 }
 @media (max-width: 1180px) {
   html body > .site-header .nav-slot { display: none !important; }
-  html body > nav.site-nav { left: 210px !important; }
   html body > nav.site-nav .nav__link { padding: 0 6px !important; font-size: .74rem !important; }
 }
 html body > .site-header .brand__lockup { height: 50px; max-height: 50px; }
@@ -903,7 +883,6 @@ html body > .site-header .brand__lockup { height: 50px; max-height: 50px; }
   html body > .site-header .brand__mark,
   html body > .site-header .brand__text { display: none !important; }
   html body > .site-header .nav-slot { width: 120px !important; flex: 0 0 120px !important; }
-  html body > .site-header .site-nav { max-width: calc(100vw - var(--nav-x) - var(--actions-w) - 24px) !important; }
   html body > .site-header .site-nav .nav__link { padding: 0 9px !important; font-size: .78rem !important; }
 }
 @media (max-width: 860px) {
@@ -997,25 +976,11 @@ html body > .site-header .brand__lockup { height: 50px; max-height: 50px; }
 }
 
 /* ==========================================================================
-   Menu : bord droit du logo + 120 px (valeur en dur, vérifiable)
-   marge gauche 40 px + logo 330 px + écart 120 px = 490 px
+   Menu : sa place est décidée UNE seule fois, tout en bas de ce fichier
+   (bloc « PLACE DU MENU »). Les anciennes valeurs en dur (490 px, 392 px,
+   210 px) et l'ancrage `position-anchor` qui s'y ajoutait sont supprimés :
+   ils se contredisaient et faisaient flotter le menu d'une largeur à l'autre.
    ========================================================================== */
-@media (min-width: 861px) {
-  html body > nav.site-nav {
-    left: 490px !important;
-    top: 12px !important;
-  }
-  @supports (anchor-name: --x) {
-    html body > .site-header .brand { anchor-name: --ftab-brand; }
-    html body > nav.site-nav {
-      position-anchor: --ftab-brand !important;
-      left: calc(anchor(--ftab-brand right) + 120px) !important;
-    }
-  }
-}
-@media (min-width: 861px) and (max-width: 1360px) {
-  html body > nav.site-nav { left: 490px !important; }
-}
 
 /* ==========================================================================
    Sous-menu : garanties d'affichage (reprises de la règle générale)
@@ -1148,4 +1113,69 @@ html body > nav.site-nav .nav__panel .nav__col + .nav__col { margin-top: 0; }
   .site-nav .nav__links > .nav__col.md-tri-3 { flex: 1 1 calc(50% - 12px); order: 2; border-left: 1px solid var(--line-soft); padding-left: 24px; }
   /* deux groupes côte à côte */
   .site-nav .nav__links > .nav__col.md-pair-2 { border-left: 1px solid var(--line-soft); padding-left: 24px; }
+}
+
+/* ==========================================================================
+   PLACE DU MENU PRINCIPAL — SOURCE UNIQUE
+   --------------------------------------------------------------------------
+   Le <nav> est un FRERE de .site-header (tous deux enfants directs du
+   body). .site-header est fixe en haut de la page : le menu, en absolu,
+   se pose donc exactement sur la bande de la barre creme.
+
+   - top: 38px        = sous la bande teal des contacts ;
+   - height: 78px     = la hauteur de la barre creme ;
+   - right: calc(...) = il s'arrete au bord GAUCHE des boutons, dont la
+                        largeur reelle est publiee par header.js dans
+                        --actions-w (repli 316 px si le script n'a pas tourne).
+   - max-width        = largeur libre reelle, pour que le contenu ne deborde
+                        jamais vers la gauche sur le nom.
+   Aucun script n'ecrit plus left / top / width / gap sur le menu.
+   ========================================================================== */
+@media (min-width: 861px) {
+  html body > nav.site-nav {
+    position: absolute !important;
+    top: 38px !important;
+    right: calc(var(--actions-w, 316px) + 20px + 12px) !important;
+    left: auto !important;
+    bottom: auto !important;
+    height: 78px !important;
+    width: auto !important;
+    max-width: calc(100vw - 316px - var(--actions-w, 316px) - 20px - 24px) !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    translate: none !important;
+    position-anchor: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    background: transparent !important;
+    z-index: 900 !important;
+    overflow: visible !important;
+  }
+  html body > nav.site-nav > .nav__item {
+    display: inline-flex !important;
+    align-items: center !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+  }
+  html body > nav.site-nav .nav__link {
+    padding: 0 9px !important;
+    font-size: .84rem !important;
+    letter-spacing: -.005em !important;
+    white-space: nowrap !important;
+  }
+  /* moins de place : on retire les chevrons (12 px chacun) avant tout */
+  @media (max-width: 1459px) {
+    html body > nav.site-nav .nav__link .chev { display: none !important; }
+    html body > nav.site-nav .nav__link { padding: 0 7px !important; }
+    html body > nav.site-nav { gap: 5px !important; }
+  }
+  @media (max-width: 1219px) {
+    html body > nav.site-nav .nav__link { padding: 0 5px !important; font-size: .8rem !important; }
+    html body > nav.site-nav { gap: 3px !important; }
+  }
 }

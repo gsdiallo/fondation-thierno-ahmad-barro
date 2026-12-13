@@ -97,6 +97,49 @@ html body > .site-header .brand__tag::before {
   }
   html body > .site-header .brand { grid-column: 1 !important; justify-self: start !important; }
   html body > .site-header .nav-slot { width: 84px !important; flex: 0 0 84px !important; }
+
+  /* ==================================================================
+     MENU PRINCIPAL DANS LA BARRE CREME — PLACE PAR LE CSS SEUL
+     Le <nav> est un frere de `.site-header` dans la page. Il est donc
+     absolu par rapport a la page, et non a la barre : on l'assied sur la
+     hauteur de la barre (38 px de bandeau haut + 78 px de barre) et on
+     le cale a droite, juste avant les boutons.
+     `header.js` n'ecrit PLUS aucune coordonnee : ce bloc est la seule
+     source de verite, donc rien ne peut le decaler au chargement.
+     ================================================================== */
+  html body > nav.site-nav {
+    position: absolute !important;
+    top: 38px !important;
+    right: 260px !important;
+    left: auto !important;
+    bottom: auto !important;
+    height: 78px !important;
+    width: auto !important;
+    max-width: calc(100vw - 300px - 280px) !important;
+    margin: 0 !important;
+    transform: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex-wrap: nowrap !important;
+    gap: 12px !important;
+    background: transparent !important;
+    z-index: 900 !important;
+  }
+  /* onglets : cote a cote, jamais empiles, largeur naturelle */
+  html body > nav.site-nav > .nav__item {
+    display: inline-flex !important;
+    align-items: center !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+  }
+  /* police d'origine des onglets : rien n'est reduit */
+  html body > nav.site-nav .nav__link {
+    padding: 0 9px !important;
+    font-size: .84rem !important;
+    letter-spacing: -.005em !important;
+    white-space: nowrap !important;
+  }
 }
 
 @media (max-width: 860px) {
@@ -850,30 +893,43 @@ html body > #site-nav.nav .nav__item,
 html body > #site-nav.nav .nav__panel { pointer-events: auto; }
 /* ==========================================================================
    Le menu principal : UNE seule regle decide de sa place.
-   Il est fixe : il reste en haut quand la page defile. Sa position vient de
-   header.js (--nav-y = bas du bandeau). Le groupe d'onglets, plus court que
-   la barre creme, se cale a hauteur des boutons a droite (Rechercher,
-   Soutenir) par --nav-gap, en px, pose par le meme script.
-   Meme priorite que header-menu.css, mais en dernier dans l'ordre des
-   feuilles : elle gagne.
+   Le menu est un FRERE de `.site-header` (tous deux enfants directs du body).
+   `.site-header` est fixe en haut : le menu, absolu dans la page, se pose donc
+   sur la meme bande que la barre creme, a 38 px du haut (sous la barre teal)
+   et sur 78 px de hauteur (la barre creme). Il colle a droite, juste avant le
+   groupe Rechercher / langues / Soutenir.
+   AVANT : cette regle imposait `position: fixed; left: 0; right: 0;
+   width: 100%; height: 40px` — le menu prenait toute la largeur de l'ecran et
+   se retrouvait complete au-dessus de la page, les onglets a cheval sur la
+   barre. Plus aucune coordonnee n'est ecrite par header.js.
    ========================================================================== */
 html body > #site-nav.nav {
-  position: fixed !important;
-  top: auto !important;
+  position: absolute !important;
+  top: 38px !important;
+  /* Il s'arrete au bord GAUCHE du groupe Rechercher / langues / Soutenir,
+     dont la largeur reelle est publiee par header.js dans --actions-w.
+     Valeur de repli 300 px si le script n'a pas encore tourne. */
+  right: calc(var(--actions-w, 300px) + 12px) !important;
   bottom: auto !important;
-  left: 0 !important;
-  right: 0 !important;
-  width: 100% !important;
-  max-width: none !important;
+  left: auto !important;
+  width: auto !important;
+  /* `right` decale la boite MAIS le menu garde sa largeur naturelle : un
+     `max-width` demesure le laissait deborder par la gauche. On cale donc la
+     largeur maximale sur la place reelle apres 366 px de marque. */
+  max-width: calc(100vw - 366px - var(--actions-w, 300px) - 20px) !important;
   max-height: none !important;
-  height: 40px !important;
-  min-height: 40px !important;
+  height: 78px !important;
+  min-height: 0 !important;
   margin: 0 !important;
   padding: 0 !important;
   transform: none !important;
+  translate: none !important;
+  position-anchor: auto !important;
+  display: flex !important;
   align-items: center !important;
-  justify-content: center !important;
-  gap: 0 !important;
+  justify-content: flex-end !important;
+  flex-wrap: nowrap !important;
+  gap: 10px !important;
   background: transparent !important;
   border: 0 !important;
   border-radius: 0 !important;
@@ -1487,5 +1543,25 @@ footer.site-footer .footer__brand .brand__tag {
   @media (max-width: 1180px) {
     html body > nav.site-nav .nav__link .chev { display: none !important; }
     html body > nav.site-nav .nav__link { padding: 0 7px !important; }
+  }
+  /* ------------------------------------------------------------------
+     LE MENU NE DEBORDE JAMAIS SUR LES BOUTONS
+     A 1400 px, les six onglets + les chevrons demandent 648 px alors que
+     la barre n'en laisse que 957 - 12 - 268 = 677 px : ca passait. En
+     dessous, le menu pesait sur Rechercher / langues / Soutenir.
+     Les chevrons (12 px chacun) sont donc retires des que la fenetre
+     descend sous 1330 px, puis l'ecart se resserre : le menu tient dans
+     sa case sans jamais mordre sur les boutons ni sur le nom.
+     ------------------------------------------------------------------ */
+  /* a 1400 px, la case du menu mesure 985 - 12 - 366 = 607 px, pour 647 px
+     de contenu : les chevrons (72 px) sont donc retires des 1400 px. */
+  @media (max-width: 1459px) {
+    html body > nav.site-nav .nav__link .chev { display: none !important; }
+    html body > nav.site-nav .nav__link { padding: 0 7px !important; }
+    html body > nav.site-nav { gap: 6px !important; }
+  }
+  @media (max-width: 1219px) {
+    html body > nav.site-nav .nav__link { padding: 0 5px !important; font-size: .8rem !important; }
+    html body > nav.site-nav { gap: 3px !important; }
   }
 }

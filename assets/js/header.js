@@ -67,8 +67,11 @@
     var large = window.matchMedia("(min-width: 861px)").matches;
 
     var g = nav.style;
-    g.setProperty("top", Math.round(r.top) + "px", "important");
-    g.setProperty("height", Math.round(r.height) + "px", "important");
+    /* ni `top` ni `height` ne sont ecrits : la position verticale est celle
+       du CSS (`top: 50%` + `translateY(-50%)` dans la barre). Les ecrire en
+       pixels ici recreait le decalage des que la barre changeait de hauteur. */
+    g.removeProperty("top");
+    g.removeProperty("height");
     /* ONGLETS TOUJOURS VISIBLES : le menu est place par le CSS a droite de la
        barre (position absolute + right 0), il ne peut donc pas recouvrir le
        nom. La place REELLE qui lui reste = celle de la barre moins la marque
@@ -85,28 +88,15 @@
         c.style.setProperty("flex", "0 0 auto", "important");
       }
     });
-    /* la marque (logo + nom) peut etre plus haute que la barre : onglets,
-       chevrons et boutons se centrent sur le NOM, jamais sur la pastille
-       « Reconnue d'utilite publique » posee dessous */
-    /* le nom seul : `.brand__text` englobe aussi la pastille « Reconnue
-       d'utilite publique », qui rendrait le centrage trop bas */
-    var nom = header.querySelector(".brand__name, .brand-name") || header.querySelector(".brand__text");
-    var ref = nom || brand;
-    if (ref) {
-      var nr = ref.getBoundingClientRect();
-      if (nr.height) {
-        var milieu = nr.top + nr.height / 2;
-        /* les onglets se centrent sur le NOM (la marque pose dessous la
-           pastille « Reconnue d'utilite publique », plus basse que la barre) ;
-           la bande garde une hauteur d'onglet, donc elle ne deborde pas */
-        g.setProperty("bottom", "auto", "important");
-        g.setProperty("top", Math.round(milieu - 39) + "px", "important");
-        g.setProperty("height", "78px", "important");
-        g.setProperty("align-items", "center", "important");
-        g.setProperty("padding-top", "0", "important");
-        g.setProperty("transform", "none", "important");
-      }
-    }
+    /* HAUTEUR ET POSITION VERTICALE : CELLES DE LA BARRE, POINT.
+       Ce bloc calculait `top: milieu du nom - 39` et imposait 78 px de haut :
+       la bande du menu descendait alors sous la barre creme et les onglets
+       apparaissaient a cheval sur la separation. Le CSS place le menu en
+       `top: 50%` / `translateY(-50%)` dans la barre : aucune coordonnee
+       n'est plus ecrite ici, donc le menu ne peut plus se decaler. */
+    g.removeProperty("bottom");
+    g.removeProperty("padding-top");
+    g.removeProperty("transform");
     g.setProperty("background", "transparent", "important");
     if (large) {
       /* centre verticaux alignes : onglets, boutons (Rechercher, Soutenir) et
@@ -116,7 +106,10 @@
       /* menu aligne a droite, juste avant les boutons : l'espace libre reste
          entre le nom et les onglets, jamais sur le nom */
       g.setProperty("justify-content", "flex-end", "important");
-      g.setProperty("gap", changeClamp(place), "important");
+      /* Ecart resserre : le script imposait clamp(8px, 1.6vw, 22px), soit
+         22 px par onglet a 1400 px. Avec les six rubriques, ce seul ecart
+         ajoutait 110 px et poussait le menu sur les boutons. */
+      g.setProperty("gap", "8px", "important");
       g.setProperty("padding-left", "0", "important");
       g.setProperty("padding-right", "0", "important");
       g.setProperty("margin", "0", "important");
@@ -154,14 +147,11 @@
         lg.setProperty("translate", "none", "important");
       }
     }
-    /* le menu occupe EXACTEMENT la zone libre entre le nom et les boutons :
-       ni plus (il recouvrirait le nom), ni moins (les onglets deborderaient a
-       droite) ; la densite choisie plus haut fait tenir les onglets dedans */
-    g.setProperty("width", Math.round(Math.max(0, fin - debut)) + "px", "important");
-    g.setProperty("min-width", "0", "important");
-    g.setProperty("max-width", "none", "important");
-    g.setProperty("right", "auto", "important");
-    g.setProperty("left", Math.round(debut) + "px", "important");
+    /* AUCUNE COORDONNEE HORIZONTALE ICI.
+       Ce bloc ecrivait `left: debut px`, `width: place px` et `right: auto` :
+       c'est lui qui placait le menu en flottant au milieu de la page, sous le
+       nom, des que la fenetre se resserrait. Le CSS (`brand.css`) le cale sur
+       le bord droit de la barre ; on n'ajoute rien par-dessus. */
     g.setProperty("transform", "none", "important");
     g.setProperty("translate", "none", "important");
     g.setProperty("z-index", "900", "important");
