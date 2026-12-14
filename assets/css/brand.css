@@ -1846,3 +1846,39 @@ html body .site-header .site-nav .nav__panel .nav__links { column-gap: 14px !imp
    au panneau lui-meme pour que les enfants ne puissent pas s'echapper */
 html body .site-header .site-nav .nav__panel,
 html body > #site-nav.nav .nav__panel { contain: layout paint !important; }
+
+/* Le panneau est eclairci par des regles plus loin dans le fichier
+   (html body > .site-header ...) : on reaffirme ici la mise en page
+   compacte en toute fin de feuille, pour qu'elle gagne. */
+html body .site-header .site-nav .nav__panel {
+  overflow: hidden !important;
+  scrollbar-width: none !important;
+  padding: 16px 18px !important;
+  column-gap: 22px !important;
+}
+html body .site-header .site-nav .nav__panel::-webkit-scrollbar { width: 0 !important; height: 0 !important; display: none !important; }
+html body .site-header .site-nav .nav__panel .nav__links {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  column-gap: 14px !important;
+  row-gap: 0 !important;
+  align-items: start !important;
+  align-content: start !important;
+}
+html body .site-header .site-nav .nav__panel .nav__links > .nav__col { grid-row: 1 !important; margin: 0 !important; padding: 0 !important; min-width: 0 !important; }
+html body .site-header .site-nav .nav__panel .nav__links > .nav__col:nth-child(1) { grid-column: 1 !important; }
+html body .site-header .site-nav .nav__panel .nav__links > .nav__col:nth-child(2) { grid-column: 2 !important; }
+html body .site-header .site-nav .nav__panel .nav__links > .nav__col:nth-child(3) { grid-column: 3 !important; }
+html body .site-header .site-nav .nav__panel .nav__links > .nav__all { grid-column: 1 / -1 !important; grid-row: 2 !important; }
+html body .site-header .site-nav .nav__panel .nav__column { margin: -16px -18px -16px 0 !important; }
+
+/* La colonne photo doit aller jusqu'au bord : marges negatives ALIGNEES sur
+   le padding reel du panneau (18 px), sinon il reste 24 px blancs a droite. */
+html body > .site-header .site-nav .nav__panel .nav__column,
+html body .site-header .site-nav .nav__panel .nav__column { margin: -16px -18px -16px 0 !important; }
+
+/* Regles PLUS SPECIFIQUES que "html body .site-nav .nav__panel > .nav__column"
+   (-24 px) : la colonne photo va jusqu'aux bords du panneau (padding 18px). */
+html body .site-header .site-nav.nav .nav__panel > .nav__column { margin: -16px -18px -16px 0 !important; }
+
+html body .site-header .site-nav.nav .nav__panel > .nav__column { margin: 0 -18px 0 0 !important; align-self: stretch !important; }
