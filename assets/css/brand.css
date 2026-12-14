@@ -1882,3 +1882,165 @@ html body .site-header .site-nav .nav__panel .nav__column { margin: -16px -18px 
 html body .site-header .site-nav.nav .nav__panel > .nav__column { margin: -16px -18px -16px 0 !important; }
 
 html body .site-header .site-nav.nav .nav__panel > .nav__column { margin: 0 -18px 0 0 !important; align-self: stretch !important; }
+
+/* ==========================================================================
+   MISE EN PAGE DEFINITIVE DE L'EN-TETE (2026-12)
+   Le menu principal vit DANS la barre, entre le logo et les boutons :
+     .header__inner : flex  [ .brand ] [ nav.site-nav (flex:1) ] [ .header__actions ]
+   Plus aucune position fixed ni coordonnee en pixels : le menu ne peut
+   plus chevaucher Rechercher / les langues / Soutenir, a aucune largeur.
+   ========================================================================== */
+@media (min-width: 861px) {
+  html body .site-header .header__inner {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0 !important;
+    padding: 0 28px 0 32px !important;
+    box-sizing: border-box !important;
+    height: 78px !important;
+    min-height: 78px !important;
+  }
+  html body .site-header .header__inner > .brand {
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+    margin-right: 16px !important;
+  }
+  /* le menu : colonne centrale souple, jamais plus large que la place libre */
+  html body .site-header .header__inner > nav.site-nav,
+  html body .site-header .header__inner > nav.site-nav.nav--in-header,
+  html body .site-header nav.site-nav.nav--in-header {
+    position: static !important;
+    inset: auto !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+    height: 40px !important;
+    margin: 0 8px !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    background: transparent !important;
+    transform: none !important;
+    z-index: 900 !important;
+    order: 2 !important;
+  }
+  html body .site-header .header__inner > nav.site-nav > .nav__item {
+    order: 2 !important;
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+  html body .site-header .header__inner > nav.site-nav > .nav__item > .nav__link {
+    padding: 0 8px !important;
+    font-size: 13px !important;
+    letter-spacing: -.005em !important;
+    white-space: nowrap !important;
+  }
+  /* les boutons a droite : jamais comprimes par le menu */
+  html body .site-header .header__inner > .header__actions {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin-left: auto !important;
+    order: 3 !important;
+  }
+  /* le menu qui resterait frere de la barre (avant que header.js ne le range) */
+  html body > .site-header > nav.site-nav:not(.nav--in-header) {
+    position: fixed !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}
+
+/* le trait ocre au-dessus de la pastille « Reconnue d'utilite publique » : supprime */
+html body > .site-header .brand__tag::before,
+html body > .site-header .brand .brand__tag::before,
+html body > .site-header .brand__text .brand__tag::before,
+html body > .site-header .brand__tag::after,
+html body > .site-header .brand .brand__tag::after {
+  display: none !important;
+  content: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  border: 0 !important;
+  background: none !important;
+}
+
+/* Variables pilotees par header.js : taille/padding des onglets, jamais plus
+   grands que la place disponible entre le logo et les boutons. */
+html body .site-header .header__inner > nav.site-nav > .nav__item > .nav__link {
+  font-size: var(--nav-fs, 13px) !important;
+  padding-left: var(--nav-pad, 8px) !important;
+  padding-right: var(--nav-pad, 8px) !important;
+}
+html body .site-header .header__inner > nav.site-nav { gap: 4px !important; }
+html body .site-header .header__inner > nav.site-nav > .nav__item { flex: 0 0 auto !important; min-width: 0 !important; }
+
+/* les onglets se dimensionnent sur leur contenu (sans largeur fixe imposee
+   ailleurs : c'est elle qui les empechait de retrecir sous ~1000px) */
+html body .site-header .header__inner > nav.site-nav > .nav__item > .nav__link {
+  width: auto !important;
+  min-width: 0 !important;
+  flex: 0 1 auto !important;
+  box-sizing: border-box !important;
+}
+html body .site-header .header__inner > nav.site-nav > .nav__item > .nav__link > * { flex: 0 0 auto !important; margin: 0 !important; padding: 0 !important; }
+
+/* ---- Mobile (<= 860 px) : le menu est dans un tiroir (.js .site-nav.opened
+   en fixed) ; les regles de mise en page ci-dessus ne doivent pas le rendre
+   en pleine largeur. On remet le tiroir d'origine (top:0, right:0,
+   hauteur 100vh, visibility hidden tant que ferme). ---- */
+@media (max-width: 860px) {
+  html body .site-header .header__inner { padding: 0 16px !important; }
+  html body .site-header .site-nav.nav,
+  html body .site-header .site-nav.nav.opened {
+    position: fixed !important;
+    top: 0 !important; left: auto !important;
+    right: 0 !important; bottom: 0 !important;
+    width: min(86vw, 360px) !important;
+    height: 100vh !important;
+    margin: 0 !important;
+    padding: 84px 18px 24px !important;
+    display: block !important;
+    flex-direction: column !important;
+    overflow-y: auto !important;
+    background: var(--paper, #f7f4ec) !important;
+    z-index: 1200 !important;
+    transform: translateX(100%) !important;
+    transition: transform .25s ease, visibility .25s ease !important;
+    visibility: hidden !important;
+    box-shadow: -18px 0 40px rgba(10, 40, 50, .25) !important;
+  }
+  html body .site-header .site-nav.nav.opened {
+    transform: translateX(0) !important;
+    visibility: visible !important;
+  }
+  html body .site-header .site-nav.nav .nav__item { display: block !important; position: static !important; order: 0 !important; }
+  html body .site-header .site-nav.nav .nav__link { display: flex !important; justify-content: space-between !important; font-size: 15px !important; padding: 12px 4px !important; }
+  html body .site-header .site-nav.nav .nav__panel { position: absolute !important; left: 0 !important; right: 0 !important; top: auto !important; width: auto !important; }
+}
+
+/* Mobile : le nom de la marque ne doit pas passer sous le bouton hamburger */
+@media (max-width: 860px) {
+  html body .site-header .header__inner .brand { max-width: calc(100vw - 90px) !important; overflow: hidden !important; }
+  html body .site-header .header__inner .brand__name { font-size: 16px !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+  html body .site-header .header__inner .brand__text { min-width: 0 !important; }
+  html body .site-header .header__inner .header__actions { margin-left: auto !important; }
+}
+
+@media (max-width: 480px) {
+  html body .site-header .header__inner .brand__name { font-size: 14px !important; }
+  html body .site-header .header__inner .brand__lock { width: 36px !important; height: 36px !important; }
+}

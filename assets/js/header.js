@@ -35,14 +35,17 @@
      donc remonte d'un cran, dans `.site-header` lui-meme. Sur telephone il
      reste dans la barre : le tiroir garde son ancrage. */
   function setNavLayer() {
-    var dessus = window.matchMedia("(min-width: 861px)").matches;
-    if (dessus && nav.parentNode !== header) {
-      header.appendChild(nav);
-      nav.classList.add("nav--in-header");
-    } else if (!dessus && nav.classList.contains("nav--in-header")) {
-      var barre = header.querySelector(".header__inner") || header.querySelector(".shell");
-      if (barre) { barre.appendChild(nav); nav.classList.remove("nav--in-header"); }
+    /* Le menu principal vit DANS la barre (flux flex : logo | menu | boutons).
+       On le range comme enfant de .header__inner, juste avant .header__actions.
+       Sur mobile (< 861 px) il reste un enfant de .header__inner (tiroir). */
+    var bar = header.querySelector(".header__inner") || header.querySelector(".shell");
+    if (!bar) return;
+    var acts = bar.querySelector(".header__actions");
+    if (nav.parentNode !== bar) {
+      if (acts) { bar.insertBefore(nav, acts); } else { bar.appendChild(nav); }
     }
+    if (window.matchMedia("(min-width: 861px)").matches) nav.classList.add("nav--in-header");
+    else nav.classList.remove("nav--in-header");
   }
   setNavLayer();
 
@@ -66,129 +69,96 @@
      boutons (Rechercher, langues, Soutenir) : meme haut que la barre du logo,
      meme hauteur, donc il se pose DANS la barre et plus sous le bandeau. */
   function positionNav() {
-    var acts = header.querySelector(".header__actions");
-    var bar = header.querySelector(".header__inner") || header.querySelector(".shell");
-    if (!nav || !bar) return;
+    if (!nav || !header) return;
+    /* d'abord les onglets : le CSS les dimensionne par --nav-fs / --nav-pad
+       (declarees avec !important, donc seules des variables peuvent leur
+       echapper). Le CSS brand.css ecrit `html body .site-header .header__inner
+       > nav.site-nav > .nav__item > .nav__link { padding: 0 8px; font-size:
+       13px }` et serait prioritaire sur les styles inline : on ecrit donc
+       les variables sur :root et le bloc CSS final les consomme. */
+    var g = nav.style;
 
     if (mqMobile.matches) {
-      ["top", "left", "width", "height", "right"].forEach(function (k) { nav.style.removeProperty(k); });
+      ["top", "left", "width", "height", "right", "bottom", "position", "inset", "transform", "visibility", "display", "flex", "gap", "margin", "padding", "align-items", "justify-content", "flex-wrap", "order", "z-index", "pointer-events", "background", "max-width", "min-width"].forEach(function (k) { g.removeProperty(k); });
+      ["--nav-fs", "--nav-pad"].forEach(function (v) { root.style.removeProperty(v); });
+      Array.prototype.slice.call(nav.children).forEach(function (c) {
+        if (c.classList && c.classList.contains("nav__item")) { c.style.removeProperty("flex"); c.style.removeProperty("display"); c.style.removeProperty("align-items"); c.style.removeProperty("order"); c.style.removeProperty("position"); c.style.removeProperty("min-width"); }
+      });
+      Array.prototype.forEach.call(nav.querySelectorAll(".nav__link"), function (a) { a.style.removeProperty("font-size"); a.style.removeProperty("padding-left"); a.style.removeProperty("padding-right"); });
       return;
     }
 
-    var r = bar.getBoundingClientRect();
-    if (!r.height) return;
-    var brand = header.querySelector(".brand");
-    var debut = brand ? brand.getBoundingClientRect().right + 26 : r.left + 24;
-    var fin = acts ? acts.getBoundingClientRect().left - 24 : r.right - 24;
-    /* Plus de sortie anticipee : un `return` ici laissait le menu a son `left`
-       fixe de la feuille de style (430 px, 490 px ou 210 px selon la media
-       query) et il passait sous le nom. On calcule toujours la place, et la
-       police des onglets s'adapte a ce qui reste. */
-
-    /* le menu tient entierement dans la bande creme : au-dessus de 861 px il
-       prend sa hauteur, sa position et sa respiration horizontale. Sous ce
-       seuil (menu en tiroir), header.js s'en tient au strict necessaire. */
-    var large = window.matchMedia("(min-width: 861px)").matches;
-
-    var g = nav.style;
-    /* ni `top` ni `height` ne sont ecrits : la position verticale est celle
-       du CSS (`top: 50%` + `translateY(-50%)` dans la barre). Les ecrire en
-       pixels ici recreait le decalage des que la barre changeait de hauteur. */
-    g.removeProperty("top");
-    g.removeProperty("height");
-    /* ONGLETS TOUJOURS VISIBLES : le menu est place par le CSS a droite de la
-       barre (position absolute + right 0), il ne peut donc pas recouvrir le
-       nom. La place REELLE qui lui reste = celle de la barre moins la marque
-       et les boutons ; la police des onglets s'y adapte par mesure. */
-    var place = fin - debut;
+    /* Bureau : le menu est un ENFANT FLEX de la barre (logo | menu | boutons).
+       Le CSS (brand.css, bloc « MISE EN PAGE DEFINITIVE ») le pose : ici on
+       n'ecrit que ce que le CSS ne peut pas savoir seul : la taille des
+       onglets pour qu'ils tiennent dans la place restante, et l'ordre. */
+    g.setProperty("display", "flex", "important");
+    g.setProperty("align-items", "center", "important");
+    g.setProperty("justify-content", "flex-end", "important");
+    g.setProperty("flex-wrap", "nowrap", "important");
     g.setProperty("visibility", "visible", "important");
-    /* les onglets du menu principal sont poses cote a cote, comme dans le
-       sous-menu : sans cela leur display block (defaut) les empile hors de
-       la boite du menu et certains passent sous le nom */
-    Array.prototype.forEach.call(nav.children, function (c) {
-      if (c.classList && c.classList.contains("nav__item")) {
-        c.style.setProperty("display", "inline-flex", "important");
-        c.style.setProperty("align-items", "center", "important");
-        c.style.setProperty("flex", "0 0 auto", "important");
-      }
-    });
-    /* HAUTEUR ET POSITION VERTICALE : CELLES DE LA BARRE, POINT.
-       Ce bloc calculait `top: milieu du nom - 39` et imposait 78 px de haut :
-       la bande du menu descendait alors sous la barre creme et les onglets
-       apparaissaient a cheval sur la separation. Le CSS place le menu en
-       `top: 50%` / `translateY(-50%)` dans la barre : aucune coordonnee
-       n'est plus ecrite ici, donc le menu ne peut plus se decaler. */
-    g.removeProperty("bottom");
-    g.removeProperty("padding-top");
-    g.removeProperty("transform");
-    g.setProperty("background", "transparent", "important");
-    if (large) {
-      /* centre verticaux alignes : onglets, boutons (Rechercher, Soutenir) et
-         marque sur la meme mediane de la bande */
-      g.setProperty("display", "flex", "important");
-      g.setProperty("align-items", "center", "important");
-      /* menu aligne a droite, juste avant les boutons : l'espace libre reste
-         entre le nom et les onglets, jamais sur le nom */
-      g.setProperty("justify-content", "flex-end", "important");
-      /* Ecart resserre : le script imposait clamp(8px, 1.6vw, 22px), soit
-         22 px par onglet a 1400 px. Avec les six rubriques, ce seul ecart
-         ajoutait 110 px et poussait le menu sur les boutons. */
-      g.setProperty("gap", "8px", "important");
-      g.setProperty("padding-left", "0", "important");
-      g.setProperty("padding-right", "0", "important");
-      g.setProperty("margin", "0", "important");
-      /* les anciennes regles posaient la liste en dur (gauchement 105 px au
-         lieu de 38, largeur 226 px) : la liste reprend utilement toute la
-         place, centree, sans hauteur imposee */
-      /* la liste du menu principal uniquement : `nav.querySelector` ramenerait
-         la premiere liste d'un sous-menu (premier enfant du nav) */
-      var liste = nav.querySelector(":scope > .nav__list") || Array.prototype.filter.call(nav.children, function (e) { return e.classList && e.classList.contains("nav__list"); })[0];
-      /* onglets poses directement dans le menu (pas de liste englobante),
-         comme sur le site de reference : ils gardent leur taille et la
-         respiration se fait par l'ecart ci-dessus */
-      var onglets = Array.prototype.filter.call(nav.children, function (e) { return e.classList && e.classList.contains("nav__item"); });
-      onglets.forEach(function (it) { it.style.setProperty("flex", "0 0 auto", "important"); });
-      if (liste) {
-        var lg = liste.style;
-        lg.setProperty("position", "static", "important");
-        lg.setProperty("top", "auto", "important");
-        lg.setProperty("left", "auto", "important");
-        lg.setProperty("right", "auto", "important");
-        lg.setProperty("bottom", "auto", "important");
-        lg.setProperty("width", "auto", "important");
-        lg.setProperty("height", "auto", "important");
-        lg.setProperty("min-height", "0", "important");
-        lg.setProperty("max-width", "none", "important");
-        lg.setProperty("margin", "0", "important");
-        lg.setProperty("padding-left", "0", "important");
-        lg.setProperty("padding-right", "0", "important");
-        lg.setProperty("display", "flex", "important");
-        lg.setProperty("flex-direction", "row", "important");
-        lg.setProperty("flex-wrap", "nowrap", "important");
-        lg.setProperty("align-items", "center", "important");
-        lg.setProperty("justify-content", "center", "important");
-        lg.setProperty("transform", "none", "important");
-        lg.setProperty("translate", "none", "important");
-      }
-    }
-    /* AUCUNE COORDONNEE HORIZONTALE ICI.
-       Ce bloc ecrivait `left: debut px`, `width: place px` et `right: auto` :
-       c'est lui qui placait le menu en flottant au milieu de la page, sous le
-       nom, des que la fenetre se resserrait. Le CSS (`brand.css`) le cale sur
-       le bord droit de la barre ; on n'ajoute rien par-dessus. */
-    g.setProperty("transform", "none", "important");
-    g.setProperty("translate", "none", "important");
-    g.setProperty("z-index", "900", "important");
     g.setProperty("pointer-events", "auto", "important");
     g.setProperty("background", "transparent", "important");
+    g.setProperty("position", "static", "important");
+    g.setProperty("transform", "none", "important");
 
-    if (acts) {
-      var ar = acts.getBoundingClientRect();
-      if (ar.width) root.style.setProperty("--actions-w", px(ar.width));
+    var items = Array.prototype.filter.call(nav.children, function (c) {
+      return c.classList && c.classList.contains("nav__item");
+    });
+    items.forEach(function (it) {
+      it.style.setProperty("display", "inline-flex", "important");
+      it.style.setProperty("align-items", "center", "important");
+      it.style.setProperty("flex", "0 1 auto", "important");
+      it.style.setProperty("min-width", "0", "important");
+      it.style.setProperty("order", "2", "important");
+    });
+
+    /* mesure : largeur naturelle des onglets a 13 px */
+    var dispo = nav.clientWidth - 2;
+    if (dispo > 60) {
+      var lks = [];
+      items.forEach(function (it) {
+        var lk = it.querySelector(".nav__link");
+        if (lk) lks.push(lk);
+      });
+      g.setProperty("gap", "4px", "important");
+      items.forEach(function (it) { it.style.setProperty("flex", "0 0 auto", "important"); });
+      lks.forEach(function (lk) { lk.style.removeProperty("font-size"); lk.style.setProperty("padding-left", "6px", "important"); lk.style.setProperty("padding-right", "6px", "important"); });
+      var naturel = 0;
+      lks.forEach(function (lk) { naturel += lk.getBoundingClientRect().width; });
+      naturel += (lks.length - 1) * 4;
+      var fs = 13;
+      if (naturel > dispo) {
+        /* la largeur des onglets n'est PAS proportionnelle a la police : le
+           chevron et le padding ont une taille fixe. On estime le contenu
+           textuel (largeur - 6 a droite du chevron - 16 de padding) et on
+           cherche la police qui fait tenir la somme dans `dispo`. */
+        var suivant = function (p) {
+          var largeur = (lks.length - 1) * 4;
+          lks.forEach(function (lk) {
+            var w0 = lk.getBoundingClientRect().width;   /* largeur a 13 px */
+            var textuel = w0 - 22 - 16;                   /* chevron+marge 22, padding 16 */
+            largeur += textuel * (p / 13) + 16 + 22;
+          });
+          return largeur;
+        };
+        var lo = 9, hi = 13;
+        for (var it2 = 0; it2 < 8; it2++) {
+          var mid = (lo + hi) / 2;
+          if (suivant(mid) <= dispo) lo = mid; else hi = mid;
+        }
+        fs = Math.floor(lo * 10) / 10;
+        lks.forEach(function (lk) { lk.style.setProperty("font-size", fs + "px", "important"); });
+      } else {
+        lks.forEach(function (lk) { lk.style.removeProperty("font-size"); });
+      }
+      items.forEach(function (it) { it.style.setProperty("flex", "0 1 auto", "important"); });
+      root.style.setProperty("--nav-fs", fs + "px");
+      root.style.setProperty("--nav-pad", "6px");
     }
   }
 
-  function openLinkOf(item) {
+    function openLinkOf(item) {
     var a = item.querySelector(".nav__link");
     if (!a) {
       a = Array.prototype.filter.call(item.querySelectorAll("a"), function (x) {
