@@ -1181,3 +1181,39 @@ html body > nav.site-nav .nav__panel .nav__col + .nav__col { margin-top: 0; }
     html body > nav.site-nav { gap: 3px !important; }
   }
 }
+
+/* ==========================================================================
+   BANDEAU — corriges (chevauchement Rechercher / Contact)
+   --------------------------------------------------------------------------
+   Sous 1360 px la pastille de recherche passe a 40 px mais .header__search
+   garde `overflow: visible` (brand.css) : son <span>Rechercher</span> reste
+   peint HORS de la pastille et se superpose aux onglets. On masque le span
+   (comme l input) et on coupe ce qui depasse.
+   ========================================================================== */
+@media (min-width: 861px) and (max-width: 1360px) {
+  html body > .site-header .header__search span,
+  html body > .site-header .header__search input { display: none !important; }
+  html body > .site-header .header__search {
+    width: 40px !important; min-width: 40px !important; max-width: 40px !important;
+    padding: 0 !important; gap: 0 !important;
+    justify-content: center !important; align-items: center !important;
+    overflow: hidden !important; box-sizing: border-box !important;
+  }
+  html body > .site-header .header__search svg { margin: 0 auto !important; }
+}
+@media (min-width: 1361px) {
+  html body > .site-header .header__search span,
+  html body > .site-header .header__search input { display: inline-block !important; }
+  html body > .site-header .header__search {
+    width: 150px !important; min-width: 0 !important;
+    padding: 0 14px !important; gap: 8px !important;
+    justify-content: flex-start !important; box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+}
+/* le menu se cale toujours a GAUCHE de la barre d actions (jamais dessus) */
+@media (min-width: 861px) {
+  html body > nav.site-nav {
+    right: calc(var(--actions-w, 387px) + 28px + 28px) !important;
+  }
+}

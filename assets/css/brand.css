@@ -716,11 +716,11 @@ html body > .site-header .site-nav .nav__panel[data-panel="standard"] { width: 6
 html body > .site-header .site-nav .nav__panel[data-panel="medium"] { width: 700px !important; max-width: calc(100vw - 32px) !important; }
 
 /* largeurs : Programmes et La Fondation 640, Impact 560, Agir / Actualites 480 */
-html body > .site-header .site-nav .nav__item:nth-child(1) .nav__panel { width: 900px !important; }
-html body > .site-header .site-nav .nav__item:nth-child(2) .nav__panel { width: 940px !important; }
-html body > .site-header .site-nav .nav__item:nth-child(3) .nav__panel { width: 860px !important; }
-html body > .site-header .site-nav .nav__item:nth-child(4) .nav__panel { width: 860px !important; }
-html body > .site-header .site-nav .nav__item:nth-child(5) .nav__panel { width: 820px !important; }
+html body > .site-header .site-nav .nav__item:nth-child(1) .nav__panel { width: 780px !important; }
+html body > .site-header .site-nav .nav__item:nth-child(2) .nav__panel { width: 760px !important; }
+html body > .site-header .site-nav .nav__item:nth-child(3) .nav__panel { width: 680px !important; }
+html body > .site-header .site-nav .nav__item:nth-child(4) .nav__panel { width: 660px !important; }
+html body > .site-header .site-nav .nav__item:nth-child(5) .nav__panel { width: 640px !important; }
 
 /* largeur par rubrique, quelle que soit la structure du menu.
    Demandes de l'utilisateur : panneaux plus larges, colonnes plus aerees
@@ -1016,38 +1016,125 @@ html body > #site-nav.nav .nav__panel .nav__col > .nav__list { margin-block-star
   html body > #site-nav.nav .nav__panel .nav__link strong { color: #1a4c59 !important; }
 }
 
-/* --- Sous-menu : code de mise en page neuf -----------------------------------
-   Les anciennes listes du menu (marges, listes imbriquees) s'appliquaient mal
-   au panneau pose en position fixe. Ce bloc definit a lui seul la mise en page
-   du panneau ; il vient apres tout le reste, donc il l'emporte. */
+/* --- Sous-menu : mise en page COMPACTE (reprise de la reference 0ca729c)
+   ---------------------------------------------------------------
+   Meme composition que la version referencee : liens en grille (2 colonnes)
+   + card promo 218 px ; padding 24, gaps 22/26 ; liens 14.5/12.5 ;
+   groupes ochre 10.5 ; liens « tout voir » 13.5. La hauteur est serree
+   (espaces 8px entre les entrees, groupes 12px de marge basse) pour que
+   la carte fasse ~ 480-520 px au lieu de 560+. */
 @media (min-width: 861px) {
-  html body > #site-nav.nav .nav__panel { overflow: hidden !important; }
-  html body > #site-nav.nav .nav__panel .nav__links {
-    position: static;
+  html body > nav.site-nav .nav__panel {
     display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    grid-template-areas: "c1 c2" "c3 c3" "all all" !important;
+    grid-template-columns: minmax(0, 1fr) var(--promo-w, 218px) !important;
+    column-gap: 26px !important;
+    row-gap: 0 !important;
     align-content: start !important;
-    gap: 22px 30px !important;
+    align-items: stretch !important;
+    box-sizing: border-box !important;
+    padding: 22px 24px !important;
+    overflow: hidden !important;
+  }
+  /* dans le bloc promo, on ne change pas la largeur : reste 218px */
+  html body > #site-nav.nav .nav__panel .nav__links {
+    display: block !important;
     margin: 0 !important;
     padding: 0 !important;
+    min-width: 0 !important;
+  }
+  html body > #site-nav.nav .nav__panel .nav__col {
+    width: auto !important; min-width: 0 !important;
+    height: auto !important; min-height: 0 !important; max-height: none !important;
+    margin: 0 !important; padding: 0 !important; border: 0 !important;
+    display: block !important; overflow: visible !important; position: static !important;
     transform: none !important;
   }
-  html body > #site-nav.nav .nav__panel .nav__col { width: auto !important; min-width: 0 !important; height: auto !important; min-height: 0 !important; max-height: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; position: static !important; display: block !important; overflow: visible !important; transform: none !important; }
-  html body > #site-nav.nav .nav__panel .nav__col:nth-of-type(1) { grid-area: c1 !important; }
-  html body > #site-nav.nav .nav__panel .nav__col:nth-of-type(2) { grid-area: c2 !important; }
-  html body > #site-nav.nav .nav__panel .nav__col:nth-of-type(3) { grid-area: c3 !important; }
-  html body > #site-nav.nav .nav__panel .nav__group { display: block !important; margin: 0 0 12px !important; padding: 0 !important; height: auto !important; font-size: 10.5px !important; letter-spacing: .14em !important; text-transform: uppercase !important; color: #b8792f !important; }
-  html body > #site-nav.nav .nav__panel .nav__list { display: flex !important; flex-direction: column !important; flex-wrap: nowrap !important; justify-content: flex-start !important; align-items: stretch !important; transform: none !important; position: static !important; margin: 0 !important; padding: 0 !important; height: auto !important; width: auto !important; list-style: none !important; overflow: visible !important; }
-  html body > #site-nav.nav .nav__panel .nav__list > li { display: block !important; margin: 0 0 12px !important; padding: 0 !important; border: 0 !important; height: auto !important; width: auto !important; float: none !important; }
+  html body > #site-nav.nav .nav__panel .nav__group {
+    display: block !important;
+    margin: 0 0 8px !important; padding: 0 !important;
+    height: auto !important;
+    font-size: 10.5px !important; font-weight: 600 !important;
+    letter-spacing: .14em !important; text-transform: uppercase !important;
+    line-height: 1.2 !important;
+    color: #b8792f !important;
+  }
+  html body > #site-nav.nav .nav__panel .nav__col + .nav__col .nav__group { margin-top: 16px !important; }
+  html body > #site-nav.nav .nav__panel .nav__list {
+    display: flex !important; flex-direction: column !important;
+    flex-wrap: nowrap !important; justify-content: flex-start !important;
+    align-items: stretch !important;
+    margin: 0 !important; padding: 0 !important;
+    height: auto !important; width: auto !important;
+    list-style: none !important; overflow: visible !important;
+    position: static !important; transform: none !important;
+  }
+  html body > #site-nav.nav .nav__panel .nav__list > li {
+    display: block !important; margin: 0 0 8px !important; padding: 0 !important;
+    border: 0 !important; height: auto !important; width: auto !important; float: none !important;
+  }
   html body > #site-nav.nav .nav__panel .nav__list > li:last-child { margin-bottom: 0 !important; }
-  html body > #site-nav.nav .nav__panel .nav__link { display: block !important; margin: 0 !important; padding: 0 !important; height: auto !important; width: auto !important; transform: none !important; position: static !important; font-size: 14px !important; line-height: 1.3 !important; font-weight: 700 !important; color: #1a4c59 !important; }
-  html body > #site-nav.nav .nav__panel .nav__link strong { display: block !important; margin: 0 0 3px !important; padding: 0 !important; height: auto !important; font-size: 14px !important; line-height: 1.3 !important; font-weight: 700 !important; color: #1a4c59 !important; }
-  html body > #site-nav.nav .nav__panel .nav__link span { display: block !important; margin: 0 !important; padding: 0 !important; height: auto !important; font-size: 12.5px !important; line-height: 1.4 !important; font-weight: 400 !important; color: #4d6b74 !important; }
-  html body > #site-nav.nav .nav__panel .nav__col:nth-of-type(3) > .nav__list { display: grid !important; grid-template-columns: 1fr 1fr 1fr !important; gap: 0 30px !important; }
-  html body > #site-nav.nav .nav__panel .nav__links > .nav__all { grid-area: all !important; display: flex !important; align-items: center !important; gap: 10px !important; margin: 0 !important; padding: 14px 0 0 !important; height: auto !important; border-top: 1px solid rgba(26, 76, 89, .12) !important; font-size: 14px !important; font-weight: 700 !important; color: #1a4c59 !important; transform: none !important; }
+  html body > #site-nav.nav .nav__panel .nav__link {
+    display: block !important;
+    margin: 0 !important; padding: 0 !important;
+    height: auto !important; width: auto !important;
+    position: static !important; transform: none !important;
+    font-size: 14px !important; line-height: 1.3 !important; font-weight: 600 !important;
+    color: #1a4c59 !important;
+  }
+  html body > #site-nav.nav .nav__panel .nav__link strong {
+    display: block !important;
+    margin: 0 0 2px !important; padding: 0 !important;
+    height: auto !important;
+    font-size: 14px !important; line-height: 1.3 !important; font-weight: 600 !important;
+    color: #1a4c59 !important;
+  }
+  html body > #site-nav.nav .nav__panel .nav__link span {
+    display: block !important;
+    margin: 0 !important; padding: 0 !important;
+    height: auto !important;
+    font-size: 12.5px !important; line-height: 1.35 !important; font-weight: 400 !important;
+    color: #4d6b74 !important;
+  }
+  /* la colonne 3 (LE RENOUVEAU) passe en 3 colonnes sur toute la largeur */
+  html body > #site-nav.nav .nav__panel .nav__links > .nav__all {
+    grid-area: all !important;
+    display: flex !important; align-items: center !important; gap: 10px !important;
+    margin: 12px 0 0 !important; padding: 10px 0 0 !important;
+    height: auto !important;
+    border-top: 1px solid rgba(26, 76, 89, .12) !important;
+    font-size: 13.5px !important; font-weight: 600 !important;
+    color: #1a4c59 !important;
+  }
+  /* la photo : colonne 2, bord a bord, angles arrondis a droite */
+  html body > .site-nav .nav__panel > .nav__column {
+    grid-column: 2 !important;
+    grid-row: 1 / -1 !important;
+    align-self: stretch !important;
+    min-width: 0 !important;
+    margin: -22px -24px -22px 0 !important;
+    border-radius: 12px !important;
+    background: #123a3a !important;
+    overflow: hidden !important;
+  }
+  html body > .site-nav .nav__panel > .nav__column .nav__promo {
+    display: block !important; width: 100% !important; height: 100% !important;
+    margin: 0 !important; padding: 0 !important; border-radius: 0 !important;
+    position: relative !important;
+  }
+  html body > .site-nav .nav__panel > .nav__column .nav__promo img {
+    position: absolute !important; inset: 0 !important;
+    width: 100% !important; height: 100% !important;
+    object-fit: cover !important; object-position: center top !important;
+    opacity: 1 !important; border-radius: 0 !important;
+  }
+  html body > .site-nav .nav__panel > .nav__column .nav__promo-body {
+    position: absolute !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
+    display: flex !important; flex-direction: column !important; gap: 4px !important;
+    padding: 56px 14px 14px !important;
+    background: linear-gradient(to top, rgba(18, 58, 58, .94) 10%, rgba(18, 58, 58, .55) 55%, transparent) !important;
+    color: #fff !important;
+  }
 }
-
 /* ==========================================================================
    Menu principal : onglets sur la barre creme.
    Le menu occupe la colonne libre de la bande creme (header.js pose sa
@@ -1236,7 +1323,7 @@ html body > .site-header .header__inner .brand__lock img {
 }
 /* la barre verticale, entre le medaillon et le nom */
 html body > .site-header .header__inner .brand__rule {
-  display: block !important;
+  display: none !important;
   width: 3px;
   height: 40px;
   flex: none !important;
@@ -1628,27 +1715,32 @@ footer.site-footer .footer__brand .brand__tag {
     z-index: 900 !important;
   }
 
+  /* Le panneau d'un sous-menu reste attache a son onglet (le .nav__item est son
+     repere). `header.js` calcule un decalage : le bord gauche du panneau sous
+     l'onglet, borne dans la fenetre. En fixed + `left: var(--panel-x)` le
+     calculateur du milieu (436 px du bord) debordait a gauche -> il etait
+     rabattu sur 16 px au lieu d'etre centre sous l'onglet. */
   html body > nav.site-nav .nav__panel,
   html body > .site-header .site-nav.nav .nav__panel {
     position: absolute;
-    top: var(--panel-y, 84px);
-    left: 0;
+    top: calc(100% + 6px);
+    left: 50%;
     right: auto;
-    transform: none !important;
+    transform: translateX(-50%) !important;
     margin: 0 !important;
-    width: min(900px, calc(100vw - 48px));
+    width: min(780px, calc(100vw - 48px));
     max-width: calc(100vw - 48px);
     max-height: min(70vh, calc(100vh - var(--panel-y, 84px) - 24px)) !important;
     overflow-y: auto !important;
     z-index: 950 !important;
   }
-  /* largeur par panneau, sans depasser l'ecran */
-  html body > nav.site-nav .nav__item:nth-of-type(1) .nav__panel { width: min(900px, calc(100vw - 48px)) !important; }
-  html body > nav.site-nav .nav__item:nth-of-type(2) .nav__panel { width: min(900px, calc(100vw - 48px)) !important; }
-  html body > nav.site-nav .nav__item:nth-of-type(3) .nav__panel { width: min(840px, calc(100vw - 48px)) !important; }
-  html body > nav.site-nav .nav__item:nth-of-type(4) .nav__panel { width: min(840px, calc(100vw - 48px)) !important; }
-  html body > nav.site-nav .nav__item:nth-of-type(5) .nav__panel { width: min(800px, calc(100vw - 48px)) !important; }
-  html body > nav.site-nav .nav__item:nth-of-type(6) .nav__panel { width: min(760px, calc(100vw - 48px)) !important; }
+  /* largeur par panneau : cartes compactes, jamais plus larges que l'ecran */
+  html body > .site-header .site-nav.nav .nav__item:nth-of-type(1) .nav__panel { width: min(780px, calc(100vw - 48px)) !important; --promo-w: 218px; }
+  html body > .site-header .site-nav.nav .nav__item:nth-of-type(2) .nav__panel { width: min(760px, calc(100vw - 48px)) !important; --promo-w: 218px; }
+  html body > .site-header .site-nav.nav .nav__item:nth-of-type(3) .nav__panel { width: min(680px, calc(100vw - 48px)) !important; --promo-w: 200px; }
+  html body > .site-header .site-nav.nav .nav__item:nth-of-type(4) .nav__panel { width: min(660px, calc(100vw - 48px)) !important; --promo-w: 200px; }
+  html body > .site-header .site-nav.nav .nav__item:nth-of-type(5) .nav__panel { width: min(640px, calc(100vw - 48px)) !important; --promo-w: 200px; }
+  html body > .site-header .site-nav.nav .nav__item:nth-of-type(6) .nav__panel { width: min(560px, calc(100vw - 48px)) !important; --promo-w: 190px; }
 }
 
 /* ============================================================
@@ -1682,3 +1774,75 @@ html body footer.site-footer .footer__top > div:not(.footer__brand) li span {
   font-size: 13.5px !important;
   line-height: 1.35 !important;
 }
+
+/* ============================================================
+   SOUS-MENUS : carte compacte (hauteur calee sur la fenetre)
+   Le panneau reste centre sous son onglet et borne dans l'ecran
+   (header.js) ; ici on resserre les espacements pour qu'il tienne
+   sans barre de defilement a 1400x800 ou plus.
+   ============================================================ */
+html body > #site-nav.nav .nav__panel .nav__list > li { margin: 0 0 4px !important; }
+html body > #site-nav.nav .nav__panel .nav__list > li:last-child { margin-bottom: 0 !important; }
+html body > #site-nav.nav .nav__panel .nav__group { margin: 0 0 5px !important; font-size: 10px !important; }
+html body > #site-nav.nav .nav__panel .nav__col + .nav__col .nav__group { margin-top: 10px !important; }
+html body > #site-nav.nav .nav__panel .nav__link,
+html body > #site-nav.nav .nav__panel .nav__link strong { font-size: 13.5px !important; line-height: 1.25 !important; }
+html body > #site-nav.nav .nav__panel .nav__link strong { margin: 0 0 1px !important; }
+html body > #site-nav.nav .nav__panel .nav__link span { font-size: 12px !important; line-height: 1.3 !important; }
+html body > #site-nav.nav .nav__panel .nav__links > .nav__all { margin: 8px 0 0 !important; padding: 8px 0 0 !important; font-size: 13px !important; }
+html body > nav.site-nav .nav__panel { padding: 16px 18px !important; column-gap: 22px !important; }
+html body > .site-nav .nav__panel > .nav__column { margin: -16px -18px -16px 0 !important; }
+/* jamais de barre de defilement visible : si un panneau deborde, on la masque */
+html body > #site-nav.nav .nav__panel::-webkit-scrollbar { width: 0; height: 0; }
+html body > #site-nav.nav .nav__panel { scrollbar-width: none !important; -ms-overflow-style: none !important; }
+
+/* Memes regles, ciblees en DESCENDANT (le panneau est un DESCENDANT de
+   #site-nav, pas un enfant : les selecteurs ">" ci-dessus ne les prenaient
+   pas). C'est ce bloc qui resserre reellement les sous-menus. */
+html body .site-header .site-nav .nav__panel .nav__list > li { margin: 0 0 4px !important; }
+html body .site-header .site-nav .nav__panel .nav__group { margin: 0 0 5px !important; font-size: 10px !important; }
+html body .site-header .site-nav .nav__panel .nav__col + .nav__col .nav__group { margin-top: 10px !important; }
+html body .site-header .site-nav .nav__panel .nav__link,
+html body .site-header .site-nav .nav__panel .nav__link strong { font-size: 13.5px !important; line-height: 1.25 !important; }
+html body .site-header .site-nav .nav__panel .nav__link span { font-size: 12px !important; line-height: 1.3 !important; }
+html body .site-header .site-nav .nav__panel .nav__links > .nav__all { margin: 8px 0 0 !important; padding: 8px 0 0 !important; font-size: 13px !important; }
+html body .site-header .site-nav .nav__panel { padding: 16px 18px !important; column-gap: 22px !important; scrollbar-width: none !important; }
+html body .site-header .site-nav .nav__panel > .nav__column { margin: -16px -18px -16px 0 !important; }
+html body .site-header .site-nav .nav__panel::-webkit-scrollbar { width: 0; height: 0; display: none; }
+
+/* Disposition compacte des liens du sous-menu : les groupes partagent UNE
+   ligne de colonnes (3 colonnes egales), au lieu d'etre empiles les uns sous
+   les autres ; on divise ainsi la hauteur par deux sans reduire le texte. */
+html body .site-header .site-nav .nav__panel .nav__links {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  column-gap: 18px !important;
+  row-gap: 0 !important;
+  align-items: start !important;
+  align-content: start !important;
+}
+html body .site-header .site-nav .nav__panel .nav__links > .nav__col {
+  grid-row: 1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-width: 0 !important;
+}
+html body .site-header .site-nav .nav__panel .nav__links > .nav__col:nth-child(1) { grid-column: 1 !important; }
+html body .site-header .site-nav .nav__panel .nav__links > .nav__col:nth-child(2) { grid-column: 2 !important; }
+html body .site-header .site-nav .nav__panel .nav__links > .nav__col:nth-child(3) { grid-column: 3 !important; }
+html body .site-header .site-nav .nav__panel .nav__links > .nav__all {
+  grid-column: 1 / -1 !important;
+  grid-row: 2 !important;
+  margin: 10px 0 0 !important;
+  padding: 8px 0 0 !important;
+  border-top: 1px solid rgba(26, 76, 89, .12) !important;
+}
+html body .site-header .site-nav .nav__panel .nav__col + .nav__col .nav__group { margin-top: 0 !important; }
+
+/* Colonnes emaillees : un peu moins d'ecart entre colonnes (les libelles
+   a description longue se coupaient trop sur 3 colonnes) */
+html body .site-header .site-nav .nav__panel .nav__links { column-gap: 14px !important; }
+/* si un panneau deborde encore (grands zooms), on attribue le debordement
+   au panneau lui-meme pour que les enfants ne puissent pas s'echapper */
+html body .site-header .site-nav .nav__panel,
+html body > #site-nav.nav .nav__panel { contain: layout paint !important; }

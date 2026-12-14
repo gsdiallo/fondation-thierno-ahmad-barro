@@ -27,7 +27,6 @@
   var root = document.documentElement;
   var mqMobile = window.matchMedia("(max-width: 860px)");
   var items = Array.prototype.slice.call(nav.querySelectorAll(".nav__item.has-panel"));
-  window.__NAVFIX__ = "charge:" + Date.now();   /* sonde temporaire */
 
   /* -------------------------------------------------------- menu toujours en vue
      Le menu etait pose dans la colonne `.header__inner`. Le bandeau est fixe,
@@ -205,40 +204,54 @@
     if (!panel || !link) return;
     var margin = 16;
 
-    /* La largeur n'est fiable que panneau OUVERT : ferme, il est en
-       `display: none`, `getBoundingClientRect().width` vaut 0 et le panneau
-       restait collé a l'onglet (mesure : left 405px, debut 1211px). */
+    /* La largeur n'est fiable que panneau OUVERT. */
     item.classList.add("is-open");
     if (!link.getAttribute("aria-expanded")) link.setAttribute("aria-expanded", "true");
 
-    /* --- horizontal : le panneau est ABSOLU dans l'onglet (.nav__item est
-       le repere). Le webkit laisse un `left` en cache quand on mesure le
-       panneau ferme (370 px lus) : on remet `left` a zero, on force un calcul
-       de mise en page, puis on mesure la largeur reelle du panneau ouvert. --- */
-    panel.style.setProperty("left", "0px", "important");
+    /* Le panneau est ABSOLU dans l'onglet (.nav__item = repere). On calcule
+       son bord gauche pour le centrer sous l'onglet, en le ramenant dans les
+       marges de la fenetre : l'onglet et le panneau sont dans la meme
+       coordonnee, c'est donc un simple decalage par rapport a l'onglet. */
+    panel.style.removeProperty("left");
+    panel.style.removeProperty("right");
+    panel.style.removeProperty("--panel-x");
     void panel.offsetWidth;
 
     var tabRect = link.getBoundingClientRect();
-    var w = parseFloat(getComputedStyle(panel).width) || 0;
-    if (!w || w < 200) w = panel.getBoundingClientRect().width;
-    if (!w) w = 900;
-    /* le panneau ne peut pas etre plus large que l'ecran, moins 2 marges */
+    var w = panel.getBoundingClientRect().width;
+    if (!w || w < 200) w = parseFloat(getComputedStyle(panel).width) || 0;
+    if (!w) w = 780;
     var wMax = window.innerWidth - 2 * margin;
-    if (w > wMax) w = Math.max(0, Math.round(wMax));
+    if (w > wMax) { w = Math.max(0, Math.round(wMax)); panel.style.setProperty("width", w + "px", "important"); }
+
     var tabCentre = tabRect.left + tabRect.width / 2;
-
-    /* le panneau est relatif a l'onglet : sa bordure gauche = onglet + left */
     var finalLeft = Math.round(tabCentre - w / 2);
-    var ecart = Math.min(0, window.innerWidth - margin - (tabRect.left + finalLeft + w));
-    if (ecart < 0) finalLeft += ecart;
-    var debord = margin - (tabRect.left + finalLeft);
-    if (debord > 0) finalLeft += debord;
+    if (finalLeft + w > window.innerWidth - margin) finalLeft = window.innerWidth - margin - w;
+    if (finalLeft < margin) finalLeft = margin;
 
-    panel.style.setProperty("left", finalLeft + "px", "important");
+    var decalage = Math.round(finalLeft - tabRect.left);
+    panel.style.setProperty("left", decalage + "px", "important");
+    panel.style.setProperty("--panel-x", decalage + "px");
+    panel.style.setProperty("transform", "none", "important");
 
-    /* vertical : le bas de la barre de l'onglet, plus 6 px. L'onglet est le repere du panneau ; --panel-y borne aussi sa hauteur. */
-    var basBarre = tabRect.bottom + 6;
-    panel.style.setProperty("--panel-y", Math.round(basBarre) + "px");
+    /* vertical : 6 px sous l'onglet */
+    panel.style.setProperty("--panel-y", Math.round(tabRect.bottom + 6) + "px");
+
+    /* 2e passe apres le rendu (largeur / onglet definitifs) */
+    requestAnimationFrame(function () {
+      if (!item.classList.contains("is-open")) return;
+      var pw = panel.getBoundingClientRect().width;
+      if (!pw) return;
+      var tr = link.getBoundingClientRect();
+      var cible = Math.round(tr.left + tr.width / 2 - pw / 2);
+      if (cible + pw > window.innerWidth - margin) cible = window.innerWidth - margin - pw;
+      if (cible < margin) cible = margin;
+      var d = Math.round(cible - tr.left);
+      if (Math.abs(d - decalage) > 1) {
+        panel.style.setProperty("left", d + "px", "important");
+        panel.style.setProperty("--panel-x", d + "px");
+      }
+    });
   }
 
   /* ------------------------------------------------------ ouverture/fermeture */

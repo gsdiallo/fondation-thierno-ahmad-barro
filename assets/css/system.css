@@ -206,7 +206,7 @@ body.menu-open .menu-toggle .icon-close { display: block; }
 
 /* --- Manifeste ------------------------------------------------------------ */
 .manifesto__body p { font-size: var(--step-1); line-height: 1.6; }
-.callout { border-left: 3px solid var(--ochre); background: rgba(193, 134, 82, .08); padding: 18px 20px; border-radius: 0 12px 12px 0; font-size: .92rem; color: var(--ink-2); }
+.callout { border: 1px solid var(--line-strong); background: rgba(193, 134, 82, .06); padding: 18px 20px; border-radius: 12px; font-size: .92rem; color: var(--ink-2); }
 
 /* --- Listes --------------------------------------------------------------- */
 .check-list li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; font-size: .94rem; color: var(--ink-2); }
@@ -574,7 +574,7 @@ body:not(.has-hero) .site-header .nav__link,
 .contact-card .contact-list__icon { background: rgba(255, 255, 255, .08); color: var(--ochre-soft); }
 .contact-card a { color: var(--sand); }
 .contact-card a:hover { color: var(--ochre-soft); }
-.contact-card .callout { margin-top: 24px; background: rgba(193, 134, 82, .12); color: rgba(246, 249, 252, .82); border-left-color: var(--ochre); }
+.contact-card .callout { margin-top: 24px; background: rgba(193, 134, 82, .12); color: rgba(246, 249, 252, .82); }
 .contact-card .callout strong { color: var(--ochre-soft); }
 @media (max-width: 700px) { .form-row { grid-template-columns: 1fr; } }
 
