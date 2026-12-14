@@ -7,7 +7,13 @@
   "use strict";
 
   var header = document.querySelector(".site-header");
-  var nav = document.querySelector(".site-header .nav, .nav");
+  /* On vise la navigation principale par son identifiant : les anciens
+     bandeaux portaient aussi `.nav` (le fil d'Ariane, par exemple), et le
+     premier `.nav` trouve n'etait pas toujours le menu. */
+  var nav = document.getElementById("site-nav") ||
+            document.querySelector(".site-header nav.nav") ||
+            document.querySelector(".site-header .nav") ||
+            document.querySelector("nav.nav");
   var slot = document.querySelector(".site-header .nav-slot");
   if (!header || !nav) return;
 
@@ -21,6 +27,25 @@
   var root = document.documentElement;
   var mqMobile = window.matchMedia("(max-width: 860px)");
   var items = Array.prototype.slice.call(nav.querySelectorAll(".nav__item.has-panel"));
+  window.__NAVFIX__ = "charge:" + Date.now();   /* sonde temporaire */
+
+  /* -------------------------------------------------------- menu toujours en vue
+     Le menu etait pose dans la colonne `.header__inner`. Le bandeau est fixe,
+     mais un element fixe ne fixe pas son contenu : au defilement, la colonne
+     (et le menu avec elle) partait a -1162 px. Sur ordinateur, le menu est
+     donc remonte d'un cran, dans `.site-header` lui-meme. Sur telephone il
+     reste dans la barre : le tiroir garde son ancrage. */
+  function setNavLayer() {
+    var dessus = window.matchMedia("(min-width: 861px)").matches;
+    if (dessus && nav.parentNode !== header) {
+      header.appendChild(nav);
+      nav.classList.add("nav--in-header");
+    } else if (!dessus && nav.classList.contains("nav--in-header")) {
+      var barre = header.querySelector(".header__inner") || header.querySelector(".shell");
+      if (barre) { barre.appendChild(nav); nav.classList.remove("nav--in-header"); }
+    }
+  }
+  setNavLayer();
 
   function px(v) { return Math.round(v) + "px"; }
 
@@ -180,33 +205,40 @@
     if (!panel || !link) return;
     var margin = 16;
 
-    /* --- reprise a zero : aucune valeur d'une ouverture precedente --- */
-    panel.style.setProperty("left", "", "important");
-    panel.style.setProperty("top", "", "important");
-    panel.style.setProperty("--panel-y", "", "important");
-    panel.style.setProperty("--panel-shift", "0px");
+    /* La largeur n'est fiable que panneau OUVERT : ferme, il est en
+       `display: none`, `getBoundingClientRect().width` vaut 0 et le panneau
+       restait collé a l'onglet (mesure : left 405px, debut 1211px). */
+    item.classList.add("is-open");
+    if (!link.getAttribute("aria-expanded")) link.setAttribute("aria-expanded", "true");
 
     /* --- horizontal : le panneau est ABSOLU dans l'onglet (.nav__item est
-       le repere) : `left` est relatif au bord gauche de l'onglet. On
-       l'aligne sur l'onglet, puis on le ramene dans la fenetre. --- */
-    var itemRect = item.getBoundingClientRect();
+       le repere). Le webkit laisse un `left` en cache quand on mesure le
+       panneau ferme (370 px lus) : on remet `left` a zero, on force un calcul
+       de mise en page, puis on mesure la largeur reelle du panneau ouvert. --- */
     panel.style.setProperty("left", "0px", "important");
-    var w = panel.getBoundingClientRect().width;
-    var tabGauche = link.getBoundingClientRect().left;
-    var tabCentre = tabGauche + link.getBoundingClientRect().width / 2;
-    /* 1. centre sous l'onglet ; 2. rabattu a droite ; 3. rabattu a gauche ;
-       4. plus large que la fenetre : collé a la marge de gauche. */
-    var finalLeft = Math.round(tabCentre - itemRect.left - w / 2);
-    var bordDroit = itemRect.left + finalLeft + w;
-    if (bordDroit > window.innerWidth - margin) finalLeft -= Math.round(bordDroit - (window.innerWidth - margin));
-    var bordGauche = itemRect.left + finalLeft;
-    if (bordGauche < margin) finalLeft += Math.round(margin - bordGauche);
+    void panel.offsetWidth;
+
+    var tabRect = link.getBoundingClientRect();
+    var w = parseFloat(getComputedStyle(panel).width) || 0;
+    if (!w || w < 200) w = panel.getBoundingClientRect().width;
+    if (!w) w = 900;
+    /* le panneau ne peut pas etre plus large que l'ecran, moins 2 marges */
+    var wMax = window.innerWidth - 2 * margin;
+    if (w > wMax) w = Math.max(0, Math.round(wMax));
+    var tabCentre = tabRect.left + tabRect.width / 2;
+
+    /* le panneau est relatif a l'onglet : sa bordure gauche = onglet + left */
+    var finalLeft = Math.round(tabCentre - w / 2);
+    var ecart = Math.min(0, window.innerWidth - margin - (tabRect.left + finalLeft + w));
+    if (ecart < 0) finalLeft += ecart;
+    var debord = margin - (tabRect.left + finalLeft);
+    if (debord > 0) finalLeft += debord;
+
     panel.style.setProperty("left", finalLeft + "px", "important");
 
-
-    /* vertical : le CSS pose deja `top: calc(100% + 10px)` sous l'onglet,
-       on ne force plus une valeur en pixels de la fenetre. */
-    panel.style.setProperty("top", "", "important");
+    /* vertical : le bas de la barre de l'onglet, plus 6 px. L'onglet est le repere du panneau ; --panel-y borne aussi sa hauteur. */
+    var basBarre = tabRect.bottom + 6;
+    panel.style.setProperty("--panel-y", Math.round(basBarre) + "px");
   }
 
   /* ------------------------------------------------------ ouverture/fermeture */
@@ -279,6 +311,7 @@
 
   /* ------------------------------------------------------------- tiroir mobile */
   var toggle = document.querySelector(".menu-toggle");
+  if (toggle) toggle.setAttribute("aria-controls", "site-nav");
 
   function setMenu(open) {
     nav.classList.toggle("is-open", open);
@@ -374,6 +407,10 @@
      Il est place au chargement complet, et a chaque redimensionnement. */
   window.addEventListener("resize", function () { positionNav(); placer(); });
   placer();
+
+  /* le menu est hors du groupe dans lequel il est memorise : il suit le
+     bandeau au defilement, pas la colonne (voir setNavLayer) */
+  window.addEventListener("resize", setNavLayer);
 
   setTimeout(refresh, 120);
   setTimeout(refresh, 600);
