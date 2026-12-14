@@ -216,7 +216,7 @@ footer.site-footer .brand__tag {
   footer.site-footer .brand__name { font-size: 16px; letter-spacing: .04em; }
   footer.site-footer .brand__tag { font-size: 10.5px; }
 }
-}
+
 
 /* ==========================================================================
    Bande de contact (au-dessus du menu)
@@ -691,19 +691,19 @@ html body > #site-nav.nav { z-index: 130 !important; }
 
 @media (min-width: 861px) {
   html body > nav.site-nav .nav__item,
-  html body > .site-header .site-nav .nav__item { position: static !important; }
+  html body > .site-header .site-nav .nav__item,
+  html body > #site-nav.nav .nav__item { position: relative !important; }   /* repère du panneau */
 
-  /* le panneau s'ouvre juste sous SON onglet : haut et gauche sont poses en
-     pixels par header.js (bas de la barre creme, bord gauche de l'onglet). */
+  /* le panneau s ouvre sous SON onglet, centre sur lui, borne a l ecran */
   html body > .site-header .site-nav.nav .nav__panel,
   html body > #site-nav.nav .nav__panel {
-    position: fixed !important;
-    transform: none !important;           /* neutralise les anciens centrages */
-    left: auto !important; right: auto !important;
-    margin-top: 0 !important;             /* plus de marge heritee (-6 px) */
-    /* le panneau demarre a 124 px : il garde 120 px sous lui, et defile
-       plutot que de sortir de l'ecran sur les grands menus (Programmes) */
-    max-height: calc(100vh - 244px) !important;
+    position: absolute !important;
+    top: calc(100% + 10px) !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: none !important;              /* left est deja pose par header.js */
+    margin: 0 !important;
+    max-height: calc(100vh - 190px) !important;
     overflow-y: auto !important;
     overscroll-behavior: contain !important;
     z-index: 125 !important;
@@ -711,11 +711,11 @@ html body > #site-nav.nav { z-index: 130 !important; }
 }
 
 @media (min-width: 861px) {
-  html body > nav.site-nav .nav__item:nth-of-type(1) .nav__panel { left: var(--nav-l1, calc(50% - 4px)) !important; }
-  html body > nav.site-nav .nav__item:nth-of-type(2) .nav__panel { left: var(--nav-l2, auto) !important; }
-  html body > nav.site-nav .nav__item:nth-of-type(3) .nav__panel { left: var(--nav-l3, auto) !important; }
-  html body > nav.site-nav .nav__item:nth-of-type(4) .nav__panel { left: var(--nav-l4, auto) !important; }
-  html body > nav.site-nav .nav__item:nth-of-type(5) .nav__panel { left: var(--nav-l5, auto) !important; }
+
+
+
+
+
 }
 
 /* panneaux : largeur fixe selon la rubrique, jamais plus large que l'ecran */
@@ -842,11 +842,11 @@ html body .site-nav .nav__panel .nav__promo:hover img { transform: none !importa
 html body .site-nav .nav__panel { max-width: calc(100vw - 32px) !important; }
 
 @media (min-width: 861px) {
-  html body .site-nav .nav__item:nth-child(1) .nav__panel { left: 445px !important; }
-  html body .site-nav .nav__item:nth-child(2) .nav__panel { left: 549px !important; }
-  html body .site-nav .nav__item:nth-child(3) .nav__panel { left: 670px !important; }
-  html body .site-nav .nav__item:nth-child(4) .nav__panel { left: 754px !important; }
-  html body .site-nav .nav__item:nth-child(5) .nav__panel { left: 822px !important; }
+
+
+
+
+
 }
 
 /* Le sous-menu remonte jusqu'au rebord du menu : le script pose le
@@ -972,7 +972,7 @@ html body > #site-nav.nav .nav__list { display: flex !important; justify-content
 html body > #site-nav.nav > .shell > .nav__list { justify-content: center !important; }
 html body > #site-nav.nav > .shell > .nav__list, html body > #site-nav.nav > .nav__list { padding-left: 0 !important; padding-right: 0 !important; margin: 0 auto !important; }
 html body > #site-nav.nav .nav__item {
-  position: static !important;     /* un parent positionne deviendrait le repere du panneau fixe */
+  position: relative !important;   /* repère du panneau : il s ouvre sous l onglet */
   top: auto !important; left: auto !important;
   /* aucun transform/translate sur l'onglet : un transform cree un bloc conteneur
      et le panneau fixe prendrait l'onglet pour repere vertical. Le decalage
@@ -994,6 +994,19 @@ html body > #site-nav.nav .nav__item .nav__link {
   transform: none !important;
 }
 html body > .site-header .site-nav.nav .nav__item { height: 40px !important; }
+
+/* Le panneau est posé sur la colonne gauche de son onglet ; header.js le
+   recadre (centré sous l'onglet, puis rabattu dans la fenêtre). Le
+   translateX(-50%) hérité de header-menu.css le décalait de sa demi-largeur. */
+html body > #site-nav.nav .nav__panel,
+html body > .site-header .site-nav.nav .nav__panel {
+  left: 0 !important;
+  transform: none !important;
+}
+html body > #site-nav.nav .nav__item.is-open > .nav__panel,
+html body > .site-header .site-nav.nav .nav__item.is-open > .nav__panel {
+  transform: none !important;
+}
 
 /* (Les anciens decalages --nav-gap ont ete retires : la barre est placee par
    flexbox, et un transform y faisait referencer le panneau fixe a l'onglet.) */
@@ -1598,4 +1611,38 @@ footer.site-footer .footer__brand .brand__tag {
     row-gap: 40px !important;
   }
   html body footer.site-footer .footer__brand { grid-column: 1 / -1 !important; padding-right: 0 !important; }
+}
+
+/* ============================================================
+   SOUS-MENUS — ANCRAGE SOUS L'ONGLET
+   Les panneaux etaient en `position: fixed` a 50 px, alignes sur
+   le bord du menu : ils partaient donc jusqu'au bord de l'ecran et
+   recouvraient les boutons. Ici chaque panneau est absolu sous son
+   onglet (repère = la barre), centre sur l'onglet, borne a 900 px et
+   ramene dans l'ecran quand il toucherait un bord.
+   ============================================================ */
+@media (min-width: 861px) {
+  html body > nav.site-nav,
+  html body > .site-header .site-nav.nav { position: absolute !important; }
+
+  html body > nav.site-nav .nav__panel,
+  html body > .site-header .site-nav.nav .nav__panel {
+    position: absolute !important;
+    top: calc(100% + 10px) !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    margin: 0 !important;
+    width: min(900px, calc(100vw - 48px)) !important;
+    max-width: calc(100vw - 48px) !important;
+    max-height: min(70vh, calc(100vh - 190px)) !important;
+    overflow-y: auto !important;
+  }
+  /* largeur par panneau, sans depasser l'ecran */
+  html body > nav.site-nav .nav__item:nth-of-type(1) .nav__panel { width: min(900px, calc(100vw - 48px)) !important; }
+  html body > nav.site-nav .nav__item:nth-of-type(2) .nav__panel { width: min(900px, calc(100vw - 48px)) !important; }
+  html body > nav.site-nav .nav__item:nth-of-type(3) .nav__panel { width: min(840px, calc(100vw - 48px)) !important; }
+  html body > nav.site-nav .nav__item:nth-of-type(4) .nav__panel { width: min(840px, calc(100vw - 48px)) !important; }
+  html body > nav.site-nav .nav__item:nth-of-type(5) .nav__panel { width: min(800px, calc(100vw - 48px)) !important; }
+  html body > nav.site-nav .nav__item:nth-of-type(6) .nav__panel { width: min(760px, calc(100vw - 48px)) !important; }
 }

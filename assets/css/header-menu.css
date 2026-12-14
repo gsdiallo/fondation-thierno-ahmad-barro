@@ -275,9 +275,11 @@ body.nav-open .site-header .menu-toggle .icon-close { display: block; }
    Une revue de contenu est une carte posée en fixed, sous le bandeau.
    Grille : liens (1 ou 2 colonnes) + carte de 218 px.                 */
 .site-nav .nav__panel {
-  position: fixed;
-  top: 50px;
-  left: var(--panel-x, 48px);
+  position: absolute;                 /* ancré sous son onglet, pas à la fenêtre */
+  top: calc(100% + 10px);
+  left: 0;                            /* colonne de gauche de l'onglet ; header.js ajuste le centrage */
+  transform: none;
+  margin: 0;
   display: grid;            /* explicite : une règle héritée passait le panneau en pile */
   grid-template-rows: none;
   grid-template-columns: minmax(0, 1fr) 218px;
@@ -1068,7 +1070,7 @@ html body > nav.site-nav .nav__panel .nav__col + .nav__col { margin-top: 0; }
   html body > nav.site-nav .nav__panel .nav__list > li > a > span { display: block !important; }
 }
 
-}
+
 
 /* --- ordre final : ce bloc doit rester le dernier ---
    Grille de chaque rubrique : les règles sont écrites avec les attributs `cls` du panneau,

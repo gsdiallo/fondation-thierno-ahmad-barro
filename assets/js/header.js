@@ -186,24 +186,27 @@
     panel.style.setProperty("--panel-y", "", "important");
     panel.style.setProperty("--panel-shift", "0px");
 
-    /* --- horizontal : le panneau s'ouvre a l'aplomb de son onglet --- */
-    var tab = link.getBoundingClientRect().left;
+    /* --- horizontal : le panneau est ABSOLU dans l'onglet (.nav__item est
+       le repere) : `left` est relatif au bord gauche de l'onglet. On
+       l'aligne sur l'onglet, puis on le ramene dans la fenetre. --- */
+    var itemRect = item.getBoundingClientRect();
     panel.style.setProperty("left", "0px", "important");
     var w = panel.getBoundingClientRect().width;
-    var origine = panel.getBoundingClientRect().left;
-    var finalLeft = Math.round(tab - origine);
-    var maxLeft = Math.round(window.innerWidth - w - margin);
-    if (finalLeft > maxLeft) finalLeft = maxLeft;
-    if (finalLeft < margin) finalLeft = margin;
+    var tabGauche = link.getBoundingClientRect().left;
+    var tabCentre = tabGauche + link.getBoundingClientRect().width / 2;
+    /* 1. centre sous l'onglet ; 2. rabattu a droite ; 3. rabattu a gauche ;
+       4. plus large que la fenetre : collé a la marge de gauche. */
+    var finalLeft = Math.round(tabCentre - itemRect.left - w / 2);
+    var bordDroit = itemRect.left + finalLeft + w;
+    if (bordDroit > window.innerWidth - margin) finalLeft -= Math.round(bordDroit - (window.innerWidth - margin));
+    var bordGauche = itemRect.left + finalLeft;
+    if (bordGauche < margin) finalLeft += Math.round(margin - bordGauche);
     panel.style.setProperty("left", finalLeft + "px", "important");
 
-    /* --- vertical : le panneau s'ouvre sous la barre creme, sous SON onglet ---
-       Position posee en pixels, en coordonnees fenetre (panneau en position
-       fixed). On ne se repere plus sur le bas d'un groupe d'onglets mesure au
-       fil de la page : c'est ce calcul qui renvoyait les panneaux en bas. */
-    var barre = header.querySelector(".header__inner") || header.querySelector(".shell");
-    var bas = (barre ? barre.getBoundingClientRect().bottom : tabRect.bottom) + 8;
-    panel.style.setProperty("top", Math.round(bas) + "px", "important");
+
+    /* vertical : le CSS pose deja `top: calc(100% + 10px)` sous l'onglet,
+       on ne force plus une valeur en pixels de la fenetre. */
+    panel.style.setProperty("top", "", "important");
   }
 
   /* ------------------------------------------------------ ouverture/fermeture */

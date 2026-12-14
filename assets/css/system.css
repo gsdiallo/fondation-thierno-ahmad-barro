@@ -68,27 +68,27 @@ body:not(.has-hero) main { padding-top: var(--header-h); }
 /* DESACTIVE (bandeau reconstruit) : .header__actions { display: flex; align-items: center; gap: 10px; flex: none; } */
 
 /* --- Mega-menu pleine largeur -------------------------------------------- */
-/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__panel { */
-  position: fixed;
-  top: var(--header-h);
-  left: 0; right: 0;
-  width: auto;
-  transform: translateY(-10px);
-  margin: 0;
-  border: 0;
-  border-top: 1px solid var(--line);
-  border-radius: 0;
-  box-shadow: 0 34px 70px -28px rgba(26, 76, 89, .45);
-  padding: clamp(26px, 3.4vw, 44px) clamp(24px, 6vw, 110px) clamp(30px, 4vw, 52px);
-  display: grid;
-  grid-template-columns: minmax(200px, 1fr) minmax(200px, 1fr) minmax(200px, 1fr) 330px;
-  gap: clamp(24px, 3.6vw, 56px);
-  background: var(--paper);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity .22s var(--ease), transform .28s var(--ease), visibility .22s;
-}
+/* DESACTIVE : regles nav heritees (.nav__panel) — le bloc entier est retire, ses declarations orphelines imposaient fixed/top/left au panneau. Regle unique : header-menu.css */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__item.is-open > .nav__panel, */
 /* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__item:focus-within > .nav__panel { opacity: 1; visibility: visible; pointer-events: auto; transform: none */
 /* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__item:hover > .nav__panel { opacity: 1; visibility: visible; pointer-events: auto; transform: none; } */
