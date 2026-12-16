@@ -11,7 +11,7 @@
   var root = document.querySelector('[data-assistant]');
   if (!root) return;
 
-  var DELAY = parseInt(root.getAttribute("data-delay") || "3000", 10);
+  var DELAY = parseInt(root.getAttribute("data-delay") || "6000", 10);
   var launcher = root.querySelector('[data-gh-launcher]');
   var panel = root.querySelector('[data-gh-panel]');
   var body = root.querySelector('[data-gh-body]');
@@ -196,15 +196,11 @@
   }
 
   function open() {
-    if (panel.classList.contains("is-open") || !panel.hidden) return;
+    if (panel.classList.contains("is-open")) return;
     panel.hidden = false;
     panel.setAttribute("aria-hidden", "false");
     launcher.setAttribute("aria-expanded", "true");
     document.body.classList.add("gh-open");
-    /* la capsule (aminata-capsule.js, si chargee) suit l'ouverture : plus de
-       message d'accueil, capsule eveillee. */
-    launcher.classList.remove("is-greet", "is-resting");
-    window.dispatchEvent(new CustomEvent("aminata:open", { detail: { by: "panel" } }));
     greet();
     window.requestAnimationFrame(function () { panel.classList.add("is-open");
     syncHeadHeight(); });
@@ -212,16 +208,6 @@
     setFigure("stand");
     writeState("open");
   }
-
-  /* la capsule (aminata-capsule.js) ouvre le panneau elle-meme : l'assistant
-     fait ici la part qui lui revient (accueil, etat, focus) */
-  window.addEventListener("aminata:open", function (e) {
-    if (!e || !e.detail || e.detail.by !== "capsule") return;
-    greet();
-    window.setTimeout(function () { if (input) { try { input.focus(); } catch (err) {} } }, 260);
-    setFigure("stand");
-    writeState("open");
-  });
 
   function close() {
     panel.classList.remove("is-open");
@@ -486,10 +472,4 @@
 
   if (document.readyState === "complete") schedule();
   else window.addEventListener("load", schedule);
-  /* La capsule (aminata-capsule.js) remplace le lanceur d'origine : plus de
-     revelation automatique a 6 s (l'ancien lanceur reapparaissait, et le
-     panneau laisse ouvert par la visiteuse se rouvrait tout seul). */
-  window.addEventListener("aminata:capsule", function () {
-    window.clearTimeout(timer);
-  });
 })();
