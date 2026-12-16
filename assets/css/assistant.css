@@ -332,8 +332,8 @@ html, body { overflow-x: clip; }
   left: 20px;
   top: 110px;
   bottom: auto !important;
-  width: 884px !important;
-  height: 664px !important;
+  width: min(884px, calc(100vw - 40px)) !important;
+  height: min(664px, calc(100vh - 130px)) !important;
   max-width: calc(100vw - 40px);
   max-height: calc(100vh - 130px);
   transform: none !important;
@@ -419,3 +419,183 @@ html, body { overflow-x: clip; }
 .gh-panel .gh-chat__chips { border-top: 1px solid rgba(26,76,89,.06); padding-top: 10px; margin-top: 2px; }
 .gh-panel .gh-chat__body { margin-bottom: 2px; }
 .gh-panel .gh-chat__form { margin-top: 4px; }
+
+/* ==========================================================================
+   AMINATA — CAPSULE FLOTTANTE (calquée sur l'assistante Aïda de Téranga-G)
+   Le personnage du lanceur devient une capsule ronde / en pied, déplaçable,
+   repliable au scroll et silencieuse au chargement. Le panneau d'Aminata
+   (assistant.css, assistant-bubble.css) reste inchangé.
+   Couleurs : papier #ffffff, forêt #1a4c59, sable #f6f9fc, ligne #dce8f2,
+   ocre #c18652.
+   ========================================================================== */
+html.ta-on .gh-launcher {
+  position: fixed !important;
+  left: 24px !important;
+  top: calc(var(--ta-top, 166px)) !important;
+  bottom: auto !important;
+  right: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+  cursor: grab !important;
+  touch-action: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  width: auto !important;
+  height: auto !important;
+  transform: none !important;
+  opacity: 1 !important;
+  animation: ta-arrivee .5s cubic-bezier(.2, .7, .3, 1) backwards;
+  z-index: 400 !important;
+}
+@keyframes ta-arrivee {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.ta-on .gh-launcher { animation-duration: .01s !important; animation-delay: 0s !important; }
+}
+html.ta-on .gh-launcher.is-dragging { cursor: grabbing !important; }
+html.ta-on .gh-launcher img { -webkit-user-drag: none; user-select: none; pointer-events: none; }
+
+.ta-launcher__fig {
+  position: relative;
+  display: grid; place-items: center;
+  width: 96px; height: 96px; border-radius: 50%;
+  background: var(--paper, #fff); border: 1px solid var(--line, #dce8f2);
+  box-shadow: 0 10px 26px rgba(14, 33, 28, .16);
+  transition: transform .3s var(--ease, cubic-bezier(.22, 1, .36, 1)), box-shadow .3s var(--ease, cubic-bezier(.22, 1, .36, 1));
+  overflow: hidden;
+  z-index: 0;
+}
+.gh-launcher:hover .ta-launcher__fig { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(14, 33, 28, .22); }
+.ta-launcher__img { width: 96px; height: 96px; object-fit: contain; object-position: bottom center; display: block; }
+.ta-launcher__medaille { display: grid; place-items: center; width: 96px; height: 96px; }
+.ta-launcher__medaille img { width: 52px; height: 52px; object-fit: contain; }
+.gh-launcher.has-figure .ta-launcher__medaille { display: none; }
+.gh-launcher:not(.has-figure) .ta-launcher__img { display: none; }
+
+.ta-launcher__label {
+  align-self: center;
+  font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  background: var(--ink, #1a4c59); color: var(--sand, #f6f9fc);
+  padding: 5px 11px; border-radius: 999px; white-space: nowrap;
+}
+
+/* Personnage en pied : plus de pastille, une ombre portée et un halo discret. */
+.gh-launcher.has-figure .ta-launcher__fig {
+  width: 140px; height: 166px; border-radius: 0; background: none; border: 0;
+  box-shadow: none; overflow: hidden;
+  filter: drop-shadow(0 0 14px rgba(251, 248, 241, .40)) drop-shadow(0 12px 18px rgba(14, 33, 28, .30));
+}
+.gh-launcher.has-figure .ta-launcher__fig::before {
+  content: ""; position: absolute; inset: -16% -30%; z-index: -1; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(243, 236, 223, .34), rgba(243, 236, 223, 0) 72%);
+  pointer-events: none;
+}
+.gh-launcher.has-figure .ta-launcher__img {
+  width: auto; height: 205px; object-fit: contain;
+  /* cadrage normal : la pose dans son cadre 420x450, comme sur GoHUB */
+  position: absolute; left: 50%; top: 0;
+  transform: translateX(calc(-50% - var(--ta-cx, 0) * 1px));
+}
+.gh-launcher.has-figure:hover .ta-launcher__fig { box-shadow: none; transform: translateY(-3px); }
+.gh-launcher.has-figure .ta-launcher__label { margin-top: -6px; }
+
+/* Repos : 30 s sans interaction -> capsule atténuée (pose assise si elle existe). */
+.gh-launcher.is-resting .ta-launcher__fig { opacity: .8; }
+
+/* Repli au scroll : petite silhouette, plus de bulle ni d'étiquette. */
+.gh-launcher.has-figure .ta-launcher__img { transition: height .35s var(--ease, cubic-bezier(.22, 1, .36, 1)); }
+.gh-launcher.is-replie.has-figure .ta-launcher__fig { width: 68px; height: 80px; }
+.gh-launcher.is-replie.has-figure .ta-launcher__img {
+  /* miniature : recadrage sur le sujet (x du personnage : voir COUPE dans
+     aminata-capsule.js) pour qu'il reste lisible à 68x80 */
+  height: 80px; left: 50%;
+  zoom: 1.5;
+  transform: translateX(calc(-50% - var(--ta-cx, 0) * 1px));
+}
+.gh-launcher.is-replie .ta-launcher__label,
+.gh-launcher.is-replie .ta-bubble { display: none !important; }
+
+/* Bulle d'accueil : 3 s après le chargement, à hauteur de bouche. */
+.gh-launcher .ta-bubble {
+  display: block !important; visibility: visible !important; text-align: left !important;
+  position: absolute !important; left: calc(100% - 68px) !important; right: auto !important;
+  top: 26px !important; bottom: auto !important;
+  width: max-content !important; max-width: 250px !important; margin: 0 !important; padding: 11px 16px !important;
+  background: var(--paper, #fff) !important; color: var(--ink, #1a4c59) !important; white-space: nowrap !important;
+  border: 1px solid rgba(26, 76, 89, .14) !important; border-radius: 16px !important;
+  font-family: var(--font-sans) !important; font-size: 13px !important; line-height: 1.45 !important;
+  box-shadow: 0 16px 34px rgba(14, 33, 28, .16) !important;
+  opacity: 0; transform: translateX(-6px) scale(.96); transform-origin: 0 50%;
+  transition: opacity .18s ease, transform .24s cubic-bezier(.2, .7, .3, 1);
+  pointer-events: none; z-index: 3;
+}
+.gh-launcher .ta-bubble::before { display: none !important; content: none !important; }
+.gh-launcher .ta-bubble::after {
+  content: "" !important; display: block !important; position: absolute !important;
+  left: -6px !important; right: auto !important; top: 50% !important; bottom: auto !important;
+  margin-top: -5.5px !important; width: 11px !important; height: 11px !important;
+  background: var(--paper, #fff) !important;
+  border: 0 !important; border-left: 1px solid rgba(26, 76, 89, .14) !important; border-bottom: 1px solid rgba(26, 76, 89, .14) !important;
+  transform: rotate(45deg) !important; border-radius: 0 0 0 2px !important;
+}
+.ta-bubble__greet { display: none; }
+.ta-bubble__greet em {
+  display: block; margin-top: 9px; font-style: normal;
+  font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ochre-deep, #8f5a33);
+}
+.gh-launcher.is-greet .ta-bubble {
+  display: block !important; visibility: visible !important;
+  width: 248px !important; max-width: 248px !important; white-space: normal !important;
+  opacity: 1 !important; transform: none !important; pointer-events: auto !important; cursor: pointer;
+}
+.gh-launcher.is-greet .ta-bubble::after { top: 26px !important; }
+.gh-launcher .ta-bubble p { margin: 0 !important; font-family: var(--font-body, var(--font-sans)) !important; font-size: .94rem !important; line-height: 1.5 !important; color: var(--ink, #1a4c59) !important; }
+.gh-launcher .ta-bubble strong { font-weight: 600; color: var(--teal-deep, #143f4a); }
+.gh-launcher.is-greet .ta-bubble__short { display: none; }
+.gh-launcher.is-greet .ta-bubble__greet { display: block; }
+/* au survol de la capsule, la petite bulle « une question ? » ne s'ouvre que si le message d'accueil n'est pas en cours */
+.gh-launcher.is-greet:hover .ta-bubble { opacity: 1 !important; }
+.gh-launcher.is-open .ta-bubble { opacity: 0 !important; visibility: hidden !important; transform: translateX(-6px) scale(.96) !important; pointer-events: none !important; }
+.gh-launcher .ta-bubble,
+.gh-launcher.is-talking .ta-bubble { opacity: 0 !important; pointer-events: none !important; }
+.gh-launcher.is-greet .ta-bubble {
+  opacity: 1 !important; visibility: visible !important; transform: none !important; pointer-events: auto !important;
+}
+/* is-quiet / is-talking viennent d'assistant.js (bonne nuit de la bulle après
+   20 s, reveal, repli de l'ancien lanceur) : la capsule les neutralise. */
+.gh-launcher.is-quiet .ta-bubble,
+.gh-launcher.is-quiet:focus-within .ta-bubble,
+.gh-launcher.is-quiet:hover .ta-bubble { visibility: visible !important; }
+
+@media (max-width: 640px) {
+  html.ta-on .gh-launcher { left: 10px !important; top: auto !important; bottom: 14px !important; }
+  .gh-launcher.has-figure .ta-launcher__fig { width: 100px; height: 144px; }
+  .gh-launcher.has-figure .ta-launcher__img { width: auto; height: 144px; }
+  .gh-launcher.is-replie.has-figure .ta-launcher__fig { width: 56px; height: 66px; }
+  .gh-launcher.is-replie.has-figure .ta-launcher__img { height: 66px; zoom: 1.78; }
+  .ta-launcher__fig, .ta-launcher__img { width: 74px; height: 74px; }
+  .ta-launcher__medaille { width: 74px; height: 74px; }
+  .ta-launcher__medaille img { width: 42px; height: 42px; }
+  .gh-launcher .ta-bubble { white-space: normal !important; width: 168px !important; font-size: 12px !important; left: -6px !important; }
+  .gh-launcher.is-greet .ta-bubble {
+    left: calc(100% + 10px) !important; top: 6px !important; bottom: auto !important; right: auto !important;
+    width: min(270px, calc(100vw - 96px)) !important; max-width: none !important;
+  }
+  .gh-launcher.is-greet .ta-bubble::after {
+    left: -6px !important; right: auto !important; top: 32px !important; bottom: auto !important; margin-top: 0 !important;
+    border: 0 !important; border-left: 1px solid rgba(26, 76, 89, .14) !important; border-bottom: 1px solid rgba(26, 76, 89, .14) !important;
+    border-radius: 0 0 0 2px !important;
+  }
+  .gh-launcher .ta-bubble::after { left: 22px !important; }
+}
+
+/* Note de bas de panneau : deux lignes lisibles, jamais rognÃ©es */
+.gh-chat__note { margin: 6px 20px 14px !important; font-size: .62rem !important; line-height: 1.4 !important; }
