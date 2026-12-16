@@ -121,3 +121,14 @@
   }
   .gh-launcher__bubble::before { left: 22px; bottom: -8px; transform: rotate(-135deg); }
 }
+
+/* Quand le panneau est ouvert, la bulle disparait, meme si la capsule garde
+   la classe is-quiet (survol sur l'assistante pendant la lecture). */
+.gh-launcher.is-open .gh-launcher__bubble,
+.gh-launcher.is-open:hover .gh-launcher__bubble,
+.gh-launcher.is-open:focus-visible .gh-launcher__bubble,
+.gh-launcher.is-open:focus-within .gh-launcher__bubble {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

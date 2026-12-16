@@ -197,6 +197,7 @@
 
   function open() {
     if (panel.classList.contains("is-open")) return;
+    launcher.classList.add("is-open");
     panel.hidden = false;
     panel.setAttribute("aria-hidden", "false");
     launcher.setAttribute("aria-expanded", "true");
@@ -210,6 +211,7 @@
   }
 
   function close() {
+    launcher.classList.remove("is-open");
     panel.classList.remove("is-open");
     panel.setAttribute("aria-hidden", "true");
     launcher.setAttribute("aria-expanded", "false");
@@ -220,8 +222,9 @@
   }
 
   launcher.addEventListener("click", function (e) {
-    if (dragged) { e.preventDefault(); return; }
-    open();
+    /* un glisser ne clique pas ; un clic sur capsule ouverte referme */
+    if (dragged) { e.preventDefault(); dragged = false; return; }
+    if (panel.classList.contains("is-open")) close(); else open();
   });
   panel.querySelector(".gh-chat__close").addEventListener("click", close);
 
@@ -283,17 +286,33 @@
     launcher.style.top = Math.round(py) + "px";
     launcher.style.bottom = "auto";
     lastPlacement = { x: Math.round(px), y: Math.round(py) };
-    /* la bulle se place du côté où il reste de la place */
+    /* la bulle se place du cote ou il reste de la place */
     launcher.classList.toggle("is-flip", px + w + 240 > window.innerWidth);
     launcher.classList.toggle("is-below", py < 250);
-    /* la conversation s'ouvre au-dessus de la visiteuse, à sa hauteur */
-    var pw = panel.offsetWidth || PANEL_W;
-    var ph = panel.offsetHeight || PANEL_H;
-    var left = clamp(px, 12, Math.max(12, window.innerWidth - pw - 12));
-    var top = py - ph - 14;
-    if (top < HEADER_H + 10) top = Math.min(py + h + 10, window.innerHeight - ph - 10);
+    placePanel(px, py, w, h);
+  }
+
+  /* Le panneau se colle a la capsule : a sa droite s'il y a la place, sinon
+     au-dessus, sinon en dessous, toujours aligne sur elle. */
+  function placePanel(px, py, w, h) {
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var pw = Math.min(panel.offsetWidth || PANEL_W, vw - 24);
+    var ph = Math.min(panel.offsetHeight || PANEL_H, vh - 24);
+    var gap = 12;
+    var left, top;
+    if (px + w + gap + pw <= vw - 12) {
+      left = px + w + gap;
+      top = clamp(py + h - ph, 12, Math.max(12, vh - ph - 12));
+    } else if (px - gap - pw >= 12) {
+      left = px - gap - pw;
+      top = clamp(py + h - ph, 12, Math.max(12, vh - ph - 12));
+    } else {
+      left = clamp(px, 12, Math.max(12, vw - pw - 12));
+      top = py - ph - gap;
+      if (top < 12) top = Math.min(py + h + gap, vh - ph - 12);
+    }
     panel.style.left = Math.round(left) + "px";
-    panel.style.top = Math.round(Math.max(10, top)) + "px";
+    panel.style.top = Math.round(Math.max(12, top)) + "px";
   }
 
   /* place le personnage en pixels depuis le haut de la fenêtre :
@@ -305,11 +324,11 @@
     var standing = freeAbove(vh);
     launcher.style.left = "20px";
     launcher.style.right = "auto";
-    launcher.style.top = (standing ? Math.max(HEADER_H + 40, Math.min(vh - 262, HEADER_H + 300)) : Math.max(HEADER_H + 12, vh - 170)) + "px";
     launcher.style.bottom = "auto";
+    var ly = standing ? Math.max(HEADER_H + 40, vh - launcherH - 16) : Math.max(HEADER_H + 12, vh - launcherH - 8);
+    launcher.style.top = Math.round(ly) + "px";
     if (seated !== !standing) applyPose(standing);
-    panel.style.left = "20px";
-    panel.style.top = (standing ? HEADER_H + 46 : 12) + "px";
+    placePanel(20, Math.round(ly), launcher.offsetWidth || 168, launcherH);
   }
 
   /* a-t-on un choix enregistré qui tient encore à l'écran ? */
@@ -445,29 +464,34 @@
   window.addEventListener("resize", keepOrAnchor);
   window.addEventListener("orientationchange", keepOrAnchor);
 
+  /* --------------------------------------------------- taille au defilement */
+  /* GRANDE en haut de page (dans le hero), PETITE des qu'on a defile : meme
+     logique que la capsule sur GoHUB. On ne repasse pas en grand en remontant. */
+  var scrolled = false;
+  function syncSize() {
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var small = y > 24;
+    if (small !== scrolled) {
+      scrolled = small;
+      launcher.classList.toggle("is-scrolled", small);
+    }
+  }
+  window.addEventListener("scroll", syncSize, { passive: true });
+  syncSize();
+
   /* ------------------------------------------------------- apparition 6 s */
   function reveal() {
     launcher.classList.add("is-in");
-    launcher.classList.add("is-talking");
-    /* le message d'accueil s'efface de lui-même : la visiteuse a compris */
-    window.clearTimeout(bubbleTimer);
-    bubbleTimer = window.setTimeout(function () {
-      launcher.classList.remove("is-talking");
-      launcher.classList.add("is-quiet");
-    }, parseInt(root.getAttribute("data-bubble") || "20000", 10));
+    launcher.classList.add("is-quiet");
     launcher.removeAttribute("aria-hidden");
   }
 
   function schedule() {
-    /* L'assistante apparaît toujours après le délai, quel que soit l'état
-       enregistré lors d'une visite précédente. L'état ne sert qu'à rouvrir
-       le panneau de lui-même si le visiteur l'avait laissé ouvert. */
-    var state = readState();
-    window.clearTimeout(timer);
-    timer = window.setTimeout(function () {
-      reveal();
-      if (state === "open") open();
-    }, DELAY);
+    /* La capsule est VISIBLE des le chargement. Le panneau, lui, ne s'ouvre
+       tout seul que si le visiteur l'avait laisse ouvert lors d'une visite
+       precedente (etat "open"). */
+    reveal();
+    if (readState() === "open") open();
   }
 
   if (document.readyState === "complete") schedule();

@@ -419,3 +419,29 @@ html, body { overflow-x: clip; }
 .gh-panel .gh-chat__chips { border-top: 1px solid rgba(26,76,89,.06); padding-top: 10px; margin-top: 2px; }
 .gh-panel .gh-chat__body { margin-bottom: 2px; }
 .gh-panel .gh-chat__form { margin-top: 4px; }
+
+/* ==========================================================================
+   Ameliorations demandees (16/12/2026)
+   ---------------------------------------------------------------------------
+   1. GRANDE en haut de page, PETITE des qu'on defile (classe `is-scrolled`
+      posee par assistant.js). Le panneau n'est pas concerne.
+   2. Le panneau se colle a la capsule : position calculee par assistant.js
+      (placePanel) ; on ne change que le z-index pour qu'il reste devant.
+   3. Glisser partout : toute la zone visible de la capsule (image comprise)
+      capture le pointeur ; le geste continue hors de la capsule.
+   ========================================================================== */
+.gh-launcher.is-scrolled {
+  width: 96px !important;
+  height: 120px !important;
+  opacity: .84;
+}
+.gh-launcher.is-scrolled img {
+  height: 104px !important;
+  max-width: 50px !important;
+}
+.gh-launcher.is-scrolled .gh-launcher__label,
+.gh-launcher.is-scrolled .gh-launcher__bubble { display: none !important; }
+@media (max-width: 900px) {
+  .gh-launcher.is-scrolled { width: 84px !important; height: 104px !important; }
+  .gh-launcher.is-scrolled img { height: 90px !important; max-width: 44px !important; }
+}
