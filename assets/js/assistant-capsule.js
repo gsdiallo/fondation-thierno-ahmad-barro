@@ -196,11 +196,11 @@
     var r = launcher.getBoundingClientRect();
     before = { x: Math.round(r.left), y: Math.round(r.top) };
     lastPos = before;
-  }, true);
+  });                                   /* bulle : apres assistant.js (tout le bouton capte le geste) */
   launcher.addEventListener("pointermove", function () {
     var r = launcher.getBoundingClientRect();
     lastPos = { x: Math.round(r.left), y: Math.round(r.top) };
-  }, true);
+  });
   window.addEventListener("pointerup", function () {
     if (!before) return;
     var moved = true;
