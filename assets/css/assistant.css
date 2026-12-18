@@ -445,3 +445,291 @@ html, body { overflow-x: clip; }
   .gh-launcher.is-scrolled { width: 84px !important; height: 104px !important; }
   .gh-launcher.is-scrolled img { height: 90px !important; max-width: 44px !important; }
 }
+
+/* ==========================================================================
+   CAPSULE D'ASSISTANTE (style Aida / GoHUB, declinaison Fondation)
+   ---------------------------------------------------------------------------
+   Le widget garde son DOM (bouton .gh-launcher, panneau .gh-panel, bulle) ;
+   on ne change que l'habillage : la capsule devient une pastille flottante
+   en bas a droite (avatar rond + etiquette + nom + rond fleche), et la bande
+   d'appel de l'accueil prend le retour de l'assistante. 
+   Tout est dans `html.gh-capsule` (classe posee par assistant.js) pour ne pas
+   toucher au widget sans script.
+   ========================================================================== */
+html.gh-capsule .gh { position: static; }
+html.gh-capsule .gh-launcher {
+  position: fixed !important;
+  left: auto !important;
+  right: 22px !important;
+  top: auto !important;
+  bottom: max(18px, env(safe-area-inset-bottom)) !important;
+  z-index: 400 !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 7px 9px 7px 7px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 11px !important;
+  border: 1px solid rgba(26, 76, 89, .12) !important;
+  border-radius: 999px !important;
+  background: var(--paper, #fff) !important;
+  box-shadow: 0 14px 34px rgba(14, 33, 28, .20) !important;
+  cursor: pointer !important;
+  opacity: 1 !important;
+  transform: translateY(14px) !important;
+  transition: transform .35s ease, opacity .35s ease, box-shadow .25s ease !important;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+html.gh-capsule .gh-launcher.is-in {
+  opacity: 1 !important;
+  transform: none !important;
+}
+html.gh-capsule .gh-launcher:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 20px 40px rgba(14, 33, 28, .24) !important;
+}
+html.gh-capsule .gh-launcher:focus-visible {
+  outline: 3px solid var(--ochre, #c18652) !important;
+  outline-offset: 3px !important;
+}
+html.gh-capsule .gh-launcher > img {
+  display: none !important;
+}
+html.gh-capsule .gh-avatar {
+  display: grid !important;
+  place-items: center !important;
+  flex: none !important;
+  width: 54px !important;
+  height: 54px !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  background: radial-gradient(circle at 50% 30%, #fff 0%, #eaf2fa 48%, #c6d8e8 100%) !important;
+  border: 1px solid rgba(26, 76, 89, .16) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5) !important;
+}
+html.gh-capsule .gh-avatar img {
+  display: block !important;
+  width: 56px !important;
+  height: 56px !important;
+  max-width: none !important;
+  object-fit: contain !important;
+  object-position: center bottom !important;
+  pointer-events: none !important;
+  transform: none !important;
+  filter: none !important;
+  border-radius: 0 !important;
+}
+html.gh-capsule .gh-cap-texte {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  text-align: left !important;
+  padding-right: 2px !important;
+}
+html.gh-capsule .gh-cap-kicker {
+  font-family: var(--font-sans) !important;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: .15em !important;
+  text-transform: uppercase !important;
+  color: var(--ochre-deep, #8f5a33) !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+}
+html.gh-capsule .gh-cap-nom {
+  font-family: var(--font-display, Georgia, serif) !important;
+  font-size: 19px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  color: var(--ink, #1a4c59) !important;
+  white-space: nowrap !important;
+}
+html.gh-capsule .gh-cap-fleche {
+  display: grid !important;
+  place-items: center !important;
+  flex: none !important;
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 50% !important;
+  background: var(--ink, #1a4c59) !important;
+  color: var(--paper, #fff) !important;
+  transition: transform .25s ease, background .25s ease !important;
+}
+html.gh-capsule .gh-cap-fleche svg {
+  width: 18px !important;
+  height: 18px !important;
+  display: block !important;
+}
+html.gh-capsule .gh-launcher:hover .gh-cap-fleche { background: var(--ochre, #c18652) !important; transform: rotate(90deg); }
+html.gh-capsule .gh-launcher.is-open .gh-cap-fleche svg { transform: rotate(180deg); }
+
+/* --- bulle : haute, au-dessus de la capsule, rattachee a droite (comme Aida) */
+html.gh-capsule .gh-launcher__bubble {
+  position: absolute !important;
+  left: auto !important;
+  right: 0 !important;
+  top: auto !important;
+  bottom: calc(100% + 12px) !important;
+  width: max-content !important;
+  max-width: min(300px, calc(100vw - 32px)) !important;
+  padding: 12px 16px 11px !important;
+  background: #fff !important;
+  color: var(--ink) !important;
+  border: 1px solid rgba(26, 76, 89, .14) !important;
+  border-radius: 16px 16px 6px 16px !important;
+  box-shadow: 0 18px 38px rgba(26, 76, 89, .22) !important;
+  font-size: .86rem !important;
+  line-height: 1.4 !important;
+  cursor: pointer !important;
+  transform-origin: 100% 100% !important;
+  opacity: 0 !important;
+  transform: translateY(8px) scale(.96) !important;
+  pointer-events: none !important;
+  transition: opacity .25s ease, transform .25s ease !important;
+}
+html.gh-capsule .gh-launcher__bubble::before {
+  right: 22px !important;
+  left: auto !important;
+  bottom: -7px !important;
+  top: auto !important;
+  transform: rotate(-135deg) !important;
+  border: 0 !important;
+  border-right: 1px solid rgba(26, 76, 89, .14) !important;
+  border-bottom: 1px solid rgba(26, 76, 89, .14) !important;
+  width: 14px !important;
+  height: 14px !important;
+  background: #fff !important;
+}
+html.gh-capsule .gh-launcher__bubble p { font-size: .86rem !important; line-height: 1.4 !important; }
+html.gh-capsule .gh-launcher.is-talk .gh-launcher__bubble,
+html.gh-capsule .gh-launcher.is-talking .gh-launcher__bubble,
+html.gh-capsule .gh-launcher__bubble.is-in {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  pointer-events: auto !important;
+}
+html.gh-capsule .gh-launcher.is-open .gh-launcher__bubble,
+html.gh-capsule .gh-launcher.is-dragging .gh-launcher__bubble { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+
+/* --- repli au defilement : la capsule devient un rond (avatar seul) */
+html.gh-capsule .gh-launcher.is-scrolled {
+  padding: 4px !important;
+  border-radius: 50% !important;
+  width: 62px !important;
+  height: 62px !important;
+  opacity: 1 !important;
+  justify-content: center !important;
+  gap: 0 !important;
+}
+html.gh-capsule .gh-launcher.is-scrolled .gh-avatar {
+  width: 50px !important;
+  height: 50px !important;
+  box-shadow: 0 8px 22px rgba(14, 33, 28, .25) !important;
+}
+html.gh-capsule .gh-launcher.is-scrolled .gh-avatar img { width: 52px !important; height: 52px !important; }
+html.gh-capsule .gh-launcher.is-scrolled .gh-cap-texte,
+html.gh-capsule .gh-launcher.is-scrolled .gh-cap-fleche,
+html.gh-capsule .gh-launcher.is-scrolled .gh-launcher__bubble { display: none !important; }
+/* le grip du drag ne touche que la capsule : la bulle est un bouton a part */
+html.gh-capsule .gh-launcher.is-dragging { cursor: grabbing !important; }
+
+/* --- mobile : meme capsule, plus compacte */
+@media (max-width: 720px) {
+  html.gh-capsule .gh-launcher {
+    right: 12px !important;
+    bottom: max(12px, env(safe-area-inset-bottom)) !important;
+    gap: 9px !important;
+    padding: 6px 8px 6px 6px !important;
+  }
+  html.gh-capsule .gh-launcher .gh-avatar { width: 46px !important; height: 46px !important; }
+  html.gh-capsule .gh-launcher .gh-avatar img { width: 48px !important; height: 48px !important; }
+  html.gh-capsule .gh-cap-nom { font-size: 17px !important; }
+  html.gh-capsule .gh-cap-kicker { font-size: 8.5px !important; letter-spacing: .12em !important; }
+  html.gh-capsule .gh-cap-fleche { width: 32px !important; height: 32px !important; }
+  html.gh-capsule .gh-launcher.is-scrolled { width: 54px !important; height: 54px !important; padding: 4px !important; }
+  html.gh-capsule .gh-launcher.is-scrolled .gh-avatar { width: 44px !important; height: 44px !important; }
+  html.gh-capsule .gh-launcher.is-scrolled .gh-avatar img { width: 46px !important; height: 46px !important; }
+  html.gh-capsule .gh-launcher__bubble { right: 0 !important; left: auto !important; bottom: calc(100% + 10px) !important; max-width: min(280px, calc(100vw - 24px)) !important; }
+  html.gh-capsule .gh-launcher__bubble::before { right: 20px !important; }
+}
+
+/* --- panneau : ancre sur la capsule (placePanel du script) ; un peu plus de z */
+html.gh-capsule .gh-panel { z-index: 480 !important; }
+html.gh-capsule .gh-panel.is-open { box-shadow: 0 30px 80px rgba(14, 33, 28, .30) !important; }
+
+/* ==========================================================================
+   BANDE D'APPEL DE L'ASSISTANTE (page d'accueil) — style « guide » d'Aida
+   ---------------------------------------------------------------------------
+   Deux colonnes : a gauche le texte (titre serif, chapeau) ; a droite la
+   bande de l'assistante : un rectangle photo vertical (comme chez Aida la
+   bande de voix), avec la question posee dans une bulle. Le lien mene au
+   panneau de conversation deja present sur la page.
+   ========================================================================== */
+.gide-bande { background: var(--ink, #1a4c59); color: var(--sand, #f6f9fc); overflow: hidden; }
+.gide-bande__inner {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  padding: clamp(44px, 6vw, 84px) 0;
+}
+.gide-bande .eyebrow { color: var(--ochre-soft, #e3b892); }
+.gide-bande h2 {
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(30px, 4.1vw, 54px);
+  line-height: 1.05;
+  letter-spacing: -.01em;
+  margin: 10px 0 14px;
+}
+.gide-bande__intro p { color: rgba(246, 249, 252, .78); max-width: 44ch; font-size: 1.02rem; line-height: 1.55; }
+.gide-bande__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.gide-bande__figure { position: relative; display: grid; place-items: center; }
+.gide-bande__cercle {
+  position: absolute; right: 4%; bottom: -6%;
+  width: clamp(190px, 24vw, 300px); height: clamp(190px, 24vw, 300px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 30%, rgba(227, 184, 146, .40), rgba(193, 134, 82, .10) 60%, transparent 72%);
+  pointer-events: none;
+}
+.gide-bande__photo {
+  position: relative;
+  width: min(300px, 100%);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 22px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, .35);
+}
+.gide-bande__bulle {
+  position: relative;
+  margin-top: 12px;
+  max-width: 300px;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 16px 16px 16px 6px;
+  padding: 12px 16px;
+  font-size: .86rem;
+  line-height: 1.45;
+  box-shadow: 0 16px 34px rgba(14, 33, 28, .22);
+}
+.gide-bande__bulle strong { color: var(--ochre-deep, #8f5a33); }
+.gide-bande__chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
+.gide-bande__chips button, .gide-bande__chips a {
+  font: inherit;
+  font-size: .8rem;
+  border: 1px solid rgba(246, 249, 252, .28);
+  border-radius: 999px;
+  background: rgba(246, 249, 252, .06);
+  color: var(--sand);
+  padding: 7px 13px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.gide-bande__chips button:hover, .gide-bande__chips a:hover { background: rgba(246, 249, 252, .14); }
+@media (max-width: 900px) {
+  .gide-bande__inner { grid-template-columns: 1fr; gap: 30px; }
+  .gide-bande__figure { order: -1; }
+  .gide-bande__photo { width: min(220px, 60vw); }
+}
