@@ -716,11 +716,12 @@ html.gh-capsule .gh-panel.is-open { box-shadow: 0 30px 80px rgba(14, 33, 28, .30
 }
 .gide-bande__photo {
   position: relative;
-  width: min(300px, 100%);
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: 22px;
-  box-shadow: 0 30px 70px rgba(0, 0, 0, .35);
+  width: min(240px, 100%);
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  border-radius: 0;
+  filter: drop-shadow(0 26px 40px rgba(0, 0, 0, .38));
 }
 .gide-bande__bulle {
   position: relative;
