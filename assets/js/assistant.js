@@ -299,20 +299,27 @@
     var pw = Math.min(panel.offsetWidth || PANEL_W, vw - 24);
     var ph = Math.min(panel.offsetHeight || PANEL_H, vh - 24);
     var gap = 12;
+    /* le panneau reste sous l'en-tete du site et entier a l'ecran */
+    var minTop = 12, maxTop = Math.max(12, vh - ph - 12);
+    var head = document.querySelector(".site-header");
+    if (head) {
+      var hb = head.getBoundingClientRect();
+      if (hb.height > 0 && hb.bottom < vh * 0.4) minTop = Math.max(minTop, Math.round(hb.bottom) + 10);
+    }
     var left, top;
     if (px + w + gap + pw <= vw - 12) {
       left = px + w + gap;
-      top = clamp(py + h - ph, 12, Math.max(12, vh - ph - 12));
+      top = clamp(py + h - ph, minTop, maxTop);
     } else if (px - gap - pw >= 12) {
       left = px - gap - pw;
-      top = clamp(py + h - ph, 12, Math.max(12, vh - ph - 12));
+      top = clamp(py + h - ph, minTop, maxTop);
     } else {
       left = clamp(px, 12, Math.max(12, vw - pw - 12));
       top = py - ph - gap;
-      if (top < 12) top = Math.min(py + h + gap, vh - ph - 12);
+      if (top < minTop) top = Math.min(py + h + gap, maxTop);
     }
     panel.style.left = Math.round(left) + "px";
-    panel.style.top = Math.round(Math.max(12, top)) + "px";
+    panel.style.top = Math.round(Math.max(minTop, top)) + "px";
   }
 
   /* place le personnage en pixels depuis le haut de la fenêtre :
@@ -399,8 +406,10 @@
 
   launcher.style.touchAction = "none";
 
+  var dragLastX = null, dragLastY = null;
   launcher.addEventListener("pointerdown", function (e) {
     if (e.button !== undefined && e.button !== 0) return;
+    dragLastX = null; dragLastY = null;
     var r = launcher.getBoundingClientRect();
     drag = {
       id: e.pointerId,
@@ -422,7 +431,9 @@
     dragged = true;
     launcher.classList.add("is-dragging");
     document.body.classList.add("gh-dragging");
-    placeLauncher(e.clientX - drag.dx, e.clientY - drag.dy);
+    dragLastX = e.clientX - drag.dx;
+    dragLastY = e.clientY - drag.dy;
+    placeLauncher(dragLastX, dragLastY);
     e.preventDefault();
   });
 
@@ -433,10 +444,22 @@
     launcher.classList.remove("is-dragging");
     document.body.classList.remove("gh-dragging");
     if (moved) {
-      // on pose la position lâchée en ligne (elle prime sur la feuille de style)
-      if (lastPlacement) placeLauncher(lastPlacement.x, lastPlacement.y);
+      /* on garde la position ou la capsule a ete posee (celle mesuree au
+         relachement) : l'ancien appel placeLauncher(lastPlacement...) la
+         remettait a sa position de depart. */
+      var w = launcher.offsetWidth || 168;
+      var h = launcher.offsetHeight || 202;
+      var gx = (typeof dragLastX === "number") ? dragLastX : null;
+      var px = (gx !== null) ? gx : Math.round(launcher.getBoundingClientRect().left);
+      var py = (typeof dragLastY === "number") ? dragLastY : Math.round(launcher.getBoundingClientRect().top);
+      px = Math.min(Math.max(8, px), Math.max(8, window.innerWidth - w - 8));
+      py = Math.min(Math.max(8, py), Math.max(8, window.innerHeight - h - 8));
+      launcher.style.left = px + "px";
+      launcher.style.top = py + "px";
+      launcher.style.right = "auto";
+      launcher.style.bottom = "auto";
+      lastPlacement = { x: px, y: py };
       savePos();
-      // le relâchement ne déclenche pas l'ouverture
       window.setTimeout(function () { dragged = false; }, 60);
     }
   }
@@ -445,6 +468,7 @@
 
   window.addEventListener("resize", function () {
     syncHeadHeight();
+    if (document.documentElement.classList.contains("gh-capsule")) return;
     if (launcher.style.left) {
       var r = launcher.getBoundingClientRect();
       placeLauncher(r.left, r.top);
@@ -460,9 +484,14 @@
     });
   }
 
-  keepOrAnchor();
-  window.addEventListener("resize", keepOrAnchor);
-  window.addEventListener("orientationchange", keepOrAnchor);
+  /* capsule style Aida : placement en bas a droite par le CSS, glisser et
+     memorisation par assistant-capsule.js => on NE pose PAS l'ancienne position
+     (anchorLauncher mettrait la capsule a gauche, au milieu de l'ecran). */
+  if (!document.documentElement.classList.contains("gh-capsule")) {
+    keepOrAnchor();
+    window.addEventListener("resize", keepOrAnchor);
+    window.addEventListener("orientationchange", keepOrAnchor);
+  }
 
   /* --------------------------------------------------- taille au defilement */
   /* GRANDE en haut de page (dans le hero), PETITE des qu'on a defile : meme

@@ -4,17 +4,14 @@
    Reuse le widget existant (assistant.js) — meme bouton, meme panneau, meme
    FAQ. Ce script ne fait que l'habillage :
 
-   - la capsule flottante (bas a droite) : avatar rond, etiquette, nom, rond
-     fleche ; une classe `gh-capsule` sur <html> active le style ;
-   - la bulle d'accueil s'affiche 20 s (data-bubble), puis le message se tait
-     et ne revient qu'au survol de la capsule ;
-   - au defilement, la capsule se reduit en rond (classe `is-scrolled`) ;
-   - glisser-deposer : la capsule suit le pointeur, position memorisee dans
-     localStorage ("ftab.assistant.capsule") ;
-   - la bande d'appel de l'accueil (si presente) ouvre le panneau et pose la
-     question du bouton choisi dans le champ de conversation.
-   Aucune requete reseau supplementaire ; le texte des reponses reste dans
-   assistant.js.
+   - capsule flottante (bas a droite) : portrait du BUSTE dans un cercle a
+     bordure ocre, sur un disque rond (comme Aida), texte
+     « UNE QUESTION ? / Demandez à Aminata », bouton rond icone de parole ;
+   - bulle d'accueil 20 s, puis silence (retour au survol) ;
+   - au defilement, la capsule se reduit en pastille ronde (buste seul) ;
+   - glisser-deposer partout (toute la surface), position memorisee ;
+   - bande d'appel de l'accueil : bouton + questions rapides.
+   Aucun changement au texte des reponses (dans assistant.js).
    ========================================================================== */
 (function () {
   "use strict";
@@ -29,49 +26,47 @@
 
   var html = document.documentElement;
   var POS_KEY = "ftab.assistant.capsule";
-  var REST_MS = 30000;
   var GREET_MS = 20000;
 
   html.classList.add("gh-capsule");
 
-  /* ---------------------------------------------------------------- avatar */
-  /* l'image du bouton devient un avatar rond : c'est une pastille a cote du
-     texte. On garde la balise <img> (le script d'origine la remplace en cas
-     d'erreur de chargement) et on l'enveloppe. */
+  /* ------------------------------------------------------------- capsule */
   function buildCapsule() {
     var img = launcher.querySelector("img");
     var avatar = document.createElement("span");
     avatar.className = "gh-avatar";
     avatar.setAttribute("aria-hidden", "true");
     if (img) {
-      img.removeAttribute("width");
-      img.removeAttribute("height");
+      img.setAttribute("src", "assets/img/assistant/buste.png");
       img.setAttribute("alt", "");
       img.setAttribute("draggable", "false");
-      /* portrait de l'assistante : pose debout (et non le sprite animate) */
-      img.setAttribute("src", "assets/img/assistant/debout.webp");
+      img.removeAttribute("loading");
+      img.removeAttribute("width");
+      img.removeAttribute("height");
       avatar.appendChild(img);
     }
     var texte = document.createElement("span");
     texte.className = "gh-cap-texte";
-    texte.innerHTML = '<span class="gh-cap-kicker">Assistante virtuelle</span><span class="gh-cap-nom">Aminata</span>';
+    texte.innerHTML = '<span class="gh-cap-kicker">Une question ?</span><span class="gh-cap-nom">Demandez \u00e0 Aminata</span>';
     var fleche = document.createElement("span");
     fleche.className = "gh-cap-fleche";
     fleche.setAttribute("aria-hidden", "true");
-    fleche.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    fleche.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H9l-4.5 4V16H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>';
     launcher.insertBefore(avatar, launcher.firstChild);
     launcher.insertBefore(texte, avatar.nextSibling);
     launcher.appendChild(fleche);
+    /* la classe is-in du script d'origine ne doit pas alterer la capsule */
+    launcher.classList.add("is-in");
+    ["left","top","right","bottom"].forEach(function (k) { launcher.style.removeProperty(k); });
   }
 
-  /* --------------------------------------------------------- etat ouvert */
+  /* -------------------------------------------------------- etat ouvert */
   function isOpen() {
     return panel.classList.contains("is-open");
   }
   function openPanel() {
     if (isOpen()) return;
     launcher.click();
-    /* si assistant.js n'a pas pris le clic (ordre de scripts), on ouvre nous-memes */
     window.setTimeout(function () {
       if (!isOpen()) {
         panel.hidden = false;
@@ -97,21 +92,16 @@
       input.value = "";
     }, 120);
   }
-  function clearGreet() {
-    launcher.classList.remove("is-talk");
-  }
 
   /* -------------------------------------------------------- bulle d'accueil */
   var greetTimer = window.setTimeout(function () {
     if (!isOpen()) launcher.classList.add("is-talk");
-    clearTimeout(greetTimer);
   }, 3000);
   window.setTimeout(function () {
     launcher.classList.remove("is-talk");
     launcher.classList.add("is-quiet");
   }, GREET_MS);
 
-  /* la bulle est cliquable (elle vit dans le bouton : le clic ouvre deja) */
   var bubble = launcher.querySelector("[data-gh-bubble]");
   if (bubble) {
     bubble.setAttribute("role", "button");
@@ -132,16 +122,15 @@
   window.addEventListener("scroll", syncSize, { passive: true });
 
   /* ----------------------------------------------- glisser-deposer memorise */
-  var drag = null;
-  var moved = false;
   var start = null;
+  var moved = false;
 
   function place(x, y, remember) {
     var vw = window.innerWidth, vh = window.innerHeight;
     var r = launcher.getBoundingClientRect();
-    var w = r.width || 180, h = r.height || 60;
-    var px = Math.min(Math.max(6, x), Math.max(6, vw - w - 6));
-    var py = Math.min(Math.max(6, y), Math.max(6, vh - h - 6));
+    var w = r.width || 270, h = r.height || 74;
+    var px = Math.min(Math.max(4, x), Math.max(4, vw - w - 4));
+    var py = Math.min(Math.max(4, y), Math.max(4, vh - h - 4));
     launcher.style.setProperty("left", Math.round(px) + "px", "important");
     launcher.style.setProperty("top", Math.round(py) + "px", "important");
     launcher.style.setProperty("right", "auto", "important");
@@ -157,7 +146,6 @@
     var raw = null;
     try { raw = JSON.parse(localStorage.getItem(POS_KEY) || "null"); } catch (e) {}
     if (!raw || typeof raw.x !== "number" || typeof raw.y !== "number") return;
-    /* bornes : la position doit rester sur l'ecran */
     if (raw.x > window.innerWidth - 40 || raw.y > window.innerHeight - 40) return;
     place(raw.x, raw.y, false);
   }
@@ -170,38 +158,8 @@
     launcher.classList.remove("is-placed");
   }
 
-  launcher.addEventListener("pointerdown", function (e) {
-    if (e.button !== undefined && e.button !== 0) return;
-    start = { x: e.clientX, y: e.clientY, left: launcher.getBoundingClientRect().left, top: launcher.getBoundingClientRect().top };
-    moved = false;
-    try { launcher.setPointerCapture(e.pointerId); } catch (err) {}
-  });
-  launcher.addEventListener("pointermove", function (e) {
-    if (!start) return;
-    var dx = e.clientX - start.x, dy = e.clientY - start.y;
-    if (!moved && Math.abs(dx) + Math.abs(dy) < 8) return;
-    moved = true;
-    launcher.classList.add("is-dragging");
-    place(start.left + dx, start.top + dy, false);
-    e.preventDefault();
-  });
-  function endDrag(e) {
-    if (!start) return;
-    start = null;
-    launcher.classList.remove("is-dragging");
-    if (moved) {
-      var r = launcher.getBoundingClientRect();
-      place(r.left, r.top, true);
-      var t = window.setTimeout(function () { moved = false; }, 40);
-      launcher.dataset.dragged = "1";
-      window.setTimeout(function () { delete launcher.dataset.dragged; }, 60);
-    }
-  }
-  launcher.addEventListener("pointerup", endDrag);
-  launcher.addEventListener("pointercancel", endDrag);
-  launcher.addEventListener("click", function (e) {
-    if (launcher.dataset.dragged === "1") { e.preventDefault(); e.stopPropagation(); }
-  }, true);
+  /* Le glisser est fait par assistant.js (pointerdown/move/up). Ici on protege
+     seulement le clic juste apres un geste : assistant.js pose draggede lui-meme. */
   launcher.addEventListener("contextmenu", function (e) { e.preventDefault(); resetPos(); });
   window.addEventListener("resize", function () {
     if (launcher.classList.contains("is-placed")) {
@@ -209,6 +167,61 @@
       place(r.left, r.top, false);
     }
   });
+
+  /* --------------------------------------------- position memorisee au glisser */
+  var POSKEY = "ftab.assistant.capsule";
+  function applyPos(x, y) {
+    launcher.style.setProperty("left", Math.round(x) + "px", "important");
+    launcher.style.setProperty("top", Math.round(y) + "px", "important");
+    launcher.style.setProperty("right", "auto", "important");
+    launcher.style.setProperty("bottom", "auto", "important");
+  }
+  function restorePos() {
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem(POSKEY) || "null"); } catch (e) {}
+    if (!raw || typeof raw.x !== "number" || typeof raw.y !== "number") return;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var r = launcher.getBoundingClientRect();
+    var w = r.width || 300, h = r.height || 70;
+    applyPos(Math.min(Math.max(2, raw.x), Math.max(2, vw - w - 2)), Math.min(Math.max(2, raw.y), Math.max(2, vh - h - 2)));
+  }
+  function resetPos() {
+    try { localStorage.removeItem(POSKEY); } catch (e) {}
+    ["left","top","right","bottom"].forEach(function (k) { launcher.style.removeProperty(k); });
+  }
+  try { localStorage.removeItem("ftab.assistant.pos"); localStorage.removeItem("ftab.assistant.pos.v1"); } catch (e) {}
+  var before = null;
+  var lastPos = null;
+  launcher.addEventListener("pointerdown", function () {
+    var r = launcher.getBoundingClientRect();
+    before = { x: Math.round(r.left), y: Math.round(r.top) };
+    lastPos = before;
+  }, true);
+  launcher.addEventListener("pointermove", function () {
+    var r = launcher.getBoundingClientRect();
+    lastPos = { x: Math.round(r.left), y: Math.round(r.top) };
+  }, true);
+  window.addEventListener("pointerup", function () {
+    if (!before) return;
+    var moved = true;
+    before = null;
+    if (!moved) return;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var w = launcher.offsetWidth || 300, h = launcher.offsetHeight || 70;
+    var x = Math.min(Math.max(2, lastPos.x), Math.max(2, vw - w - 2));
+    var y = Math.min(Math.max(2, lastPos.y), Math.max(2, vh - h - 2));
+    try { localStorage.setItem(POSKEY, JSON.stringify({ x: x, y: y })); } catch (e) {}
+    try { localStorage.removeItem("ftab.assistant.pos"); } catch (e) {}
+    /* on reapplique APRES assistant.js (endDrag dans la bulle de l'evenement) */
+    window.setTimeout(function () { applyPos(x, y); }, 30);
+  }, false);
+  window.addEventListener("resize", function () {
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem(POSKEY) || "null"); } catch (e) {}
+    if (raw) window.setTimeout(restorePos, 0);
+  }, true);
+  launcher.addEventListener("contextmenu", function (e) { e.preventDefault(); resetPos(); });
+  launcher.addEventListener("dblclick", function (e) { e.preventDefault(); resetPos(); });
 
   /* ----------------------------------------------------- bande d'appel (accueil) */
   document.querySelectorAll("[data-gide-open]").forEach(function (el) {
@@ -220,5 +233,5 @@
 
   buildCapsule();
   syncSize();
-  restore();
+  window.setTimeout(restorePos, 60);
 })();
