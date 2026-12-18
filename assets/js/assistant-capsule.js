@@ -175,6 +175,7 @@
     launcher.style.setProperty("top", Math.round(y) + "px", "important");
     launcher.style.setProperty("right", "auto", "important");
     launcher.style.setProperty("bottom", "auto", "important");
+    launcher.classList.add("is-placed");
   }
   function restorePos() {
     var raw = null;

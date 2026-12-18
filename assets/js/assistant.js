@@ -434,6 +434,10 @@
     dragLastX = e.clientX - drag.dx;
     dragLastY = e.clientY - drag.dy;
     placeLauncher(dragLastX, dragLastY);
+    /* Chromium (Edge/Chrome) n'invalide parfois pas le style tant que le
+       pointeur est capture : on force le recalcul en reposant la valeur. */
+    var cl = getComputedStyle(launcher).left;
+    if (cl !== launcher.style.left) launcher.style.setProperty("left", launcher.style.left, "important");
     e.preventDefault();
   });
 
