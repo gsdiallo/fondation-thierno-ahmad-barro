@@ -715,6 +715,7 @@ html.gh-capsule .gh-panel.is-open { box-shadow: 0 30px 80px rgba(14, 33, 28, .30
   pointer-events: none;
 }
 .gide-bande__photo {
+  background: transparent;
   position: relative;
   width: min(240px, 100%);
   height: auto;
