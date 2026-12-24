@@ -540,3 +540,69 @@ body.tb .hero.hero--full .hero__col--film{align-self:center !important}
 body.tb .hero.hero--full .hero-film__player{aspect-ratio:16/9}
 
 body.tb .hero.hero--full .hero-film__play{display:inline-flex !important;z-index:5}
+
+/* ---------- hero accueil : cadre vidéo vertical, sans bordure, bouton sous l'image ---------- */
+body.tb .hero.hero--full .hero__col--film{align-self:center}
+body.tb .hero.hero--full .hero-film{
+  background:transparent !important;border:0 !important;box-shadow:none !important;
+  padding:0 !important;backdrop-filter:none !important;border-radius:0 !important;
+}
+body.tb .hero.hero--full .hero-film__player{
+  aspect-ratio:4 / 5 !important;border-radius:18px;overflow:hidden;
+  box-shadow:0 26px 60px rgba(0,0,0,.38);background:#061a1e;
+}
+body.tb .hero.hero--full .hero-film__video{
+  width:100% !important;height:100% !important;object-fit:cover !important;object-position:50% 32% !important;
+}
+body.tb .hero.hero--full .hero-film__cap{margin:16px 2px 0;display:block}
+body.tb .hero.hero--full .hero-film__play{
+  position:static !important;transform:none !important;display:inline-flex !important;
+  align-items:center;gap:12px;padding:8px 22px 8px 10px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.28) !important;
+  background:rgba(10,34,40,.62) !important;
+  backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%);
+  color:#fff;cursor:pointer;text-align:left;
+  box-shadow:0 12px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.28);
+  transition:transform .2s ease,background .2s ease;
+}
+body.tb .hero.hero--full .hero-film__play:hover{background:rgba(12,44,52,.82) !important;transform:translateY(-1px) !important}
+body.tb .hero.hero--full .hero-film__play:focus-visible{outline:2px solid var(--accent-soft);outline-offset:3px}
+body.tb .hero.hero--full .hero-film__playIcon{
+  flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  background:#c07a2c;color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.3);
+}
+body.tb .hero.hero--full .hero-film__playTxt{display:flex;flex-direction:column;gap:1px;line-height:1.15}
+body.tb .hero.hero--full .hero-film__playTxt strong{font-size:.86rem;font-weight:600;letter-spacing:.01em;font-style:normal}
+body.tb .hero.hero--full .hero-film__playTxt em{font-size:.72rem;font-style:normal;color:rgba(255,255,255,.72);letter-spacing:.02em}
+@media (max-width:960px){
+  body.tb .hero.hero--full .hero-film__player{aspect-ratio:4 / 4.4 !important}
+}
+
+/* ---------- bande Aminata : hauteur comprimée (elle occupait ~1020 px) ---------- */
+body.tb .gide-bande__inner{padding:clamp(22px,3vw,40px) 0 !important;gap:clamp(18px,3vw,40px) !important}
+body.tb .gide-bande h2{font-size:clamp(24px,2.6vw,36px) !important;margin:6px 0 10px !important}
+body.tb .gide-bande__intro p{font-size:.92rem !important;line-height:1.5 !important;max-width:42ch !important}
+body.tb .gide-bande__actions{margin-top:14px !important;gap:10px !important}
+body.tb .gide-bande__actions .btn{font-size:.8rem !important;padding:9px 16px !important}
+body.tb .gide-bande__photo{width:min(170px,100%) !important}
+body.tb .gide-bande__cercle{width:clamp(140px,17vw,210px) !important;height:clamp(140px,17vw,210px) !important}
+body.tb .gide-bande__bulle{margin-top:8px !important;padding:10px 14px !important;font-size:.8rem !important;line-height:1.4 !important;max-width:270px !important}
+body.tb .gide-bande__chips{margin-top:9px !important;gap:6px !important}
+body.tb .gide-bande__chips a,body.tb .gide-bande__chips span,body.tb .gide-bande__chips button{font-size:.74rem !important;padding:6px 12px !important}
+body.tb .gide-bande .eyebrow{font-size:.6rem !important}
+@media (max-width:960px){
+  body.tb .gide-bande__inner{padding:18px 0 !important}
+  body.tb .gide-bande__photo{width:min(140px,44%) !important}
+  body.tb .gide-bande h2{font-size:1.55rem !important}
+}
+
+/* ---------- bande Aminata : photo réduite de moitié, bande plus compacte ---------- */
+html body.tb .gide-bande__photo{width:min(150px,46%) !important;max-height:280px !important}
+html body.tb .gide-bande__inner{padding:26px 0 !important;align-items:center !important;gap:clamp(16px,3vw,40px) !important}
+html body.tb .gide-bande__figure{align-self:center !important}
+html body.tb .gide-bande h2{font-size:clamp(22px,2.2vw,32px) !important}
+html body.tb .gide-bande__intro p{font-size:.9rem !important;line-height:1.48 !important}
+@media (max-width:960px){
+  html body.tb .gide-bande__photo{width:min(120px,40%) !important;max-height:220px !important}
+  html body.tb .gide-bande__inner{padding:18px 0 !important}
+}
