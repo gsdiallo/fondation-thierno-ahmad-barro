@@ -796,3 +796,29 @@ footer.site-footer .footer__brand .brand__lock img.footer__mark{width:min(420px,
 @media (max-width:560px){
   html body.tb > .site-header .header__inner .brand > img.brand__lock{height:44px !important}
 }
+
+/* ---------- LOGO OFFICIEL : posé tel quel sur le fond vert du bandeau (ni voile, ni cadre, ni filtre) ---------- */
+html body.tb > .site-header .header__inner .brand > img.brand__lock{
+  background:transparent !important;
+  padding:0 !important;
+  border-radius:0 !important;
+  border:0 !important;
+  box-shadow:none !important;
+  height:54px !important;width:auto !important;
+  filter:none !important;
+}
+@media (max-width:960px){
+  html body.tb > .site-header .header__inner .brand > img.brand__lock{height:44px !important}
+}
+@media (max-width:560px){
+  html body.tb > .site-header .header__inner .brand > img.brand__lock{height:40px !important}
+}
+
+/* bandeau : logo transparent plus grand, proportions 4:1 */
+html body.tb > .site-header .header__inner .brand > img.brand__lock{height:64px !important}
+@media (max-width:960px){
+  html body.tb > .site-header .header__inner .brand > img.brand__lock{height:50px !important}
+}
+@media (max-width:560px){
+  html body.tb > .site-header .header__inner .brand > img.brand__lock{height:44px !important}
+}
