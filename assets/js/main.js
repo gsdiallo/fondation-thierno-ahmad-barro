@@ -217,3 +217,13 @@
     });
   }
 })();
+
+/* ---------- HERO : taille du bloc de texte (reduction ~50 %), film en boucle muet, bouton Voir en grand ---------- */
+(function(){
+  var h = document.querySelector('.hero.hero--full h1');
+  if (h) { h.style.setProperty('font-size','clamp(1.5rem,.9rem+2vw,2.5rem)','important'); h.style.setProperty('line-height','1.02','important'); h.style.maxWidth='20ch'; }
+  var lede = document.querySelector('.hero.hero--full .hero__lede');
+  if (lede) { lede.style.setProperty('font-size','.9rem','important'); lede.style.setProperty('line-height','1.55','important'); lede.style.maxWidth='40ch'; }
+  var motto = document.querySelector('.hero.hero--full .hero__motto');
+  if (motto) { motto.style.setProperty('font-size','clamp(1.05rem,.85rem+.55vw,1.42rem)','important'); }
+})();

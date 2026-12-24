@@ -515,29 +515,23 @@ html body.tb .hero--full .hero__col--copy .hero__actions{gap:8px}
 html body.tb .hero--full .hero__col--copy .hero__actions .btn{font-size:.8rem;padding:9px 16px}
 html body.tb .hero--full .hero__col--copy .hero__facts{margin-top:16px;gap:6px 14px}
 html body.tb .hero--full .hero__col--copy .hero__facts li{font-size:.68rem}
+/* ---------- réglage final du hero (après les règles historiques) ---------- */
+html body.tb .hero.hero--full h1{font-size:clamp(1.5rem,.9rem+2vw,2.5rem) !important;line-height:1.02 !important;letter-spacing:-.028em !important;max-width:20ch}
+html body.tb .hero.hero--full .hero__col--copy .hero__lede{font-size:.9rem !important;line-height:1.55 !important;max-width:40ch !important;margin-bottom:16px !important}
+html body.tb .hero.hero--full .hero__col--copy .hero__motto{font-size:clamp(1.05rem,.85rem+.55vw,1.42rem) !important;margin:8px 0 6px !important}
+html body.tb .hero.hero--full .hero__col--copy .eyebrow{font-size:.58rem !important}
+html body.tb .hero.hero--full .hero__col--copy .hero__actions .btn{font-size:.8rem !important;padding:9px 16px !important}
+html body.tb .hero.hero--full .hero__col--copy .hero__facts li{font-size:.68rem !important}
+@media (max-width:960px){html body.tb .hero.hero--full h1{font-size:1.75rem !important}}
 /* voile plus présent sur l'enfant */
 html body.tb .hero--full::before{background:linear-gradient(90deg,rgba(8,36,42,.95) 0%,rgba(8,36,42,.84) 42%,rgba(8,36,42,.62) 68%,rgba(8,36,42,.68) 100%) !important}
 @media (max-width:960px){
   html body.tb .hero--full .hero__col--copy h1{font-size:1.75rem}
 }
 
-/* correctif : la taille du H1 du hero était versionnée et réinitialisée en !important par un fichier historique */
-html body.tb .hero .hero__grid .hero__col--copy h1{font-size:clamp(1.45rem,.85rem+2vw,2.5rem) !important;line-height:1.02 !important;letter-spacing:-.028em !important;max-width:20ch}
+html body.tb .hero.hero--full h1{font-size:28px !important;line-height:1.02 !important}
 
-/* correctif : sélecteur réel du H1 de l'accueil (la classe du titre n'était pas celle supposée) */
-html body.tb .hero.hero--full h1{font-size:clamp(1.5rem,.9rem+2vw,2.5rem) !important;line-height:1.02 !important;letter-spacing:-.028em !important;max-width:20ch}
-
-/* ultime : forçage de la taille du H1 d'accueil */
-html body.tb .hero.hero--full h1,html body.tb .hero.hero--full .hero__grid h1,html body.tb .hero--full h1{font-size:clamp(1.5rem,.9rem+2vw,2.5rem) !important;line-height:1.02 !important}
-
-/* ---------- main : forçage de la taille du H1 du hero (la feuille historique gagne par sa specificity) ---------- */
-html body.tb .hero--full h1,
-html body.tb .hero h1{
-  font-size:clamp(1.5rem,.9rem+2vw,2.5rem) !important;
-  line-height:1.02 !important;
-  letter-spacing:-.028em !important;
-  max-width:20ch;
-}
-
-/* ---------- h1 du hero : taille réelle (le sélecteur à deux classes gagne) ---------- */
-html body.tb .hero.hero--full h1{font-size:clamp(1.5rem,.9rem+2vw,2.5rem) !important}
+/* ---------- hero accueil : centrage vertical, film dans la grille ---------- */
+body.tb .hero.hero--full{min-height:min(88vh,780px) !important;display:flex;align-items:center;padding:clamp(30px,5vh,60px) 0 clamp(50px,7vh,90px) !important}
+body.tb .hero.hero--full .hero__grid{align-items:center !important}
+body.tb .hero.hero--full .hero__col--film{align-self:center !important}

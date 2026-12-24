@@ -580,3 +580,20 @@
   var p = hv.play(); if (p && p.catch) p.catch(function(){});
   hv.addEventListener('loadeddata', function(){ var q = hv.play(); if (q && q.catch) q.catch(function(){}); }, {once:true});
 })();
+
+/* ---------- lightbox video : bouton « Voir en grand » ---------- */
+(function(){
+  var box = document.getElementById('filmbox');
+  var openBtn = document.querySelector('[data-film-open]');
+  if (!box || !openBtn) return;
+  var fv = box.querySelector('.filmbox__video');
+  var closeBtn = box.querySelector('.filmbox__close');
+  openBtn.addEventListener('click', function(){
+    box.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    if (fv) { try { fv.muted = false; fv.currentTime = 0; var p = fv.play(); if (p && p.catch) p.catch(function(){}); } catch(e){} }
+    if (closeBtn) closeBtn.focus();
+  });
+  box.addEventListener('click', function(e){ if (e.target.closest('[data-film-close]')) { box.hidden = true; document.documentElement.style.overflow = ''; if (fv) { try { fv.pause(); } catch(e){} } } });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !box.hidden) { box.hidden = true; document.documentElement.style.overflow = ''; if (fv) { try { fv.pause(); } catch(e){} } } });
+})();
