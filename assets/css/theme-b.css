@@ -91,7 +91,8 @@ body.tb .hero .btn--outline:hover{background:rgba(255,255,255,.12) !important}
 body.tb .hero,
 body.tb .hero--full{position:relative;min-height:100vh;display:flex;align-items:center;background-color:var(--ink-2) !important;overflow:hidden}
 body.tb .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,46,52,.55) 0%,rgba(11,46,52,.38) 30%,rgba(11,46,52,.82) 78%,rgba(11,46,52,.94) 100%);pointer-events:none;z-index:0}
-body.tb .hero::after{content:"4";position:absolute;right:6vw;bottom:-2vw;font-family:var(--font-display,Georgia,serif);font-weight:700;font-size:min(30vw,420px);line-height:.8;color:rgba(255,255,255,.07);pointer-events:none;z-index:0}
+/* surimpression « 4 » très discrète : chiffre des quatre domaines */
+body.tb .hero::after{content:"4";position:absolute;right:5vw;bottom:-2vw;font-family:var(--font-display,Georgia,serif);font-weight:300;font-size:min(24vw,330px);line-height:.82;color:rgba(255,255,255,.045);pointer-events:none;z-index:0}
 body.tb .hero .hero__media{filter:saturate(.92)}
 body.tb .hero > .container,
 body.tb .hero > .wrap,
@@ -105,6 +106,40 @@ body.tb .hero__lead{max-width:60ch;color:#e6eeee !important}
 body.tb .hero__proof,
 body.tb .hero__meta{color:#d5e0e2 !important}
 body.tb .hero .hero__scroll{opacity:.8}
+
+/* ---------- hero accueil : 2 colonnes (texte à gauche, film de présentation à droite) ---------- */
+body.tb .hero__grid{
+  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);
+  gap:clamp(28px,4.5vw,72px);align-items:center;
+}
+body.tb .hero__col--copy{max-width:44em}
+body.tb .hero__col--copy h1{font-size:clamp(2.4rem,1.2rem+3.6vw,4.55rem);line-height:.99;margin-bottom:20px}
+body.tb .hero__col--copy .hero__lede{max-width:46ch;margin-bottom:26px}
+body.tb .hero__col--film{align-self:center}
+
+/* carte vidéo : cadre arrondi type plaque, bord or, ombre profonde */
+body.tb .hero-film{
+  margin:0;position:relative;border-radius:20px;
+  background:rgba(6,24,28,.55);
+  border:1px solid rgba(240,200,142,.32);
+  box-shadow:0 30px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);
+  padding:10px;
+  backdrop-filter:blur(4px);
+}
+body.tb .hero-film__player{
+  position:relative;border-radius:14px;overflow:hidden;background:#061a1e;
+  aspect-ratio:16/9;
+}
+body.tb .hero-film__video{display:block;width:100%;height:100%;object-fit:cover;background:#061a1e}
+body.tb .hero-film__cap{margin:12px 4px 2px;display:flex;flex-direction:column;gap:3px}
+body.tb .hero-film__kicker{
+  font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--accent-soft);font-weight:700;
+}
+body.tb .hero-film__title{
+  font-family:var(--font-display,Georgia,serif);font-weight:600;
+  font-size:clamp(1rem,1.6vw,1.3rem);line-height:1.2;color:#fff;
+}
 
 /* ---------- chiffres clés : bande encre collée au hero ---------- */
 body.tb .stats{
@@ -311,3 +346,66 @@ body.tb .logo-cell{background:var(--paper) !important}
 
 /* ---------- bandeau de page : voile plus transparent pour laisser la photo respirer ---------- */
 body.tb .page-hero::before{background:linear-gradient(180deg,rgba(11,46,52,.72) 0%,rgba(11,46,52,.42) 45%,rgba(11,46,52,.86) 100%) !important}
+
+/* ---------- hero accueil : CTA en liquid glass (verre dépoli, reflets, liseré) ---------- */
+body.tb .hero--full .btn--ochre{
+  position:relative !important;overflow:hidden !important;isolation:isolate;
+  color:#fff !important;
+  background:linear-gradient(135deg, rgba(255,214,160,.55), rgba(192,122,44,.42) 45%, rgba(120,70,20,.38)) !important;
+  border:1px solid rgba(255,255,255,.42) !important;
+  border-radius:999px !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55), inset 0 -12px 24px rgba(0,0,0,.16), 0 16px 34px rgba(8,30,34,.36) !important;
+  backdrop-filter:blur(14px) saturate(160%) !important;
+  -webkit-backdrop-filter:blur(14px) saturate(160%) !important;
+  text-shadow:0 1px 2px rgba(40,20,0,.35) !important;
+  transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+body.tb .hero--full .btn--ochre::before{
+  content:"";position:absolute;inset:-40% -10% auto -10%;height:70%;
+  background:radial-gradient(60% 100% at 30% 0%, rgba(255,255,255,.55), rgba(255,255,255,0) 70%);
+  pointer-events:none;z-index:-1;
+}
+body.tb .hero--full .btn--ochre::after{
+  content:"";position:absolute;top:0;left:-60%;width:45%;height:100%;
+  background:linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.45), rgba(255,255,255,0));
+  transform:skewX(-18deg);animation:tb-glass 4.6s ease-in-out infinite;pointer-events:none;
+}
+body.tb .hero--full .btn--ochre:hover{
+  transform:translateY(-1px);
+  background:linear-gradient(135deg, rgba(255,222,172,.68), rgba(196,126,46,.55) 45%, rgba(128,74,20,.5)) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7), inset 0 -12px 24px rgba(0,0,0,.18), 0 20px 40px rgba(8,30,34,.42) !important;
+}
+@keyframes tb-glass{0%,55%{left:-60%}85%,100%{left:130%}}
+@media (prefers-reduced-motion: reduce){body.tb .hero--full .btn--ochre::after{animation:none;display:none}}
+
+/* le second bouton du hero passe aussi en verre (liseré clair) */
+body.tb .hero--full .btn--outline-light{
+  background:rgba(255,255,255,.08) !important;
+  border-color:rgba(255,255,255,.38) !important;
+  backdrop-filter:blur(10px) !important;
+  -webkit-backdrop-filter:blur(10px) !important;
+}
+
+/* hero mobile : une colonne, film sous le texte */
+@media (max-width:960px){
+  body.tb .hero__grid{grid-template-columns:1fr;gap:26px}
+  body.tb .hero__col--film{order:2}
+  body.tb .hero__col--copy h1{font-size:clamp(2.1rem,1.3rem+3.2vw,2.9rem)}
+  body.tb .hero--full::after{display:none}
+}
+
+/* ---------- hero accueil : ajustements après capture (h1 sur 3 lignes, CTA visibles, voile plus marqué à gauche) ---------- */
+body.tb .hero--full{min-height:0;padding:clamp(40px,6vh,90px) 0 clamp(60px,8vh,110px)}
+body.tb .hero--full::before{background:linear-gradient(90deg,rgba(11,46,52,.86) 0%,rgba(11,46,52,.72) 38%,rgba(11,46,52,.28) 68%,rgba(11,46,52,.42) 100%) !important}
+body.tb .hero__col--copy h1{font-size:clamp(2.2rem,1.2rem+3.1vw,4rem);line-height:1.0;letter-spacing:-.03em;margin-bottom:18px}
+body.tb .hero__col--copy .hero__lede{max-width:44ch;font-size:1.04rem;line-height:1.6;margin-bottom:24px}
+body.tb .hero__col--copy .hero__actions{gap:14px}
+body.tb .hero--full .hero__facts{margin-top:26px;gap:8px 22px}
+body.tb .hero--full .hero__facts li{font-size:.76rem}
+body.tb .hero__col--copy .eyebrow{font-size:.68rem}
+body.tb .hero__col--film{align-self:center}
+@media (max-width:960px){
+  body.tb .hero--full{padding:26px 0 40px}
+  body.tb .hero__col--copy h1{font-size:clamp(2.05rem,1.2rem+3.4vw,2.8rem)}
+  body.tb .hero--full .hero__facts{margin-top:20px}
+}
