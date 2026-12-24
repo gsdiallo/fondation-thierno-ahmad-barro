@@ -610,3 +610,14 @@ html body.tb .gide-bande__intro p{font-size:.9rem !important;line-height:1.48 !i
 /* ---------- bouton du film : forte du dessous desormais ancree SOUS la carte (et non à cote) ---------- */
 body.tb .hero.hero--full .hero-film__playTxt strong{color:#fff !important;font-size:.88rem !important;display:block !important}
 body.tb .hero.hero--full .hero-film__playTxt em{color:rgba(255,255,255,.78) !important;display:block !important}
+
+/* ---------- film du hero : retour au 16:9 net, centré verticalement dans la colonne ---------- */
+body.tb .hero.hero--full .hero__col--film{align-self:stretch !important;display:flex !important;flex-direction:column;justify-content:center !important;align-items:stretch}
+body.tb .hero.hero--full .hero-film{width:100%;max-width:640px;margin:0 auto}
+body.tb .hero.hero--full .hero-film__player{aspect-ratio:16/9 !important;border-radius:18px;overflow:hidden;background:#061a1e}
+body.tb .hero.hero--full .hero-film__video{width:100% !important;height:100% !important;object-fit:cover !important;object-position:50% 38% !important}
+@media (max-width:960px){
+  body.tb .hero.hero--full .hero__col--film{align-self:auto !important}
+  body.tb .hero.hero--full .hero-film__player{aspect-ratio:16/9 !important;border-radius:14px}
+  body.tb .hero.hero--full .hero-film__video{object-position:50% 40% !important}
+}
