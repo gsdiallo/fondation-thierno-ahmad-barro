@@ -1217,3 +1217,19 @@ html body > nav.site-nav .nav__panel .nav__col + .nav__col { margin-top: 0; }
     right: calc(var(--actions-w, 387px) + 28px + 28px) !important;
   }
 }
+
+/* ==========================================================================
+   SOUS-MENUS : textes par defaut (desktop) reduits ~15 % — contenu inchange
+   ========================================================================== */
+.site-nav .nav__links a strong{font-size:12.5px !important;line-height:1.28 !important}
+.site-nav .nav__links a span{font-size:11px !important;line-height:1.38 !important}
+.site-nav .nav__group{font-size:9.5px !important}
+.site-nav .nav__all{font-size:11.5px !important}
+.site-nav .nav__promo-body em{font-size:9.5px !important}
+.site-nav .nav__promo-body strong{font-size:15px !important;line-height:1.22 !important}
+.site-nav .nav__promo-body > span{font-size:10.5px !important}
+@media (max-width: 860px){
+  .site-nav .nav__links a strong{font-size:13.5px !important}
+  .site-nav .nav__links a span{font-size:11px !important}
+  .site-nav .nav__group{font-size:10px !important}
+}
