@@ -529,3 +529,15 @@ html body.tb .hero.hero--full h1{font-size:clamp(1.5rem,.9rem+2vw,2.5rem) !impor
 
 /* ultime : forçage de la taille du H1 d'accueil */
 html body.tb .hero.hero--full h1,html body.tb .hero.hero--full .hero__grid h1,html body.tb .hero--full h1{font-size:clamp(1.5rem,.9rem+2vw,2.5rem) !important;line-height:1.02 !important}
+
+/* ---------- main : forçage de la taille du H1 du hero (la feuille historique gagne par sa specificity) ---------- */
+html body.tb .hero--full h1,
+html body.tb .hero h1{
+  font-size:clamp(1.5rem,.9rem+2vw,2.5rem) !important;
+  line-height:1.02 !important;
+  letter-spacing:-.028em !important;
+  max-width:20ch;
+}
+
+/* ---------- h1 du hero : taille réelle (le sélecteur à deux classes gagne) ---------- */
+html body.tb .hero.hero--full h1{font-size:clamp(1.5rem,.9rem+2vw,2.5rem) !important}

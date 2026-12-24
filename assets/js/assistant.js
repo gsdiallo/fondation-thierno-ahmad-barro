@@ -572,3 +572,11 @@
     if (e.key === 'Escape' && !box.hidden) { closeFilm(); }
   });
 })();
+(function(){
+  var hv = document.querySelector('.hero-film__video');
+  if (!hv) return;
+  hv.muted = true; hv.loop = true;
+  hv.removeAttribute('controls');
+  var p = hv.play(); if (p && p.catch) p.catch(function(){});
+  hv.addEventListener('loadeddata', function(){ var q = hv.play(); if (q && q.catch) q.catch(function(){}); }, {once:true});
+})();
