@@ -606,3 +606,7 @@ html body.tb .gide-bande__intro p{font-size:.9rem !important;line-height:1.48 !i
   html body.tb .gide-bande__photo{width:min(120px,40%) !important;max-height:220px !important}
   html body.tb .gide-bande__inner{padding:18px 0 !important}
 }
+
+/* ---------- bouton du film : forte du dessous desormais ancree SOUS la carte (et non à cote) ---------- */
+body.tb .hero.hero--full .hero-film__playTxt strong{color:#fff !important;font-size:.88rem !important;display:block !important}
+body.tb .hero.hero--full .hero-film__playTxt em{color:rgba(255,255,255,.78) !important;display:block !important}
