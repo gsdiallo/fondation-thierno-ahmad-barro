@@ -899,3 +899,32 @@ body.tb .site-nav .nav__panel .nav__promo-body{background:#123a42 !important}
 
 /* nav : centre reellement sur l'axe de la barre (corrige le decalage de 2.5 px) */
 html body.tb .site-header .header__inner > nav.site-nav.nav--in-header{margin-top:-2.5px !important}
+
+/* ---------- hero accueil (demande utilisateur) : devise + phrase reduites de moitie, titre principal +25 % ---------- */
+html body.tb .hero.hero--full .hero__col--copy .hero__motto{font-size:clamp(14px,1.2vw,17px) !important;line-height:1.3 !important;letter-spacing:.02em !important}
+html body.tb .hero.hero--full .hero__col--copy .hero__lede{font-size:clamp(12.5px,1.05vw,14.5px) !important;line-height:1.5 !important;max-width:46ch !important}
+html body.tb .hero.hero--full h1{font-size:clamp(1.95rem,1.1rem+2.6vw,3.25rem) !important;line-height:1.0 !important;max-width:18ch}
+@media (max-width:960px){
+  html body.tb .hero.hero--full h1{font-size:clamp(1.5rem,1rem+2.2vw,2.2rem) !important}
+  html body.tb .hero.hero--full .hero__col--copy .hero__motto{font-size:15px !important}
+  html body.tb .hero.hero--full .hero__col--copy .hero__lede{font-size:13px !important}
+}
+
+/* ---------- correction finale : titre principal du hero a +25 % (regle heritee a 28 px neutralisee) ---------- */
+html body.tb .hero.hero--full h1{font-size:clamp(2.05rem,1.15rem+2.8vw,3.45rem) !important}
+@media (max-width:960px){ html body.tb .hero.hero--full h1{font-size:clamp(1.55rem,1rem+2.2vw,2.2rem) !important} }
+
+/* titre hero : la valeur precedente (28 px) reste neutralisee par la cascade ; on force via la variable */
+body.tb .hero.hero--full h1{font-size:3.45rem !important}
+@media (max-width:1200px){ body.tb .hero.hero--full h1{font-size:3rem !important} }
+@media (max-width:960px){ body.tb .hero.hero--full h1{font-size:2.2rem !important} }
+@media (max-width:560px){ body.tb .hero.hero--full h1{font-size:1.9rem !important} }
+
+/* SONDE : titre hero (specificite maximale) */
+html body.tb section.hero.hero--full div.hero__col--copy h1{font-size:3.45rem !important}
+
+/* ---------- TITRE PRINCIPAL DU HERO : +25 % (regle finale, specificite maximale) ---------- */
+html body.tb section.hero.hero--full div.hero__col--copy h1{font-size:3.45rem !important;line-height:1.0 !important;letter-spacing:-.028em !important;max-width:18ch}
+@media (max-width:1200px){ html body.tb section.hero.hero--full div.hero__col--copy h1{font-size:3rem !important} }
+@media (max-width:960px){ html body.tb section.hero.hero--full div.hero__col--copy h1{font-size:2.15rem !important} }
+@media (max-width:560px){ html body.tb section.hero.hero--full div.hero__col--copy h1{font-size:1.9rem !important} }
