@@ -1,12 +1,12 @@
 /* =====================================================================
-   THÈME B — « PLEINE LARGEUR »
+   THÃˆME B â€” Â« PLEINE LARGEUR Â»
    Refonte visuelle de la Fondation Thierno Ahmad Barro.
-   Feuille surchargée : elle ne s'applique qu'aux <body class="... tb">.
-   Elle n'ajoute ni ne supprime aucun contenu ; elle change le thème,
+   Feuille surchargÃ©e : elle ne s'applique qu'aux <body class="... tb">.
+   Elle n'ajoute ni ne supprime aucun contenu ; elle change le thÃ¨me,
    les surfaces, les contrastes, la typographie et le rythme.
-   Palette : papier #fdfbf7 · sable #f3ecdf · encre #0f3d44 · encre-2 #0b2e34
-             ocre #c07a2c · or clair #f0c88e (les deux couleurs de
-             l'emblème : son vert et son or).
+   Palette : papier #fdfbf7 Â· sable #f3ecdf Â· encre #0f3d44 Â· encre-2 #0b2e34
+             ocre #c07a2c Â· or clair #f0c88e (les deux couleurs de
+             l'emblÃ¨me : son vert et son or).
    ===================================================================== */
 
 body.tb{
@@ -31,8 +31,8 @@ body.tb .topbar a{color:#d7e3e2 !important}
 body.tb .topbar a:hover{color:#fff !important}
 
 body.tb .site-header{background:rgba(15,61,68,.96) !important;border-bottom:1px solid rgba(255,255,255,.12) !important;box-shadow:0 6px 24px -18px rgba(0,0,0,.6) !important;backdrop-filter:blur(10px)}
-/* le bandeau porte des sélecteurs très spécifiques (header-menu.css / brand.css) :
-   on passe par ses variables, puis on corrige ce qui est figé en dur */
+/* le bandeau porte des sÃ©lecteurs trÃ¨s spÃ©cifiques (header-menu.css / brand.css) :
+   on passe par ses variables, puis on corrige ce qui est figÃ© en dur */
 body.tb .site-header{
   --ink:#ffffff;
   --ink-soft:#dbe7e7;
@@ -87,11 +87,11 @@ body.tb .cta .btn--ghost{border-color:rgba(255,255,255,.55) !important;color:#ff
 body.tb .hero .btn--ghost:hover,
 body.tb .hero .btn--outline:hover{background:rgba(255,255,255,.12) !important}
 
-/* ---------- hero : plus théâtral, surimpression du « 4 » ---------- */
+/* ---------- hero : plus thÃ©Ã¢tral, surimpression du Â« 4 Â» ---------- */
 body.tb .hero,
 body.tb .hero--full{position:relative;min-height:100vh;display:flex;align-items:center;background-color:var(--ink-2) !important;overflow:hidden}
 body.tb .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,46,52,.55) 0%,rgba(11,46,52,.38) 30%,rgba(11,46,52,.82) 78%,rgba(11,46,52,.94) 100%);pointer-events:none;z-index:0}
-/* surimpression « 4 » très discrète : chiffre des quatre domaines */
+/* surimpression Â« 4 Â» trÃ¨s discrÃ¨te : chiffre des quatre domaines */
 body.tb .hero::after{content:"4";position:absolute;right:5vw;bottom:-2vw;font-family:var(--font-display,Georgia,serif);font-weight:300;font-size:min(24vw,330px);line-height:.82;color:rgba(255,255,255,.045);pointer-events:none;z-index:0}
 body.tb .hero .hero__media{filter:saturate(.92)}
 body.tb .hero > .container,
@@ -107,7 +107,7 @@ body.tb .hero__proof,
 body.tb .hero__meta{color:#d5e0e2 !important}
 body.tb .hero .hero__scroll{opacity:.8}
 
-/* ---------- hero accueil : 2 colonnes (texte à gauche, film de présentation à droite) ---------- */
+/* ---------- hero accueil : 2 colonnes (texte Ã  gauche, film de prÃ©sentation Ã  droite) ---------- */
 body.tb .hero__grid{
   display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);
   gap:clamp(28px,4.5vw,72px);align-items:center;
@@ -117,7 +117,7 @@ body.tb .hero__col--copy h1{font-size:clamp(2.4rem,1.2rem+3.6vw,4.55rem);line-he
 body.tb .hero__col--copy .hero__lede{max-width:46ch;margin-bottom:26px}
 body.tb .hero__col--film{align-self:center}
 
-/* carte vidéo : cadre arrondi type plaque, bord or, ombre profonde */
+/* carte vidÃ©o : cadre arrondi type plaque, bord or, ombre profonde */
 body.tb .hero-film{
   margin:0;position:relative;border-radius:20px;
   background:rgba(6,24,28,.55);
@@ -130,7 +130,7 @@ body.tb .hero-film__player{
   position:relative;border-radius:14px;overflow:hidden;background:#061a1e;
   aspect-ratio:16/9;
 }
-body.tb .hero-film__video{display:block;width:100%;height:100%;object-fit:cover;background:#061a1e}
+body.tb .hero-film__video{display:block !important;visibility:visible !important;opacity:1 !important;width:100% !important;height:100% !important;object-fit:cover;background:#061a1e !important}
 body.tb .hero-film__cap{margin:12px 4px 2px;display:flex;flex-direction:column;gap:3px}
 body.tb .hero-film__kicker{
   font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;
@@ -141,7 +141,7 @@ body.tb .hero-film__title{
   font-size:clamp(1rem,1.6vw,1.3rem);line-height:1.2;color:#fff;
 }
 
-/* ---------- chiffres clés : bande encre collée au hero ---------- */
+/* ---------- chiffres clÃ©s : bande encre collÃ©e au hero ---------- */
 body.tb .stats{
   display:grid !important;grid-template-columns:repeat(4,1fr) !important;
   background:var(--ink) !important;border:0 !important;border-radius:0 !important;
@@ -176,7 +176,7 @@ body.tb .kicker{color:var(--accent) !important;font-weight:600;letter-spacing:.1
 body.tb .section--dark .section__lead,
 body.tb .section--ink .section__lead{color:#c6d4d6}
 
-/* ---------- domaines : cartes sable, icônes ocre ---------- */
+/* ---------- domaines : cartes sable, icÃ´nes ocre ---------- */
 body.tb .domain-card,
 body.tb .cards .card{background:#fff !important;border:0 !important;border-radius:12px !important;box-shadow:0 18px 40px -30px rgba(15,61,68,.45)}
 body.tb .domain-card .domain-card__icon,
@@ -199,7 +199,7 @@ body.tb .image-band p,
 body.tb .image-band blockquote,
 body.tb .image-band .quote{color:#fff !important;font-family:var(--font-display,Georgia,serif);font-weight:500;letter-spacing:-.01em;border-left:3px solid var(--accent-soft);padding-left:28px}
 
-/* ---------- feuille de route : liste à filets, numéros ocre ---------- */
+/* ---------- feuille de route : liste Ã  filets, numÃ©ros ocre ---------- */
 body.tb .steps li,
 body.tb .roadmap li{border-top:1px solid var(--line)}
 body.tb .steps li > span,
@@ -236,7 +236,7 @@ body.tb .site-footer .footer__name{color:#fff}
 body.tb .site-footer .footer__motto,
 body.tb .site-footer em{color:var(--accent-soft) !important}
 
-/* ---------- pages intérieures : bandeau clair + fil d'Ariane ---------- */
+/* ---------- pages intÃ©rieures : bandeau clair + fil d'Ariane ---------- */
 body.tb .page-hero{background:var(--ink) !important;color:#fff !important;position:relative;overflow:hidden}
 body.tb .page-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,46,52,.82) 0%,rgba(11,46,52,.62) 45%,rgba(11,46,52,.9) 100%);pointer-events:none}
 body.tb .page-hero > .container,
@@ -263,7 +263,7 @@ body.tb .page-hero .page-hero__side{color:#d5e0e2 !important}
   body.tb .hero::after{font-size:170px;right:4vw;bottom:-26px}
 }
 
-/* ---------- bandeau : fond sombre (les feuilles historiques forcent le crème en !important) ---------- */
+/* ---------- bandeau : fond sombre (les feuilles historiques forcent le crÃ¨me en !important) ---------- */
 html body.tb > .site-header,
 html body.tb > .site-header:not(.is-scrolled),
 html body.tb > .site-header.is-scrolled,
@@ -288,7 +288,7 @@ html body.tb > .site-header .lang-switch .is-active,
 html body.tb > .site-header .lang-switch [aria-pressed="true"]{background:#fff !important;color:#0b2e34 !important}
 html body.tb > .site-header .menu-toggle{color:#fff !important;border-color:rgba(255,255,255,.3) !important}
 
-/* ---------- accessibilité : le contraste de la mention passe par la ouverture d''un fond, pas par une baisse d''opacité globale ---------- */
+/* ---------- accessibilitÃ© : le contraste de la mention passe par la ouverture d''un fond, pas par une baisse d''opacitÃ© globale ---------- */
 html body.tb > .site-header .brand__tag{
   color:#f0c88e !important; opacity:1 !important;
   background:rgba(11,46,52,.55) !important;
@@ -305,7 +305,7 @@ html body.tb > nav.site-nav{background:#fdfbf7 !important}
 html body.tb > nav.site-nav .nav__link{color:#0f3d44 !important}
 html body.tb > nav.site-nav .nav__panel{background:#fdfbf7 !important}
 
-/* le bouton burger mobile garde un fond transparent (un fond crème hérité le rendait blanc sur blanc) */
+/* le bouton burger mobile garde un fond transparent (un fond crÃ¨me hÃ©ritÃ© le rendait blanc sur blanc) */
 html body.tb > .site-header .menu-toggle,
 html body.tb > .site-header .menu-toggle:hover,
 html body.tb > .site-header .menu-toggle:focus-visible{background:transparent !important}
@@ -321,7 +321,7 @@ body.tb .logo-cell{background:var(--sand) !important;border:0 !important;border-
 body.tb .logo-cell img{filter:grayscale(1);opacity:.75}
 body.tb .logo-cell:hover img{filter:none;opacity:1}
 
-/* ---------- blocs d'appel à l'action ---------- */
+/* ---------- blocs d'appel Ã  l'action ---------- */
 body.tb .cta-band{background:var(--ink-2) !important;color:#e9eef0 !important}
 body.tb .cta-band h2{color:#fff !important}
 body.tb .cta-band p{color:#c6d4d6 !important}
@@ -330,24 +330,24 @@ body.tb .cta-band::after{opacity:.35}
 body.tb .cta-band .btn--outline,
 body.tb .cta-band .btn--ghost{border-color:rgba(255,255,255,.55) !important;color:#fff !important;background:transparent !important}
 
-/* ---------- images des cartes : le voile .reveal ne doit pas laisser de fond bleu pâle hérité ---------- */
+/* ---------- images des cartes : le voile .reveal ne doit pas laisser de fond bleu pÃ¢le hÃ©ritÃ© ---------- */
 body.tb .program__figure{background:var(--sand) !important}
 body.tb .program__figure img,
 body.tb .program--large > img{background:var(--sand) !important}
 body.tb img{background-color:transparent}
 body.tb .program__figure img{background:var(--sand)}
 
-/* alt : aucune image du site ne doit hériter d'un fond bleu pâle (styles.css l.102) */
+/* alt : aucune image du site ne doit hÃ©riter d'un fond bleu pÃ¢le (styles.css l.102) */
 html body.tb img:not(.brand__lock){background:transparent !important}
 
-/* ---------- partenaires sur sable : tuiles plus claires pour se détacher de la section ---------- */
+/* ---------- partenaires sur sable : tuiles plus claires pour se dÃ©tacher de la section ---------- */
 body.tb .section--sand .logo-cell{background:var(--paper) !important}
 body.tb .logo-cell{background:var(--paper) !important}
 
 /* ---------- bandeau de page : voile plus transparent pour laisser la photo respirer ---------- */
 body.tb .page-hero::before{background:linear-gradient(180deg,rgba(11,46,52,.72) 0%,rgba(11,46,52,.42) 45%,rgba(11,46,52,.86) 100%) !important}
 
-/* ---------- hero accueil : CTA en liquid glass (verre dépoli, reflets, liseré) ---------- */
+/* ---------- hero accueil : CTA en liquid glass (verre dÃ©poli, reflets, liserÃ©) ---------- */
 body.tb .hero--full .btn--ochre{
   position:relative !important;overflow:hidden !important;isolation:isolate;
   color:#fff !important;
@@ -378,7 +378,7 @@ body.tb .hero--full .btn--ochre:hover{
 @keyframes tb-glass{0%,55%{left:-60%}85%,100%{left:130%}}
 @media (prefers-reduced-motion: reduce){body.tb .hero--full .btn--ochre::after{animation:none;display:none}}
 
-/* le second bouton du hero passe aussi en verre (liseré clair) */
+/* le second bouton du hero passe aussi en verre (liserÃ© clair) */
 body.tb .hero--full .btn--outline-light{
   background:rgba(255,255,255,.08) !important;
   border-color:rgba(255,255,255,.38) !important;
@@ -394,7 +394,7 @@ body.tb .hero--full .btn--outline-light{
   body.tb .hero--full::after{display:none}
 }
 
-/* ---------- hero accueil : ajustements après capture (h1 sur 3 lignes, CTA visibles, voile plus marqué à gauche) ---------- */
+/* ---------- hero accueil : ajustements aprÃ¨s capture (h1 sur 3 lignes, CTA visibles, voile plus marquÃ© Ã  gauche) ---------- */
 body.tb .hero--full{min-height:0;padding:clamp(40px,6vh,90px) 0 clamp(60px,8vh,110px)}
 body.tb .hero--full::before{background:linear-gradient(90deg,rgba(11,46,52,.86) 0%,rgba(11,46,52,.72) 38%,rgba(11,46,52,.28) 68%,rgba(11,46,52,.42) 100%) !important}
 body.tb .hero__col--copy h1{font-size:clamp(2.2rem,1.2rem+3.1vw,4rem);line-height:1.0;letter-spacing:-.03em;margin-bottom:18px}
@@ -428,7 +428,7 @@ body.tb .hero__col--film{align-self:center}
   body.tb .hero__col--copy .hero__facts{order:4}
 }
 
-/* mobile étroit : le titre du hero tient sur 3 lignes (pas 5) */
+/* mobile Ã©troit : le titre du hero tient sur 3 lignes (pas 5) */
 @media (max-width:560px){
   body.tb .hero__col--copy h1{font-size:1.9rem;line-height:1.04}
   body.tb .hero__col--copy .hero__lede{font-size:.97rem;line-height:1.55}
@@ -437,7 +437,7 @@ body.tb .hero__col--film{align-self:center}
   body.tb .hero__col--copy h1{font-size:1.7rem}
 }
 
-/* ---------- hero accueil : bloc de texte redimensionné (proportions NOUREXUS) ---------- */
+/* ---------- hero accueil : bloc de texte redimensionnÃ© (proportions NOUREXUS) ---------- */
 body.tb .hero__grid{grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(28px,4vw,56px)}
 body.tb .hero__col--copy{max-width:34em}
 body.tb .hero__col--copy h1{font-size:clamp(1.9rem,1.05rem+2.9vw,3.6rem);line-height:1.0;margin-bottom:16px}
@@ -447,13 +447,13 @@ body.tb .hero__col--copy .eyebrow{font-size:.66rem}
 body.tb .hero--full .hero__facts{margin-top:22px;gap:8px 20px}
 body.tb .hero--full .hero__facts li{font-size:.75rem}
 
-/* voile renforcé sur l'enfant : le personnage est en retrait, le texte ressort */
+/* voile renforcÃ© sur l'enfant : le personnage est en retrait, le texte ressort */
 body.tb .hero--full::before{
   background:linear-gradient(90deg,rgba(9,40,46,.92) 0%,rgba(9,40,46,.8) 36%,rgba(9,40,46,.5) 62%,rgba(9,40,46,.56) 100%) !important;
 }
 body.tb .hero--full .hero__bg{filter:saturate(.82) brightness(.92)}
 
-/* ---------- carte vidéo : fond vidéo en boucle, sans contrôles, bouton play « Voir en grand » ---------- */
+/* ---------- carte vidÃ©o : fond vidÃ©o en boucle, sans contrÃ´les, bouton play Â« Voir en grand Â» ---------- */
 body.tb .hero-film__player{border-radius:14px}
 body.tb .hero-film__video{width:100%;height:100%;object-fit:cover;pointer-events:none}
 body.tb .hero-film__play{
@@ -472,7 +472,7 @@ body.tb .hero-film__play:hover{transform:translate(-50%,-50%) scale(1.04);backgr
 body.tb .hero-film__play:focus-visible{outline:2px solid var(--accent-soft);outline-offset:3px}
 body.tb .hero-film__cap{margin:12px 4px 2px}
 
-/* ---------- lightbox vidéo ---------- */
+/* ---------- lightbox vidÃ©o ---------- */
 body.film-open{overflow:hidden}
 html body.tb .filmbox{position:fixed;inset:0;z-index:4000;display:flex;align-items:center;justify-content:center}
 html body.tb .filmbox[hidden]{display:none}
@@ -506,7 +506,7 @@ html body.tb .hero__grid{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
   html body.tb .hero__grid{grid-template-columns:1fr}
 }
 
-/* ---------- hero : réduction franche du bloc texte (≈ -50 % de chair) ---------- */
+/* ---------- hero : rÃ©duction franche du bloc texte (â‰ˆ -50 % de chair) ---------- */
 html body.tb .hero--full .hero__col--copy h1{font-size:clamp(1.45rem,.85rem+2vw,2.5rem);line-height:1.02;letter-spacing:-.028em;margin-bottom:12px;max-width:none}
 html body.tb .hero--full .hero__col--copy .hero__motto{font-size:clamp(1.05rem,.85rem+.55vw,1.42rem);margin:8px 0 6px}
 html body.tb .hero--full .hero__col--copy .eyebrow{font-size:.58rem;letter-spacing:.14em}
@@ -515,7 +515,7 @@ html body.tb .hero--full .hero__col--copy .hero__actions{gap:8px}
 html body.tb .hero--full .hero__col--copy .hero__actions .btn{font-size:.8rem;padding:9px 16px}
 html body.tb .hero--full .hero__col--copy .hero__facts{margin-top:16px;gap:6px 14px}
 html body.tb .hero--full .hero__col--copy .hero__facts li{font-size:.68rem}
-/* ---------- réglage final du hero (après les règles historiques) ---------- */
+/* ---------- rÃ©glage final du hero (aprÃ¨s les rÃ¨gles historiques) ---------- */
 html body.tb .hero.hero--full h1{font-size:clamp(1.5rem,.9rem+2vw,2.5rem) !important;line-height:1.02 !important;letter-spacing:-.028em !important;max-width:20ch}
 html body.tb .hero.hero--full .hero__col--copy .hero__lede{font-size:.9rem !important;line-height:1.55 !important;max-width:40ch !important;margin-bottom:16px !important}
 html body.tb .hero.hero--full .hero__col--copy .hero__motto{font-size:clamp(1.05rem,.85rem+.55vw,1.42rem) !important;margin:8px 0 6px !important}
@@ -523,7 +523,7 @@ html body.tb .hero.hero--full .hero__col--copy .eyebrow{font-size:.58rem !import
 html body.tb .hero.hero--full .hero__col--copy .hero__actions .btn{font-size:.8rem !important;padding:9px 16px !important}
 html body.tb .hero.hero--full .hero__col--copy .hero__facts li{font-size:.68rem !important}
 @media (max-width:960px){html body.tb .hero.hero--full h1{font-size:1.75rem !important}}
-/* voile plus présent sur l'enfant */
+/* voile plus prÃ©sent sur l'enfant */
 html body.tb .hero--full::before{background:linear-gradient(90deg,rgba(8,36,42,.95) 0%,rgba(8,36,42,.84) 42%,rgba(8,36,42,.62) 68%,rgba(8,36,42,.68) 100%) !important}
 @media (max-width:960px){
   html body.tb .hero--full .hero__col--copy h1{font-size:1.75rem}
@@ -538,5 +538,5 @@ body.tb .hero.hero--full .hero__col--film{align-self:center !important}
 
 /* ---------- hero accueil : film lisible (video cover sur 16:9) + bouton play visible ---------- */
 body.tb .hero.hero--full .hero-film__player{aspect-ratio:16/9}
-body.tb .hero.hero--full .hero-film__video{object-fit:contain !important;background:#04171a !important;width:100% !important;height:100% !important}
+
 body.tb .hero.hero--full .hero-film__play{display:inline-flex !important;z-index:5}
