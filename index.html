@@ -144,10 +144,14 @@
    <div class="hero__col hero__col--film">
     <figure class="hero-film">
       <div class="hero-film__player">
-        <video class="hero-film__video" controls playsinline preload="none" poster="assets/img/video-presentation.jpg" title="La Fondation Thierno Ahmad Barro se présente">
+        <video class="hero-film__video" muted loop autoplay playsinline preload="metadata" poster="assets/img/video-presentation.jpg" aria-label="Présentation de la Fondation Thierno Ahmad Barro">
           <source src="assets/video/ftab-presentation.mp4" type="video/mp4">
           Votre navigateur ne peut pas lire la vidéo. <a href="assets/video/ftab-presentation.mp4">Télécharger la vidéo</a>.
         </video>
+        <button class="hero-film__play" type="button" data-film-open aria-label="Agrandir la vidéo de présentation">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg>
+          <span>Voir en grand</span>
+        </button>
       </div>
       <figcaption class="hero-film__cap">
         <span class="hero-film__kicker">La Fondation en vidéo</span>
@@ -425,6 +429,19 @@
   </div>
 </footer>
 <button class="to-top" type="button" data-to-top aria-label="Revenir en haut de la page"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></button>
+
+<div class="filmbox" id="filmbox" hidden>
+  <div class="filmbox__scrim" data-film-close></div>
+  <div class="filmbox__dialog" role="dialog" aria-modal="true" aria-label="La Fondation Thierno Ahmad Barro se présente">
+    <button class="filmbox__close" type="button" data-film-close aria-label="Fermer la vidéo">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    </button>
+    <video class="filmbox__video" controls playsinline preload="none" poster="assets/img/video-presentation.jpg" muted>
+      <source src="assets/video/ftab-presentation.mp4" type="video/mp4">
+      Votre navigateur ne peut pas lire la vidéo. <a href="assets/video/ftab-presentation.mp4">Télécharger la vidéo</a>.
+    </video>
+  </div>
+</div>
 
 <script src="assets/js/main.js?v=565" defer></script>
 <script src="assets/js/assistant.js?v=550" defer></script>

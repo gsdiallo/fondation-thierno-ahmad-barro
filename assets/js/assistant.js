@@ -530,3 +530,45 @@
   if (document.readyState === "complete") schedule();
   else window.addEventListener("load", schedule);
 })();
+
+/* ---------- Hero : lecture en boucle muette + bouton « Voir en grand » (lightbox) ---------- */
+(function(){
+  var hv = document.querySelector('.hero-film__video');
+  if (hv) {
+    hv.muted = true; hv.loop = true;
+    hv.setAttribute('muted',''); hv.setAttribute('loop','');
+    hv.removeAttribute('controls');
+    var tryPlay = function(){ var p = hv.play(); if (p && p.catch) { p.catch(function(){}); } };
+    if (hv.readyState >= 2) { tryPlay(); }
+    hv.addEventListener('loadeddata', tryPlay, { once: true });
+    tryPlay();
+  }
+  var box = document.getElementById('filmbox');
+  if (!box) { return; }
+  var fv = box.querySelector('.filmbox__video');
+  var openBtn = document.querySelector('[data-film-open]');
+  var lastFocus = null;
+  function openFilm(){
+    lastFocus = document.activeElement;
+    box.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    document.body.classList.add('film-open');
+    if (fv) { fv.muted = false; fv.currentTime = 0; var p = fv.play(); if (p && p.catch) { p.catch(function(){}); } }
+    var closeBtn = box.querySelector('.filmbox__close');
+    if (closeBtn) { closeBtn.focus(); }
+  }
+  function closeFilm(){
+    box.hidden = true;
+    document.documentElement.style.overflow = '';
+    document.body.classList.remove('film-open');
+    if (fv) { try { fv.pause(); } catch(e){} }
+    if (lastFocus && lastFocus.focus) { lastFocus.focus(); }
+  }
+  if (openBtn) { openBtn.addEventListener('click', openFilm); }
+  box.addEventListener('click', function(e){
+    if (e.target.closest('[data-film-close]')) { closeFilm(); }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !box.hidden) { closeFilm(); }
+  });
+})();
