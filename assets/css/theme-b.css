@@ -535,3 +535,8 @@ html body.tb .hero.hero--full h1{font-size:28px !important;line-height:1.02 !imp
 body.tb .hero.hero--full{min-height:min(88vh,780px) !important;display:flex;align-items:center;padding:clamp(30px,5vh,60px) 0 clamp(50px,7vh,90px) !important}
 body.tb .hero.hero--full .hero__grid{align-items:center !important}
 body.tb .hero.hero--full .hero__col--film{align-self:center !important}
+
+/* ---------- hero accueil : film lisible (video cover sur 16:9) + bouton play visible ---------- */
+body.tb .hero.hero--full .hero-film__player{aspect-ratio:16/9}
+body.tb .hero.hero--full .hero-film__video{object-fit:contain !important;background:#04171a !important;width:100% !important;height:100% !important}
+body.tb .hero.hero--full .hero-film__play{display:inline-flex !important;z-index:5}
