@@ -409,3 +409,30 @@ body.tb .hero__col--film{align-self:center}
   body.tb .hero__col--copy h1{font-size:clamp(2.05rem,1.2rem+3.4vw,2.8rem)}
   body.tb .hero--full .hero__facts{margin-top:20px}
 }
+
+/* ---------- hero accueil mobile : le titre garde 3 lignes, le film suit le texte ---------- */
+@media (max-width:960px){
+  body.tb .hero__col--copy h1{font-size:clamp(1.9rem,1rem+3.2vw,2.5rem);line-height:1.02}
+  body.tb .hero__col--copy .hero__lede{font-size:1rem;margin-bottom:20px}
+  body.tb .hero__col--film{order:3;margin-top:6px}
+  body.tb .hero__col--copy .hero__facts{order:4}
+  body.tb .hero__grid > .hero__col--copy{display:contents}
+  body.tb .hero__col--copy > *{order:1}
+  body.tb .hero__col--copy > .hero__actions{order:2}
+}
+
+/* correction : sur mobile la colonne copie reste un simple bloc (pas de display:contents) */
+@media (max-width:960px){
+  body.tb .hero__grid > .hero__col--copy{display:block}
+  body.tb .hero__col--film{order:3}
+  body.tb .hero__col--copy .hero__facts{order:4}
+}
+
+/* mobile étroit : le titre du hero tient sur 3 lignes (pas 5) */
+@media (max-width:560px){
+  body.tb .hero__col--copy h1{font-size:1.9rem;line-height:1.04}
+  body.tb .hero__col--copy .hero__lede{font-size:.97rem;line-height:1.55}
+}
+@media (max-width:380px){
+  body.tb .hero__col--copy h1{font-size:1.7rem}
+}
