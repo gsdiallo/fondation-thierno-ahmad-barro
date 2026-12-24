@@ -1,0 +1,313 @@
+/* =====================================================================
+   THÈME B — « PLEINE LARGEUR »
+   Refonte visuelle de la Fondation Thierno Ahmad Barro.
+   Feuille surchargée : elle ne s'applique qu'aux <body class="... tb">.
+   Elle n'ajoute ni ne supprime aucun contenu ; elle change le thème,
+   les surfaces, les contrastes, la typographie et le rythme.
+   Palette : papier #fdfbf7 · sable #f3ecdf · encre #0f3d44 · encre-2 #0b2e34
+             ocre #c07a2c · or clair #f0c88e (les deux couleurs de
+             l'emblème : son vert et son or).
+   ===================================================================== */
+
+body.tb{
+  --paper:#fdfbf7;
+  --sand:#f3ecdf;
+  --ink:#0f3d44;
+  --ink-2:#0b2e34;
+  --accent:#c07a2c;
+  --accent-soft:#f0c88e;
+  --line:#e6dcc9;
+  --tb-text:#42565c;
+  background:var(--paper) !important;
+  color:var(--tb-text);
+}
+body.tb h1,body.tb h2,body.tb h3{letter-spacing:-.02em}
+body.tb h2{line-height:1.05;color:var(--ink)}
+body.tb p{line-height:1.62}
+
+/* ---------- barre haute + barre de navigation : une seule bande encre ---------- */
+body.tb .topbar{background:var(--ink-2) !important;color:#cbd9d8 !important}
+body.tb .topbar a{color:#d7e3e2 !important}
+body.tb .topbar a:hover{color:#fff !important}
+
+body.tb .site-header{background:rgba(15,61,68,.96) !important;border-bottom:1px solid rgba(255,255,255,.12) !important;box-shadow:0 6px 24px -18px rgba(0,0,0,.6) !important;backdrop-filter:blur(10px)}
+/* le bandeau porte des sélecteurs très spécifiques (header-menu.css / brand.css) :
+   on passe par ses variables, puis on corrige ce qui est figé en dur */
+body.tb .site-header{
+  --ink:#ffffff;
+  --ink-soft:#dbe7e7;
+  --muted:#c3d3d5;
+  --paper:#0f3d44;
+  --sand:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.28);
+  --line-soft:rgba(255,255,255,.18);
+  --ochre:#c07a2c;
+  --ochre-soft:#f0c88e;
+}
+body.tb .site-header .brand__name,
+body.tb .site-header .brand strong{color:#fff !important;letter-spacing:.02em}
+body.tb .site-header .brand__tag,
+body.tb .site-header .brand em{color:var(--accent-soft) !important}
+body.tb .site-header .brand__lockup{filter:brightness(0) invert(1) contrast(1.05);opacity:.96}
+body.tb .site-header .brand__mark{background:radial-gradient(circle at 50% 38%,#ffffff 0%,#f4f8fb 62%,#e8f1f7 100%) !important;box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 0 3px rgba(240,200,142,.55),0 2px 6px rgba(0,0,0,.25) !important}
+body.tb .site-header .lang-switch{background:transparent !important;border-color:rgba(255,255,255,.32) !important}
+body.tb .site-header .lang-switch a{color:#dbe7e7 !important}
+body.tb .site-header .lang-switch .is-active,
+body.tb .site-header .lang-switch [aria-pressed="true"]{background:#fff !important;color:var(--ink-2) !important}
+body.tb .site-header .nav__link{color:#e8efef !important}
+body.tb .site-header .nav__link:hover{color:#fff !important}
+body.tb .site-header .nav__link.is-current,
+body.tb .site-header .nav__link[aria-current="page"]{color:#fff !important}
+body.tb .site-header .nav__link.is-current::after,
+body.tb .site-header .nav__link[aria-current="page"]::after{background:var(--accent-soft) !important}
+body.tb .site-header .site-search__input,
+body.tb .site-header .search-form__input,
+body.tb .site-header input[type="search"]{background:rgba(255,255,255,.08) !important;border-color:rgba(255,255,255,.28) !important;color:#fff !important}
+body.tb .site-header input[type="search"]::placeholder{color:#b9cbcc !important}
+body.tb .site-header .lang-btn,
+body.tb .site-header .lang-switch a{color:#dbe7e7 !important;border-color:rgba(255,255,255,.3) !important}
+body.tb .site-header .lang-btn.is-current,
+body.tb .site-header .lang-switch a.is-current,
+body.tb .site-header .lang-switch a[aria-current="true"]{background:#fff !important;color:var(--ink) !important}
+body.tb .site-header .btn--primary{background:var(--accent) !important;color:#fff !important}
+body.tb .site-header .btn--primary:hover{background:#a96924 !important}
+
+/* ---------- boutons ---------- */
+body.tb .btn{border-radius:999px;font-weight:600}
+body.tb .btn--primary,
+body.tb .btn--gold,
+body.tb .btn-primary{background:var(--accent) !important;color:#fff !important;border-color:transparent !important}
+body.tb .btn--primary:hover,
+body.tb .btn--gold:hover,
+body.tb .btn-primary:hover{background:#a96924 !important}
+body.tb .hero .btn--ghost,
+body.tb .hero .btn--outline,
+body.tb .section--dark .btn--ghost,
+body.tb .cta .btn--ghost{border-color:rgba(255,255,255,.55) !important;color:#fff !important;background:transparent !important}
+body.tb .hero .btn--ghost:hover,
+body.tb .hero .btn--outline:hover{background:rgba(255,255,255,.12) !important}
+
+/* ---------- hero : plus théâtral, surimpression du « 4 » ---------- */
+body.tb .hero,
+body.tb .hero--full{position:relative;min-height:100vh;display:flex;align-items:center;background-color:var(--ink-2) !important;overflow:hidden}
+body.tb .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,46,52,.55) 0%,rgba(11,46,52,.38) 30%,rgba(11,46,52,.82) 78%,rgba(11,46,52,.94) 100%);pointer-events:none;z-index:0}
+body.tb .hero::after{content:"4";position:absolute;right:6vw;bottom:-2vw;font-family:var(--font-display,Georgia,serif);font-weight:700;font-size:min(30vw,420px);line-height:.8;color:rgba(255,255,255,.07);pointer-events:none;z-index:0}
+body.tb .hero .hero__media{filter:saturate(.92)}
+body.tb .hero > .container,
+body.tb .hero > .wrap,
+body.tb .hero > .shell,
+body.tb .hero .hero__inner{position:relative;z-index:1}
+body.tb .hero .hero__motto,
+body.tb .hero .hero__eyebrow{color:var(--accent-soft) !important}
+body.tb .hero h1{font-weight:700;color:#fff}
+body.tb .hero h1 em{font-weight:300;font-style:italic;color:var(--accent-soft)}
+body.tb .hero__lead{max-width:60ch;color:#e6eeee !important}
+body.tb .hero__proof,
+body.tb .hero__meta{color:#d5e0e2 !important}
+body.tb .hero .hero__scroll{opacity:.8}
+
+/* ---------- chiffres clés : bande encre collée au hero ---------- */
+body.tb .stats{
+  display:grid !important;grid-template-columns:repeat(4,1fr) !important;
+  background:var(--ink) !important;border:0 !important;border-radius:0 !important;
+  padding:52px 26px !important;margin:0 !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+body.tb .stats .stat{border-right:1px solid rgba(255,255,255,.18) !important;border-radius:0 !important;background:transparent !important;padding:6px 26px !important;display:flex;flex-direction:column;gap:3px}
+body.tb .stats .stat:first-child{padding-left:0 !important}
+body.tb .stats .stat:last-child{border-right:0 !important}
+body.tb .stats .stat__value{color:#fff !important;font-family:var(--font-display,Georgia,serif) !important;font-weight:600;line-height:1}
+body.tb .stats .stat__label{color:var(--accent-soft) !important;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+body.tb .stats .stat__text{color:#c3d3d5 !important;font-size:13px;line-height:1.5}
+body.tb .stats + .src,
+body.tb .stats .src{color:#8fa9ad}
+/* les cartes .stats sont dans une .section .shell : on garde la bande pleine largeur */
+body.tb .section:has(> .shell > .stats){padding:0 !important;background:var(--ink);max-width:none}
+body.tb .section:has(> .shell > .stats) > .shell{width:min(1240px,100% - 48px);margin-inline:auto;padding:0 !important}
+body.tb .section:has(> .shell > .stats) .src{color:#8fa9ad;margin:0;padding:18px 0 22px}
+
+/* ---------- sections : alternance papier / sable ---------- */
+body.tb .section{background:var(--paper);padding:92px 0}
+body.tb .section--sand{background:var(--sand)}
+body.tb .section--dark,
+body.tb .section--ink{background:var(--ink);color:#e9eef0}
+body.tb .section--dark h2,
+body.tb .section--ink h2{color:#fff}
+body.tb .section--dark .section__eyebrow,
+body.tb .section--ink .section__eyebrow{color:var(--accent-soft)}
+body.tb .section__eyebrow,
+body.tb .eyebrow,
+body.tb .kicker{color:var(--accent) !important;font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:11.5px}
+body.tb .section--dark .section__lead,
+body.tb .section--ink .section__lead{color:#c6d4d6}
+
+/* ---------- domaines : cartes sable, icônes ocre ---------- */
+body.tb .domain-card,
+body.tb .cards .card{background:#fff !important;border:0 !important;border-radius:12px !important;box-shadow:0 18px 40px -30px rgba(15,61,68,.45)}
+body.tb .domain-card .domain-card__icon,
+body.tb .cards .card__icon{background:var(--sand) !important;color:var(--accent) !important;border-radius:14px}
+
+/* ---------- programmes : une carte phare + trois cartes solides ---------- */
+body.tb .program--large{background:#fff !important;border:0 !important;border-radius:12px !important;box-shadow:0 18px 40px -28px rgba(15,61,68,.45);overflow:hidden}
+body.tb .program{background:#fff !important;border:0 !important;border-radius:12px !important;box-shadow:0 18px 40px -30px rgba(15,61,68,.4);overflow:hidden}
+body.tb .tag,
+body.tb .badge,
+body.tb .pill{background:var(--accent-soft) !important;color:var(--ink-2) !important;border-radius:999px !important;border:0 !important;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:11.5px}
+
+/* ---------- bande citation pleine largeur ---------- */
+body.tb .image-band{position:relative;background-color:var(--ink-2) !important}
+body.tb .image-band::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,46,52,.94) 0%,rgba(11,46,52,.72) 42%,rgba(11,46,52,.25) 100%);pointer-events:none}
+body.tb .image-band .wrap,
+body.tb .image-band .shell,
+body.tb .image-band > div{position:relative}
+body.tb .image-band p,
+body.tb .image-band blockquote,
+body.tb .image-band .quote{color:#fff !important;font-family:var(--font-display,Georgia,serif);font-weight:500;letter-spacing:-.01em;border-left:3px solid var(--accent-soft);padding-left:28px}
+
+/* ---------- feuille de route : liste à filets, numéros ocre ---------- */
+body.tb .steps li,
+body.tb .roadmap li{border-top:1px solid var(--line)}
+body.tb .steps li > span,
+body.tb .roadmap .num{color:var(--accent) !important;font-family:var(--font-display,Georgia,serif);font-weight:700}
+
+/* ---------- partenaires : tuiles sable ---------- */
+body.tb .partners__grid a,
+body.tb .partner{background:var(--sand) !important;border:0 !important;border-radius:10px !important}
+
+/* ---------- bande Aminata : encre profonde ---------- */
+body.tb .gide-bande{background:var(--ink) !important;color:#e9eef0}
+body.tb .gide-bande h2{color:#fff !important}
+body.tb .gide-bande .section__eyebrow,
+body.tb .gide-bande .eyebrow{color:var(--accent-soft) !important}
+body.tb .gide-bande p{color:#c6d4d6 !important}
+body.tb .gide-bande .btn--primary{background:var(--accent) !important}
+body.tb .gide-bande .chip,
+body.tb .gide-bande .gide-chip{border-color:rgba(255,255,255,.3) !important;color:#d9e3e6 !important}
+
+/* ---------- bloc soutien ---------- */
+body.tb .cta,
+body.tb .cta--full{background:var(--ink-2) !important;color:#e9eef0}
+body.tb .cta h2{color:#fff !important}
+body.tb .cta p{color:#c6d4d6}
+
+/* ---------- pied de page ---------- */
+body.tb .site-footer{background:var(--ink-2) !important;color:#c7d5d3}
+body.tb .site-footer h4,
+body.tb .site-footer .footer__title{color:var(--accent-soft) !important;letter-spacing:.16em;text-transform:uppercase;font-size:11px;font-weight:600}
+body.tb .site-footer a{color:#c7d5d3}
+body.tb .site-footer a:hover{color:#fff}
+body.tb .site-footer .footer__brand strong,
+body.tb .site-footer .footer__name{color:#fff}
+body.tb .site-footer .footer__motto,
+body.tb .site-footer em{color:var(--accent-soft) !important}
+
+/* ---------- pages intérieures : bandeau clair + fil d'Ariane ---------- */
+body.tb .page-hero{background:var(--ink) !important;color:#fff !important;position:relative;overflow:hidden}
+body.tb .page-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,46,52,.82) 0%,rgba(11,46,52,.62) 45%,rgba(11,46,52,.9) 100%);pointer-events:none}
+body.tb .page-hero > .container,
+body.tb .page-hero > .wrap,
+body.tb .page-hero > .shell{position:relative}
+body.tb .page-hero h1{color:#fff !important;letter-spacing:-.02em}
+body.tb .page-hero .breadcrumb,
+body.tb .breadcrumb{color:#c6d4d6 !important}
+body.tb .breadcrumb a{color:#e8efef !important}
+body.tb .page-hero .eyebrow,
+body.tb .page-hero .section__eyebrow{color:var(--accent-soft) !important}
+body.tb .page-hero .page-hero__lead,
+body.tb .page-hero p{color:#e2ebec !important}
+body.tb .page-hero .page-hero__meta,
+body.tb .page-hero .page-hero__side{color:#d5e0e2 !important}
+
+/* ---------- mobile ---------- */
+@media (max-width:960px){
+  body.tb .stats{grid-template-columns:1fr 1fr !important;padding:30px 20px !important;gap:26px 0 !important}
+  body.tb .stats .stat{padding:0 16px !important;border-right:0 !important}
+  body.tb .stats .stat:nth-child(even){border-left:1px solid rgba(255,255,255,.18) !important}
+  body.tb .section{padding:66px 0}
+  body.tb .hero{min-height:0}
+  body.tb .hero::after{font-size:170px;right:4vw;bottom:-26px}
+}
+
+/* ---------- bandeau : fond sombre (les feuilles historiques forcent le crème en !important) ---------- */
+html body.tb > .site-header,
+html body.tb > .site-header:not(.is-scrolled),
+html body.tb > .site-header.is-scrolled,
+html body.tb.has-hero > .site-header,
+html body.tb.has-hero > .site-header:not(.is-scrolled){
+  background:#0f3d44 !important;
+  background-color:#0f3d44 !important;
+  background-image:none !important;
+  border-bottom:1px solid rgba(255,255,255,.12) !important;
+  box-shadow:0 6px 24px -18px rgba(0,0,0,.55) !important;
+}
+html body.tb > .site-header .brand__name,
+html body.tb > .site-header .brand__text .brand__name{color:#fff !important}
+html body.tb > .site-header .brand__tag{color:#f0c88e !important}
+html body.tb > .site-header .site-nav .nav__link{color:#e8efef !important}
+html body.tb > .site-header .site-nav .nav__link[aria-current="page"]{color:#fff !important}
+html body.tb > .site-header .site-nav .nav__link:hover{color:#fff !important}
+html body.tb > .site-header .header__search{background:rgba(255,255,255,.08) !important;border-color:rgba(255,255,255,.28) !important;color:#dfe8e8 !important}
+html body.tb > .site-header .lang-switch{background:transparent !important;border-color:rgba(255,255,255,.32) !important}
+html body.tb > .site-header .lang-switch a{color:#dbe7e7 !important}
+html body.tb > .site-header .lang-switch .is-active,
+html body.tb > .site-header .lang-switch [aria-pressed="true"]{background:#fff !important;color:#0b2e34 !important}
+html body.tb > .site-header .menu-toggle{color:#fff !important;border-color:rgba(255,255,255,.3) !important}
+
+/* ---------- accessibilité : le contraste de la mention passe par la ouverture d''un fond, pas par une baisse d''opacité globale ---------- */
+html body.tb > .site-header .brand__tag{
+  color:#f0c88e !important; opacity:1 !important;
+  background:rgba(11,46,52,.55) !important;
+  padding:3px 10px 4px !important;
+  border-radius:999px !important;
+}
+html body.tb > .site-header .brand__tag::before{display:none !important}
+
+/* ---------- menu mobile : burger blanc sur bandeau encre, panneau papier ---------- */
+html body.tb > .site-header .menu-toggle{color:#fff !important;border-color:rgba(255,255,255,.28) !important}
+html body.tb > .site-header .menu-toggle svg{stroke:#fff !important;color:#fff !important;fill:none !important}
+html body.tb > .site-header .menu-toggle .icon-close{stroke:#fff !important}
+html body.tb > nav.site-nav{background:#fdfbf7 !important}
+html body.tb > nav.site-nav .nav__link{color:#0f3d44 !important}
+html body.tb > nav.site-nav .nav__panel{background:#fdfbf7 !important}
+
+/* le bouton burger mobile garde un fond transparent (un fond crème hérité le rendait blanc sur blanc) */
+html body.tb > .site-header .menu-toggle,
+html body.tb > .site-header .menu-toggle:hover,
+html body.tb > .site-header .menu-toggle:focus-visible{background:transparent !important}
+
+/* ---------- bandeau de page : image + voile encre ---------- */
+body.tb .page-hero{background-color:#0b2e34 !important}
+body.tb .page-hero .page-hero__bg{filter:saturate(.85) brightness(.9)}
+body.tb .page-hero .page-hero__inner{position:relative;z-index:1}
+
+/* ---------- grilles de logos partenaires : tuiles sable ---------- */
+body.tb .logo-grid{background:transparent !important;border:0 !important;border-radius:0 !important;gap:14px !important}
+body.tb .logo-cell{background:var(--sand) !important;border:0 !important;border-radius:10px !important;box-shadow:none !important}
+body.tb .logo-cell img{filter:grayscale(1);opacity:.75}
+body.tb .logo-cell:hover img{filter:none;opacity:1}
+
+/* ---------- blocs d'appel à l'action ---------- */
+body.tb .cta-band{background:var(--ink-2) !important;color:#e9eef0 !important}
+body.tb .cta-band h2{color:#fff !important}
+body.tb .cta-band p{color:#c6d4d6 !important}
+body.tb .cta-band::before,
+body.tb .cta-band::after{opacity:.35}
+body.tb .cta-band .btn--outline,
+body.tb .cta-band .btn--ghost{border-color:rgba(255,255,255,.55) !important;color:#fff !important;background:transparent !important}
+
+/* ---------- images des cartes : le voile .reveal ne doit pas laisser de fond bleu pâle hérité ---------- */
+body.tb .program__figure{background:var(--sand) !important}
+body.tb .program__figure img,
+body.tb .program--large > img{background:var(--sand) !important}
+body.tb img{background-color:transparent}
+body.tb .program__figure img{background:var(--sand)}
+
+/* alt : aucune image du site ne doit hériter d'un fond bleu pâle (styles.css l.102) */
+html body.tb img:not(.brand__lock){background:transparent !important}
+
+/* ---------- partenaires sur sable : tuiles plus claires pour se détacher de la section ---------- */
+body.tb .section--sand .logo-cell{background:var(--paper) !important}
+body.tb .logo-cell{background:var(--paper) !important}
+
+/* ---------- bandeau de page : voile plus transparent pour laisser la photo respirer ---------- */
+body.tb .page-hero::before{background:linear-gradient(180deg,rgba(11,46,52,.72) 0%,rgba(11,46,52,.42) 45%,rgba(11,46,52,.86) 100%) !important}
