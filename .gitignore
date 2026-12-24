@@ -6,3 +6,6 @@ desktop.ini
 # Python
 __pycache__/
 *.pyc
+
+# fichier de test local temporaire (sonde sous-menu)
+_hyp.html
