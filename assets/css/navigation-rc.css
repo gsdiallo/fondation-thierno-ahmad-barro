@@ -250,7 +250,10 @@ body.ftab-refonte .rcm-head {
 }
 .rcm-col:hover, .rcm-col:focus-within { border-left-color: var(--rcm-ochre); }
 .rcm-col__head {
-  display: inline-block;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 100%;
   margin: 0 0 12px;
   padding: 0;
   color: #111111;
@@ -262,7 +265,26 @@ body.ftab-refonte .rcm-head {
   text-decoration: none;
   transition: color .18s ease;
 }
-.rcm-col__head:hover, .rcm-col__head:focus-visible { color: var(--rcm-ochre-dark); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.rcm-col__head:hover, .rcm-col__head:focus-visible { color: var(--rcm-ochre-dark); }
+.rcm-col__head:hover .rcm-col__label, .rcm-col__head:focus-visible .rcm-col__label { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+/* Pictogrammes des titres de colonnes du méga-menu (SVG du sprite de la page). */
+.rcm-col__icon {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  margin-top: -3px;
+  padding: 6px;
+  border-radius: 8px;
+  background: rgba(216, 145, 75, .14);
+  color: var(--rcm-ochre-dark);
+  stroke-width: 1.8;
+  transition: background-color .18s ease, color .18s ease;
+}
+.rcm-col__head:hover .rcm-col__icon, .rcm-col__head:focus-visible .rcm-col__icon {
+  background: var(--rcm-ochre);
+  color: var(--rc-green-deep, #0a3a35);
+}
+.rcm-col__label { min-width: 0; overflow-wrap: break-word; }
 .rcm-col__desc {
   margin: 0;
   padding: 0;
@@ -543,6 +565,7 @@ body.ftab-refonte .rcm-head {
   .rcm-col { min-height: 0; padding: 0 0 14px 18px; border-left-width: 2px; }
   .rcm-col:first-child { padding-top: 2px; }
   .rcm-col__head { margin-bottom: 7px; font-size: 17px; line-height: 22px; }
+  .rcm-col__icon { width: 28px; height: 28px; margin-top: -3px; padding: 5px; border-radius: 7px; }
   .rcm-col__desc { font-size: 15px; line-height: 1.45; padding-right: 10px; }
   .rcm-col__links a { display: inline-block; padding: 7px 0; font-size: 16px; line-height: 20px; }
   .rcm-col__links li:last-child a { padding-bottom: 8px; }
