@@ -10,7 +10,7 @@
   line-height: 1.2;
   letter-spacing: .01em;
   color: #4FCB86;
-  text-shadow: 0 2px 18px rgba(13, 40, 48, .35);
+  text-shadow: 0 2px 18px rgba(26,76,89, .35);
 }
 @media (max-width: 640px) {
   .hero__motto { margin: 10px 0 8px; }

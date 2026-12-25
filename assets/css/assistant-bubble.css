@@ -39,7 +39,7 @@
   line-height: 1.5;
   color: var(--ink, #1A4C59);
 }
-.gh-launcher__bubble strong { font-weight: 600; color: var(--teal-deep, #143F4A); }
+.gh-launcher__bubble strong { font-weight: 600; color: var(--teal-deep, #1a4c59); }
 .gh-launcher__bubble em {
   display: block;
   margin-top: 8px;

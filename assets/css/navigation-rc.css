@@ -20,7 +20,7 @@ body.ftab-refonte .rcm-head {
   --rcm-gutter: clamp(16px, 2.5vw, 36px);
   --rcm-ochre: var(--rc-ochre, #d8914b);
   --rcm-ochre-dark: var(--rc-ochre-dark, #9a5c25);
-  --rcm-ink: var(--rc-ink, #0b2535);
+  --rcm-ink: var(--rc-ink, #1a4c59);
   --rcm-util-h: 34px;
   --rcm-ease: cubic-bezier(.22, .61, .36, 1);
   position: sticky;
@@ -45,8 +45,8 @@ body.ftab-refonte .rcm-head {
   z-index: 2;
   height: 34px;
   color: #f1ede3;
-  background: #0b2535;
-  background-image: linear-gradient(90deg, #071a26 0%, #0c3140 58%, #10463f 100%);
+  background: #1a4c59;
+  background-image: linear-gradient(90deg, #1a4c59 0%, #1a4c59 58%, #10463f 100%);
   border-bottom: 1px solid rgba(216, 145, 75, .78);
   font-family: var(--font-sans, "Inter", "Segoe UI", Arial, sans-serif);
 }
@@ -146,7 +146,7 @@ body.ftab-refonte .rcm-head {
 .rcm-brand img {
   display: block;
   width: auto;
-  height: clamp(46px, 4.5vw, 64px);
+  height: clamp(50px, 5.5vw, 80px);
   max-width: none;
   filter: none;
 }
@@ -261,7 +261,7 @@ body.ftab-refonte .rcm-head {
 .rcm-col__desc {
   margin: 0;
   padding: 0;
-  color: #394247;
+  color: #1a4c59;
   font-family: var(--font-sans, "Inter", "Segoe UI", Arial, sans-serif);
   font-size: 15.5px;
   font-weight: 400;
@@ -310,7 +310,7 @@ body.ftab-refonte .rcm-head {
   border: 1px solid var(--rcm-ochre);
   border-radius: 5px;
   background: var(--rcm-ochre);
-  color: #0b2535 !important;
+  color: #1a4c59 !important;
   font-family: var(--font-display, "Montserrat", "Segoe UI", Arial, sans-serif);
   font-size: 14.5px;
   font-weight: 700;
@@ -329,7 +329,7 @@ body.ftab-refonte .rcm-head {
   .rcm-nav { margin-left: 14px; }
   .rcm-nav__item { padding-inline: 6px; }
   .rcm-nav__link { font-size: 15.5px; padding-block: 25px; }
-  .rcm-brand img { height: 46px; }
+  .rcm-brand img { height: 58px; }
   .rcm-cta { padding: 10px 14px; font-size: 13.5px; }
   .rcm-util__contact { gap: 16px; }
   .rcm-util__follow { display: none; }
@@ -355,7 +355,7 @@ body.ftab-refonte .rcm-head {
   .rcm-util__social svg { width: 14px; height: 14px; }
 
   .rcm-bar__inner { min-height: 72px; padding-inline: 16px; align-items: center; }
-  .rcm-brand img { height: 42px; }
+  .rcm-brand img { height: 50px; }
   .rcm-actions { gap: 6px; margin-left: 8px; }
   .rcm-cta { padding: 11px 18px; font-size: 14px; }
   .rcm-burger {
@@ -418,7 +418,7 @@ body.ftab-refonte .rcm-head {
     border-bottom: 1px solid #e6e6e6;
   }
   .rcm-mtop__brand { display: inline-flex; align-items: center; line-height: 0; }
-  .rcm-mtop__brand img { display: block; width: auto; height: 40px; max-width: none; }
+  .rcm-mtop__brand img { display: block; width: auto; height: 48px; max-width: none; }
   .rcm-close {
     display: inline-flex;
     align-items: center;
@@ -558,7 +558,7 @@ body.ftab-refonte .rcm-head {
     padding: 12px 18px;
     border-radius: 5px;
     background: var(--rcm-ochre);
-    color: #0b2535 !important;
+    color: #1a4c59 !important;
     font-family: var(--font-display, "Montserrat", "Segoe UI", Arial, sans-serif);
     font-size: 15px;
     font-weight: 700;
@@ -576,7 +576,7 @@ body.ftab-refonte .rcm-head {
   .rcm-util__social { gap: 1px; }
   .rcm-util__social a { width: 23px; height: 23px; }
   .rcm-bar__inner { min-height: 64px; padding-inline: 12px; gap: 4px; }
-  .rcm-brand img { height: 36px; }
+  .rcm-brand img { height: 44px; }
   .rcm-actions { gap: 2px; margin-left: 3px; }
   .rcm-cta { padding: 9px 12px; font-size: 13px; }
   .rcm-burger { width: 40px; height: 40px; }
@@ -584,7 +584,7 @@ body.ftab-refonte .rcm-head {
 }
 @media (max-width: 340px) {
   .rcm-bar__inner > .rcm-actions > .rcm-cta { display: none; }
-  .rcm-brand img { height: 34px; }
+  .rcm-brand img { height: 42px; }
   .rcm-util__contact a { font-size: 11px; }
   .rcm-util__social a { width: 22px; height: 22px; }
   .rcm-mutils { padding-inline: 24px; }
@@ -609,4 +609,121 @@ body.rcm-menu-open { overflow: hidden !important; touch-action: none; }
   .rcm-util, .rcm-actions, .rcm-mtop, .rcm-mutils, .rcm-mfoot { display: none !important; }
   .rcm-nav { position: static !important; visibility: visible !important; opacity: 1 !important; }
   .rcm-panel { position: static !important; visibility: visible !important; opacity: 1 !important; }
+}
+
+/* ==========================================================================
+   Logo officiel 2027 — le fichier WebP transparent est utilisé tel quel.
+   Seule sa taille d’affichage est ajustée, jamais son ratio 4:1.
+   Dans le pied de page sombre, il repose sur une plaque ivoire pour rester
+   lisible sans être recoloré, recadré ni déformé.
+   ========================================================================== */
+html body.ftab-refonte footer.site-footer .footer__brand .brand {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  background: transparent !important;
+}
+html body.ftab-refonte footer.site-footer .footer__brand .brand__lock {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 0 !important;
+  width: min(340px, 100%) !important;
+  max-width: 100% !important;
+  padding: 12px 18px !important;
+  box-sizing: border-box !important;
+  background: #ffffff !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .18) !important;
+}
+html body.ftab-refonte footer.site-footer .footer__brand .footer__mark {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  flex: none !important;
+  object-fit: contain !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+html body.ftab-refonte footer.site-footer .footer__brand .brand__rule,
+html body.ftab-refonte footer.site-footer .footer__brand .brand__text {
+  display: none !important;
+}
+
+/* ==========================================================================
+   CTA principal « Découvrir la feuille de route 2027 » — liquid glass.
+   Verre chaud translucide sur la photo, sans toucher aux autres boutons.
+   ========================================================================== */
+html body.ftab-refonte .rc-hero a.btn.rc-glass {
+  --btn-bg: transparent !important;
+  --btn-fg: #ffffff !important;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, .52) !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .34) 0%, rgba(255, 255, 255, .13) 42%, rgba(216, 145, 75, .28) 100%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(175%) !important;
+  backdrop-filter: blur(20px) saturate(175%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .58), inset 0 -1px 0 rgba(255, 255, 255, .12), 0 12px 32px rgba(26,76,89, .30), 0 2px 6px rgba(26,76,89, .16) !important;
+  text-shadow: 0 1px 12px rgba(26,76,89, .42) !important;
+  transition: transform .35s var(--ease), background .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease) !important;
+}
+html body.ftab-refonte .rc-hero a.btn.rc-glass::before,
+html body.ftab-refonte .rc-hero a.btn.rc-glass::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+html body.ftab-refonte .rc-hero a.btn.rc-glass::before {
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(110% 170% at 12% 0%, rgba(255, 255, 255, .58) 0%, rgba(255, 255, 255, 0) 46%), linear-gradient(180deg, rgba(255, 255, 255, .20) 0%, rgba(255, 255, 255, 0) 48%);
+  opacity: .92;
+}
+html body.ftab-refonte .rc-hero a.btn.rc-glass::after {
+  top: -55%;
+  bottom: -55%;
+  left: -34%;
+  width: 24%;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, .55) 48%, rgba(255, 255, 255, 0) 100%);
+  transform: skewX(-18deg);
+  animation: ftab-glass-sheen 7s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+@keyframes ftab-glass-sheen {
+  0%, 68% { left: -34%; opacity: 0; }
+  70% { opacity: .85; }
+  88% { left: 112%; opacity: .75; }
+  100% { left: 112%; opacity: 0; }
+}
+html body.ftab-refonte .rc-hero a.btn.rc-glass:hover {
+  --btn-bg: transparent !important;
+  --btn-fg: #ffffff !important;
+  color: #ffffff !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .47) 0%, rgba(255, 255, 255, .20) 45%, rgba(216, 145, 75, .38) 100%) !important;
+  border-color: rgba(255, 255, 255, .80) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .74), inset 0 -1px 0 rgba(255, 255, 255, .18), 0 16px 38px rgba(26,76,89, .36), 0 0 0 4px rgba(255, 255, 255, .10) !important;
+  transform: translateY(-2px) !important;
+}
+html body.ftab-refonte .rc-hero a.btn.rc-glass:active { transform: translateY(0) !important; }
+html body.ftab-refonte .rc-hero a.btn.rc-glass .icon { width: 18px; height: 18px; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .20)); }
+/* Repli pour les navigateurs sans filtre d’arrière-plan : même teinte, verre plus dense. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html body.ftab-refonte .rc-hero a.btn.rc-glass {
+    background: linear-gradient(135deg, rgba(97, 73, 49, .90) 0%, rgba(26,76,89, .93) 100%) !important;
+  }
+  html body.ftab-refonte .rc-hero a.btn.rc-glass:hover {
+    background: linear-gradient(135deg, rgba(121, 88, 54, .94) 0%, rgba(26,76,89, .96) 100%) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body.ftab-refonte .rc-hero a.btn.rc-glass { transition: none !important; }
+  html body.ftab-refonte .rc-hero a.btn.rc-glass::after { animation: none !important; opacity: 0 !important; }
 }

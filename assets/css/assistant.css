@@ -101,7 +101,7 @@
   overflow: hidden;
   border-radius: 0 0 0 20px;
   background:
-    radial-gradient(120% 80% at 50% 100%, rgba(11, 19, 36, .07), rgba(11, 19, 36, 0) 72%),
+    radial-gradient(120% 80% at 50% 100%, rgba(26,76,89, .07), rgba(26,76,89, 0) 72%),
     linear-gradient(180deg, rgba(246, 249, 252, .9), rgba(232, 238, 245, .55));
 }
 .gh-panel__figure img {
@@ -482,8 +482,8 @@ html.gh-capsule .gh-launcher {
   gap: 12px !important;
   border: 1px solid rgba(193, 134, 82, .55) !important;
   border-radius: 999px !important;
-  background: linear-gradient(180deg, #1f4d5a 0%, #163d48 100%) !important;
-  box-shadow: 0 16px 38px rgba(6, 30, 36, .35) !important;
+  background: linear-gradient(180deg, #1a4c59 0%, #1a4c59 100%) !important;
+  box-shadow: 0 16px 38px rgba(26,76,89, .35) !important;
   cursor: grab;
   opacity: 1 !important;
   transform: none !important;
@@ -493,7 +493,7 @@ html.gh-capsule .gh-launcher {
   -webkit-user-select: none;
   font-family: var(--font-sans, system-ui, sans-serif);
 }
-html.gh-capsule .gh-launcher:hover { transform: translateY(-2px) !important; box-shadow: 0 20px 44px rgba(6, 30, 36, .42) !important; }
+html.gh-capsule .gh-launcher:hover { transform: translateY(-2px) !important; box-shadow: 0 20px 44px rgba(26,76,89, .42) !important; }
 html.gh-capsule .gh-launcher:focus-visible { outline: 3px solid var(--ochre, #c18652) !important; outline-offset: 3px !important; }
 
 /* l'image d'origine du bouton est remplacee par le disque ci-dessous */
@@ -644,7 +644,7 @@ html.gh-capsule .gh-launcher.is-scrolled {
   justify-content: center !important;
   background: #ffffff !important;
   border: 1px solid rgba(193, 134, 82, .7) !important;
-  box-shadow: 0 10px 26px rgba(6, 30, 36, .30) !important;
+  box-shadow: 0 10px 26px rgba(26,76,89, .30) !important;
 }
 html.gh-capsule .gh-launcher.is-scrolled .gh-avatar {
   width: 64px !important;
@@ -762,14 +762,14 @@ html.gh-capsule .gh-launcher{
   z-index:400 !important;width:auto !important;height:auto !important;
   padding:3px 14px 3px 3px !important;display:flex !important;align-items:center !important;gap:8px !important;
   border:1px solid rgba(193,134,82,.55) !important;border-radius:999px !important;
-  background:linear-gradient(180deg,#1f4d5a 0%,#163d48 100%) !important;
-  box-shadow:0 12px 28px rgba(6,30,36,.35) !important;
+  background:linear-gradient(180deg,#1a4c59 0%,#1a4c59 100%) !important;
+  box-shadow:0 12px 28px rgba(26,76,89,.35) !important;
   cursor:grab;opacity:1 !important;transform:none !important;
   transition:box-shadow .25s ease, transform .25s ease !important;
   touch-action:none;user-select:none;-webkit-user-select:none;
   font-family:var(--font-sans, system-ui, sans-serif);
 }
-html.gh-capsule .gh-launcher:hover{transform:translateY(-2px) !important;box-shadow:0 16px 34px rgba(6,30,36,.42) !important}
+html.gh-capsule .gh-launcher:hover{transform:translateY(-2px) !important;box-shadow:0 16px 34px rgba(26,76,89,.42) !important}
 html.gh-capsule .gh-launcher:focus-visible{outline:3px solid var(--ochre,#c18652) !important;outline-offset:3px !important}
 html.gh-capsule .gh-launcher > img{display:none !important}
 html.gh-capsule .gh-launcher .gh-avatar{display:grid !important;place-items:center !important;flex:none !important;width:43px !important;height:43px !important;border-radius:50% !important;overflow:hidden !important;background:#fff !important;border:2px solid #c18652 !important;box-shadow:0 0 0 2px rgba(193,134,82,.22) !important}
@@ -805,4 +805,30 @@ html.gh-capsule .gh-launcher.is-dragging .gh-launcher__bubble{opacity:0 !importa
 
 /* ===== position posee par JS (left/top inline) prioritaire sur le coin par defaut ===== */
 
+/* ===== Correctif final : capsule compacte, mobile et jamais etiree ===== */
+html.gh-capsule .gh-launcher {
+  width: max-content !important;
+  max-width: calc(100vw - 24px) !important;
+  box-sizing: border-box !important;
+}
+html.gh-capsule .gh-launcher.is-dragging {
+  transform: none !important;
+  transition: none !important;
+}
+/* La capsule reste lisible et confortable au doigt sur telephone. */
+@media (max-width: 720px) {
+  html.gh-capsule .gh-launcher { gap: 7px !important; padding: 3px 13px 3px 3px !important; }
+  html.gh-capsule .gh-launcher .gh-avatar { width: 40px !important; height: 40px !important; }
+  html.gh-capsule .gh-cap-nom { font-size: 13.5px !important; }
+  html.gh-capsule .gh-cap-kicker { font-size: 7.5px !important; letter-spacing: .12em !important; }
+  html.gh-capsule .gh-cap-fleche { width: 28px !important; height: 28px !important; }
+  html.gh-capsule .gh-cap-fleche svg { width: 13px !important; height: 13px !important; }
+  html.gh-capsule .gh-launcher.is-scrolled { width: 41px !important; height: 41px !important; padding: 2px !important; }
+  html.gh-capsule .gh-launcher.is-scrolled .gh-avatar { width: 35px !important; height: 35px !important; }
+}
+@media (max-width: 360px) {
+  html.gh-capsule .gh-launcher { gap: 6px !important; padding-right: 9px !important; }
+  html.gh-capsule .gh-cap-kicker { font-size: 7px !important; }
+  html.gh-capsule .gh-cap-nom { font-size: 12.5px !important; }
+}
 

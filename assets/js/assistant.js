@@ -408,6 +408,9 @@
 
   var dragLastX = null, dragLastY = null;
   launcher.addEventListener("pointerdown", function (e) {
+    /* En mode capsule, assistant-capsule.js possede tout le glisser (et pose
+       left/top ET right:auto/bottom:auto). Ne jamais faire glisser en double. */
+    if (document.documentElement.classList.contains("gh-capsule")) return;
     if (e.button !== undefined && e.button !== 0) return;
     dragLastX = null; dragLastY = null;
     var r = launcher.getBoundingClientRect();
@@ -424,6 +427,7 @@
   });
 
   launcher.addEventListener("pointermove", function (e) {
+    if (document.documentElement.classList.contains("gh-capsule")) return;
     if (!drag || e.pointerId !== drag.id) return;
     var dist = Math.abs(e.clientX - drag.x0) + Math.abs(e.clientY - drag.y0);
     if (!drag.moved && dist < 6) return;
@@ -442,6 +446,7 @@
   });
 
   function endDrag(e) {
+    if (document.documentElement.classList.contains("gh-capsule")) return;
     if (!drag || (e && e.pointerId !== drag.id)) return;
     var moved = drag.moved;
     drag = null;

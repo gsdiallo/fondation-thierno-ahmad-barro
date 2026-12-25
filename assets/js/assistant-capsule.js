@@ -117,114 +117,109 @@
     if (small !== scrolled) {
       scrolled = small;
       launcher.classList.toggle("is-scrolled", small);
+      /* le rond et la capsule n'ont pas la meme largeur : on reclame la place
+         apres le changement de taille pour ne jamais sortir de l'ecran. */
+      window.requestAnimationFrame(containPlaced);
     }
   }
   window.addEventListener("scroll", syncSize, { passive: true });
 
-  /* ----------------------------------------------- glisser-deposer memorise */
-  var start = null;
-  var moved = false;
+  /* ------------------------------- position memorisee, glisser-deposer unique
+     Tout le geste est gere ici, et seulement ici, quand html.gh-capsule est
+     pose. assistant.js ignore ce geste en mode capsule. Aucune reprise du
+     glisser par un second script : left/top et right/bottom ne se combattent
+     plus, donc la capsule ne peut plus s'etirer pendant le deplacement. */
+  var GAP = 8;
+  var drag = null;
+  var suppressClickUntil = 0;
 
   function place(x, y, remember) {
     var vw = window.innerWidth, vh = window.innerHeight;
     var r = launcher.getBoundingClientRect();
-    var w = r.width || 270, h = r.height || 74;
-    var px = Math.min(Math.max(4, x), Math.max(4, vw - w - 4));
-    var py = Math.min(Math.max(4, y), Math.max(4, vh - h - 4));
+    var w = r.width || (launcher.classList.contains("is-scrolled") ? 37 : 215);
+    var h = r.height || (launcher.classList.contains("is-scrolled") ? 37 : 51);
+    var px = Math.min(Math.max(GAP, x), Math.max(GAP, vw - w - GAP));
+    var py = Math.min(Math.max(GAP, y), Math.max(GAP, vh - h - GAP));
     launcher.style.setProperty("left", Math.round(px) + "px", "important");
     launcher.style.setProperty("top", Math.round(py) + "px", "important");
     launcher.style.setProperty("right", "auto", "important");
     launcher.style.setProperty("bottom", "auto", "important");
     launcher.classList.add("is-placed");
     if (remember) {
-      try {
-        localStorage.setItem(POS_KEY, JSON.stringify({ x: Math.round(px), y: Math.round(py) }));
-      } catch (e) {}
+      try { localStorage.setItem(POS_KEY, JSON.stringify({ x: Math.round(px), y: Math.round(py) })); } catch (e) {}
     }
   }
-  function restore() {
+  function containPlaced() {
+    if (!launcher.classList.contains("is-placed")) return;
+    var r = launcher.getBoundingClientRect();
+    place(r.left, r.top, false);
+  }
+  function savePlacedPosition() {
+    var x = parseFloat(launcher.style.left);
+    var y = parseFloat(launcher.style.top);
+    if (!isFinite(x) || !isFinite(y)) return;
+    try { localStorage.setItem(POS_KEY, JSON.stringify({ x: Math.round(x), y: Math.round(y) })); } catch (e) {}
+  }
+  function restorePos() {
     var raw = null;
     try { raw = JSON.parse(localStorage.getItem(POS_KEY) || "null"); } catch (e) {}
-    if (!raw || typeof raw.x !== "number" || typeof raw.y !== "number") return;
-    if (raw.x > window.innerWidth - 40 || raw.y > window.innerHeight - 40) return;
+    if (!raw || typeof raw.x !== "number" || typeof raw.y !== "number" || !isFinite(raw.x) || !isFinite(raw.y)) return;
     place(raw.x, raw.y, false);
   }
   function resetPos() {
     try { localStorage.removeItem(POS_KEY); } catch (e) {}
-    launcher.style.removeProperty("left");
-    launcher.style.removeProperty("top");
-    launcher.style.removeProperty("right");
-    launcher.style.removeProperty("bottom");
     launcher.classList.remove("is-placed");
-  }
-
-  /* Le glisser est fait par assistant.js (pointerdown/move/up). Ici on protege
-     seulement le clic juste apres un geste : assistant.js pose draggede lui-meme. */
-  launcher.addEventListener("contextmenu", function (e) { e.preventDefault(); resetPos(); });
-  window.addEventListener("resize", function () {
-    if (launcher.classList.contains("is-placed")) {
-      var r = launcher.getBoundingClientRect();
-      place(r.left, r.top, false);
-    }
-  });
-
-  /* --------------------------------------------- position memorisee au glisser */
-  var POSKEY = "ftab.assistant.capsule";
-  function applyPos(x, y) {
-    launcher.style.setProperty("left", x + "px", "important");
-    launcher.style.setProperty("top", y + "px", "important");
-    launcher.style.setProperty("right", "auto", "important");
-    launcher.style.setProperty("bottom", "auto", "important");
-    launcher.style.setProperty("left", Math.round(x) + "px", "important");
-    launcher.style.setProperty("top", Math.round(y) + "px", "important");
-    launcher.style.setProperty("right", "auto", "important");
-    launcher.style.setProperty("bottom", "auto", "important");
-    launcher.classList.add("is-placed");
-  }
-  function restorePos() {
-    var raw = null;
-    try { raw = JSON.parse(localStorage.getItem(POSKEY) || "null"); } catch (e) {}
-    if (!raw || typeof raw.x !== "number" || typeof raw.y !== "number") return;
-    var vw = window.innerWidth, vh = window.innerHeight;
-    var r = launcher.getBoundingClientRect();
-    var w = r.width || 300, h = r.height || 70;
-    applyPos(Math.min(Math.max(2, raw.x), Math.max(2, vw - w - 2)), Math.min(Math.max(2, raw.y), Math.max(2, vh - h - 2)));
-  }
-  function resetPos() {
-    try { localStorage.removeItem(POSKEY); } catch (e) {}
-    ["left","top","right","bottom"].forEach(function (k) { launcher.style.removeProperty(k); });
+    ["left", "top", "right", "bottom"].forEach(function (k) { launcher.style.removeProperty(k); });
   }
   try { localStorage.removeItem("ftab.assistant.pos"); localStorage.removeItem("ftab.assistant.pos.v1"); } catch (e) {}
-  var before = null;
-  var lastPos = null;
-  launcher.addEventListener("pointerdown", function () {
+
+  launcher.addEventListener("pointerdown", function (e) {
+    if (drag || (e.pointerType === "mouse" && e.button !== 0)) return;
     var r = launcher.getBoundingClientRect();
-    before = { x: Math.round(r.left), y: Math.round(r.top) };
-    lastPos = before;
-  });                                   /* bulle : apres assistant.js (tout le bouton capte le geste) */
-  launcher.addEventListener("pointermove", function () {
-    var r = launcher.getBoundingClientRect();
-    lastPos = { x: Math.round(r.left), y: Math.round(r.top) };
+    drag = {
+      id: e.pointerId, offsetX: e.clientX - r.left, offsetY: e.clientY - r.top,
+      startX: e.clientX, startY: e.clientY, moved: false
+    };
+    try { launcher.setPointerCapture(e.pointerId); } catch (err) {}
   });
-  window.addEventListener("pointerup", function () {
-    if (!before) return;
-    var moved = true;
-    before = null;
-    if (!moved) return;
-    var vw = window.innerWidth, vh = window.innerHeight;
-    var w = launcher.offsetWidth || 300, h = launcher.offsetHeight || 70;
-    var x = Math.min(Math.max(2, lastPos.x), Math.max(2, vw - w - 2));
-    var y = Math.min(Math.max(2, lastPos.y), Math.max(2, vh - h - 2));
-    try { localStorage.setItem(POSKEY, JSON.stringify({ x: x, y: y })); } catch (e) {}
-    try { localStorage.removeItem("ftab.assistant.pos"); } catch (e) {}
-    /* on reapplique APRES assistant.js (endDrag dans la bulle de l'evenement) */
-    window.setTimeout(function () { applyPos(x, y); }, 30);
-  }, false);
-  window.addEventListener("resize", function () {
-    var raw = null;
-    try { raw = JSON.parse(localStorage.getItem(POSKEY) || "null"); } catch (e) {}
-    if (raw) window.setTimeout(restorePos, 0);
+
+  launcher.addEventListener("pointermove", function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (!drag.moved) {
+      var dx = e.clientX - drag.startX, dy = e.clientY - drag.startY;
+      if (Math.sqrt(dx * dx + dy * dy) < 6) return;
+      drag.moved = true;
+      launcher.classList.add("is-dragging");
+      document.body.classList.add("gh-dragging");
+    }
+    place(e.clientX - drag.offsetX, e.clientY - drag.offsetY, false);
+    e.preventDefault();
+  });
+
+  function endDrag(e) {
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    var finished = drag;
+    drag = null;
+    launcher.classList.remove("is-dragging");
+    document.body.classList.remove("gh-dragging");
+    try {
+      if (launcher.hasPointerCapture && launcher.hasPointerCapture(finished.id)) launcher.releasePointerCapture(finished.id);
+    } catch (err) {}
+    if (!finished.moved) return;                 /* un simple clic ouvre Aminata */
+    containPlaced();
+    savePlacedPosition();
+    suppressClickUntil = Date.now() + 450;       /* le clic qui suit un glisser est avale */
+    if (e) e.preventDefault();
+  }
+  window.addEventListener("pointerup", endDrag, true);
+  window.addEventListener("pointercancel", endDrag, true);
+  window.addEventListener("click", function (e) {
+    if (Date.now() >= suppressClickUntil || !launcher.contains(e.target)) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
   }, true);
+  window.addEventListener("resize", function () { window.requestAnimationFrame(containPlaced); });
+  window.addEventListener("orientationchange", function () { window.requestAnimationFrame(containPlaced); });
   launcher.addEventListener("contextmenu", function (e) { e.preventDefault(); resetPos(); });
   launcher.addEventListener("dblclick", function (e) { e.preventDefault(); resetPos(); });
 

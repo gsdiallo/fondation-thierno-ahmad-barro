@@ -22,7 +22,10 @@ Site vitrine statique de la **Fondation Thierno Ahmad Barro**, qui prolonge une 
 ## Refonte 2027 : langage visuel
 
 - Un système éditorial ample et humain, inspiré des grandes plateformes humanitaires (notamment la Croix-Rouge australienne) : héros plein cadre, titres sans-serif affirmés, alternance d’aplats clairs et profonds, cartes photo et appels à l’action nets.
-- Identité FTAB conservée : bleu nuit `#0b2535`, vert profond `#104c43`, ocre `#d8914b`, sable `#f7f1e6` et blanc. Montserrat pour la voix de marque et les titres, Inter pour les textes, Fraunces pour les citations. Les polices sont auto-hébergées dans `assets/fonts/`.
+- Identité FTAB : bleu-vert de marque **`#1A4C59`** pour l’encre, les aplats et les accents (les anciens bleus ont été remplacés), vert profond `#104c43`, ocre `#d8914b`, sable `#f7f1e6` et blanc. Les fonds pâles autrefois bleutés sont des déclinaisons de `#1A4C59`. Montserrat pour la voix de marque et les titres, Inter pour les textes, Fraunces pour les citations. Les polices sont auto-hébergées dans `assets/fonts/`.
+- Le logo officiel fourni est utilisé partout sans retouche : `assets/img/logo/logo-fondation-2027.webp` (WebP transparent 4096 × 1024, ratio 4:1 préservé, ni recadrage ni filtre). Dans le pied de page sombre, il repose sur une plaque blanche pour rester lisible.
+- Le CTA principal « Découvrir la feuille de route 2027 » repose sur un effet *liquid glass* (`.rc-glass`) : flou d’arrière-plan, bordure claire, reflets et repli lisible sans `backdrop-filter`. Réduire les animations respecte `prefers-reduced-motion`.
+- Aminata est une capsule flottante compacte, déplaçable au doigt ou à la souris et bornée à la fenêtre. Sa position est mémorisée dans `localStorage` (`ftab.assistant.capsule`) ; un clic simple ouvre le panneau, un glisser ne déclenche pas de clic parasite, clic droit ou double-clic réinitialise la position. Le script dédié est `assets/js/assistant-capsule.js`.
 - La surcouche `assets/css/refonte-2027.css` porte le système visuel `ftab-refonte`. Les comportements de la page sont dans `assets/js/refonte-2027.js` : navigation dans la feuille de route, accordéons accessibles. La feuille de navigation `assets/css/navigation-rc.css` est chargée après elle, en dernier.
 - Respect de la structure sémantique : un seul `h1` par page, liens d’évitement, `aria-current` sur la navigation, focus visible et prise en charge de `prefers-reduced-motion`.
 - L’en-tête affiche le numéro **+221 77 595 20 20** avec un lien WhatsApp direct (`https://wa.me/221775952020`) ; les liens vers les réseaux sociaux de la Fondation sont dans l’en-tête et le pied de page.
@@ -52,7 +55,8 @@ Puis ouvrir <http://localhost:8000/>. On peut aussi ouvrir `index.html` directem
 Avant de publier une modification :
 
 - vérifier les liens locaux et les ancres, les textes alternatifs, l’unicité des identifiants et la présence d’un seul `h1` par page ;
-- vérifier la syntaxe des scripts modifiés avec `node --check assets/js/assistant.js` et `node --check assets/js/navigation-rc.js` ;
+- vérifier la syntaxe des scripts modifiés avec `node --check assets/js/assistant.js`, `node --check assets/js/assistant-capsule.js` et `node --check assets/js/navigation-rc.js` ;
+- avec les dépendances de test locales (`jsdom`), les scénarios du menu (`47` assertions) et de la capsule Aminata (`50` assertions : glisser, clic, bornage, restauration, redimensionnement) passent ;
 - vérifier que chaque page contient un seul `.rcm-head`, un seul `#rcm-nav`, six liens supérieurs, cinq panneaux et cinq boutons d’accordéon, avec trois colonnes par panneau ;
 - contrôler que les coordonnées et les liens sociaux restent cohérents dans l’en-tête, le pied de page et la page Contact.
 
