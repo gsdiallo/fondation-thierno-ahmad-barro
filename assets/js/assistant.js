@@ -301,7 +301,7 @@
     var gap = 12;
     /* le panneau reste sous l'en-tete du site et entier a l'ecran */
     var minTop = 12, maxTop = Math.max(12, vh - ph - 12);
-    var head = document.querySelector(".site-header");
+    var head = document.querySelector(".rcm-head, .site-header");
     if (head) {
       var hb = head.getBoundingClientRect();
       if (hb.height > 0 && hb.bottom < vh * 0.4) minTop = Math.max(minTop, Math.round(hb.bottom) + 10);

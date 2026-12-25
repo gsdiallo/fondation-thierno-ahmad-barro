@@ -23,9 +23,18 @@ Site vitrine statique de la **Fondation Thierno Ahmad Barro**, qui prolonge une 
 
 - Un système éditorial ample et humain, inspiré des grandes plateformes humanitaires (notamment la Croix-Rouge australienne) : héros plein cadre, titres sans-serif affirmés, alternance d’aplats clairs et profonds, cartes photo et appels à l’action nets.
 - Identité FTAB conservée : bleu nuit `#0b2535`, vert profond `#104c43`, ocre `#d8914b`, sable `#f7f1e6` et blanc. Montserrat pour la voix de marque et les titres, Inter pour les textes, Fraunces pour les citations. Les polices sont auto-hébergées dans `assets/fonts/`.
-- La surcouche `assets/css/refonte-2027.css` est chargée en dernier sur les pages et porte le système visuel `ftab-refonte`. Les comportements de la page sont dans `assets/js/refonte-2027.js` : navigation dans la feuille de route, accordéons accessibles.
+- La surcouche `assets/css/refonte-2027.css` porte le système visuel `ftab-refonte`. Les comportements de la page sont dans `assets/js/refonte-2027.js` : navigation dans la feuille de route, accordéons accessibles. La feuille de navigation `assets/css/navigation-rc.css` est chargée après elle, en dernier.
 - Respect de la structure sémantique : un seul `h1` par page, liens d’évitement, `aria-current` sur la navigation, focus visible et prise en charge de `prefers-reduced-motion`.
 - L’en-tête affiche le numéro **+221 77 595 20 20** avec un lien WhatsApp direct (`https://wa.me/221775952020`) ; les liens vers les réseaux sociaux de la Fondation sont dans l’en-tête et le pied de page.
+
+### Navigation RCM (inspirée de la Croix-Rouge australienne)
+
+- Le header `header.rcm-head` est **sticky** et réserve sa propre hauteur : il n’y a plus de header fixe superposé au contenu. Au défilement, le bandeau utilitaire bleu sort de l’écran et seule la barre blanche reste collée en haut, comme sur la référence ; le méga-panneau est ancré sous cette barre. La hauteur réelle du header est publiée dans la variable CSS `--header-h` par `assets/js/navigation-rc.js`.
+- Sur desktop (≥ 992 px) : marque à gauche, six entrées (Fondation, Programmes, Impact, Agir, Actualités, Contact), bouton d’action ocre à droite. Les cinq entrées à sous-menu ouvrent un **méga-panneau blanc pleine largeur** sous la barre, en fondu, avec trois colonnes à filet gauche qui s’allume en ocre au survol ou au focus. On peut aussi l’ouvrir au clavier avec la flèche du bas, le parcourir, puis le fermer avec Échap.
+- Sur mobile et tablette (< 992 px) : le bouton hamburger ouvre un **volet blanc plein écran** avec logo, bouton Fermer, liens utiles, accordéons à filets fins et appel à l’action en pied de volet. Les autres contenus de la page deviennent inertes pendant l’ouverture et le focus reste dans le volet.
+- Le balisage et les contenus des panneaux sont définis dans `.ftab-work/make_rcm_header.py` (script de transformation, non publié avec le site). Le CSS et le JS utiles au site sont, eux, dans `assets/css/navigation-rc.css` et `assets/js/navigation-rc.js`.
+- Les anciens `assets/js/header.js`, `assets/css/header-menu.css` et sélecteurs `.site-header`/`.site-nav`/`.topbar` ne sont plus utilisés par le HTML. Ne pas réintroduire l’ancien menu en parallèle : le préfixe `rcm-` est exclusif au nouveau système.
+- L’assistant Aminata lit `document.querySelector('.rcm-head, .site-header')` pour se replacer sous le header. Il reste coordonné au header RCM.
 - La feuille de route 2027 est structurée autour de 4 priorités, 4 phases, 7 chantiers, 12 jalons et de cibles à fin 2027. Ces cibles sont des ambitions à atteindre, jamais des résultats acquis. Son contenu est issu du PAO 2027 v5.2, dans sa version publique et non financière.
 
 ## Développement
@@ -43,7 +52,8 @@ Puis ouvrir <http://localhost:8000/>. On peut aussi ouvrir `index.html` directem
 Avant de publier une modification :
 
 - vérifier les liens locaux et les ancres, les textes alternatifs, l’unicité des identifiants et la présence d’un seul `h1` par page ;
-- vérifier la syntaxe des scripts modifiés avec `node --check assets/js/assistant.js` ;
+- vérifier la syntaxe des scripts modifiés avec `node --check assets/js/assistant.js` et `node --check assets/js/navigation-rc.js` ;
+- vérifier que chaque page contient un seul `.rcm-head`, un seul `#rcm-nav`, six liens supérieurs, cinq panneaux et cinq boutons d’accordéon, avec trois colonnes par panneau ;
 - contrôler que les coordonnées et les liens sociaux restent cohérents dans l’en-tête, le pied de page et la page Contact.
 
 ## Publication
