@@ -252,6 +252,8 @@ body.ftab-refonte .rc-wrap { width: 100%; }
 .rc-hero__meta { display: flex; flex-wrap: wrap; gap: 10px 27px; margin: 34px 0 0; padding: 0; list-style: none; color: rgba(255,255,255,.78); font-size: .78rem; }
 .rc-hero__meta li { display: flex; align-items: center; gap: 9px; }
 .rc-hero__meta li::before { content: ""; width: 5px; height: 5px; background: var(--rc-ochre); border-radius: 50%; flex: none; }
+.rc-hero__devise { display: inline-flex; align-items: center; gap: 14px; margin: clamp(30px, 4vw, 52px) 0 0; font-family: "Fraunces", Georgia, serif; font-size: clamp(1.1rem, 1.55vw, 1.4rem); font-style: italic; font-weight: 400; letter-spacing: .01em; line-height: 1.25; color: #fff; text-shadow: 0 1px 18px rgba(0,0,0,.25); }
+.rc-hero__devise::before { content: ""; width: 34px; height: 2px; background: var(--rc-ochre); flex: none; }
 
 .rc-figures { background: var(--rc-blush); color: var(--rc-ink); padding: clamp(36px, 4.2vw, 58px) 0; border-bottom: 1px solid #e4d2c1; }
 .rc-figures__label { margin: 0 0 20px; font-family: "Montserrat", sans-serif; font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: .15em; color: #70462b; }
