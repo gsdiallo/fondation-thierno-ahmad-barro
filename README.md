@@ -1,41 +1,61 @@
 # Fondation Thierno Ahmad Barro — site officiel
 
-Site vitrine statique de la **Fondation Thierno Ahmad Barro** (Mbour, Sénégal) — reconnue d'utilité publique par décret n° 721-2014 du 6 juin 2014. Gorgui
+Site vitrine statique de la **Fondation Thierno Ahmad Barro**, qui prolonge une œuvre éducative familiale née à Mbour en 1894. Reconnue d’utilité publique par le décret n° 2014-721 du 6 juin 2014, la Fondation agit au Sénégal pour l’éducation, la santé et la sécurité alimentaire.
 
-## Contenu du dépôt
+## Les pages
 
 | Page | Fichier | Rôle |
 | --- | --- | --- |
-| Accueil | `index.html` | Héros, chiffres clés, mission, quatre domaines, programmes, relance 2027, partenaires |
+| Accueil | `index.html` | Héros, repères, vision, trois domaines, synthèse de la feuille de route, programmes, histoire et manières d’agir |
+| Feuille de route 2027 | `feuille-de-route-2027.html` | Version publique du PAO 2027 : ambition 2030, 4 priorités, 4 phases, 12 jalons, cibles, 7 chantiers, standards qualité, durabilité et éthique |
 | La Fondation | `a-propos.html` | Identité, histoire, vision et valeurs, gouvernance, équipe |
 | Programmes | `programmes.html` | D.E.F.I., D.E.F.I. FITE, D.E.F.I. Genre, sécurité alimentaire, assistance |
-| Impact | `impact.html` | Méthode de mesure, principes de transparence |
-| Agir | `agir.html` | Don, parrainage d'un apprenant, bénévolat, mécénat, partenariat |
-| Actualités | `actualites.html` | Communiqués de la relance |
-| Contact | `contact.html` | Coordonnées et formulaire |
+| Impact | `impact.html` | Méthode de mesure, suivi-évaluation et transparence |
+| Agir | `agir.html` | Don, parrainage d’un apprenant, bénévolat, mécénat, partenariat |
+| Actualités | `actualites.html` | Communiqués et actualités de la Fondation |
+| Renouveau | `renouveau.html` | Diagnostic et histoire du renouveau engagé ; renvoi vers la feuille de route 2027 |
+| Campagne | `campagne.html` | Campagne de sensibilisation et de dépistage |
+| Contact | `contact.html` | Coordonnées, WhatsApp et formulaire |
 | Mentions légales | `mentions-legales.html` | Statut, siège, données personnelles |
-| 404 | `404.html` | Page d'erreur |
+| 404 | `404.html` | Page d’erreur |
 
-## Design
+## Refonte 2027 : langage visuel
 
-- Grille, typographie et navigation avec sous-menus (mega-menu) inspirées du système de design **GoHUB**.
-- Polices : **Fraunces** (titres, auto-hébergée) et **Inter** (textes, auto-hébergée) — `assets/fonts/`.
-- Couleurs dérivées du sceau de la Fondation : bleu nuit, ocre, sable.
-- Feuilles de style : `assets/css/fonts.css`, `assets/css/styles.css` (base), `assets/css/system.css` (surcouche propre au site).
+- Un système éditorial ample et humain, inspiré des grandes plateformes humanitaires (notamment la Croix-Rouge australienne) : héros plein cadre, titres sans-serif affirmés, alternance d’aplats clairs et profonds, cartes photo et appels à l’action nets.
+- Identité FTAB conservée : bleu nuit `#0b2535`, vert profond `#104c43`, ocre `#d8914b`, sable `#f7f1e6` et blanc. Montserrat pour la voix de marque et les titres, Inter pour les textes, Fraunces pour les citations. Les polices sont auto-hébergées dans `assets/fonts/`.
+- La surcouche `assets/css/refonte-2027.css` est chargée en dernier sur les pages et porte le système visuel `ftab-refonte`. Les comportements de la page sont dans `assets/js/refonte-2027.js` : navigation dans la feuille de route, accordéons accessibles.
+- Respect de la structure sémantique : un seul `h1` par page, liens d’évitement, `aria-current` sur la navigation, focus visible et prise en charge de `prefers-reduced-motion`.
+- L’en-tête affiche le numéro **+221 77 595 20 20** avec un lien WhatsApp direct (`https://wa.me/221775952020`) ; les liens vers les réseaux sociaux de la Fondation sont dans l’en-tête et le pied de page.
+- La feuille de route 2027 est structurée autour de 4 priorités, 4 phases, 7 chantiers, 12 jalons et de cibles à fin 2027. Ces cibles sont des ambitions à atteindre, jamais des résultats acquis. Son contenu est issu du PAO 2027 v5.2, dans sa version publique et non financière.
 
 ## Développement
 
-Les pages HTML sont générées à partir de `build_pages.py` et `pages_content.py` :
+Le site est 100 % statique (HTML, CSS, JavaScript et images), sans dépendance ni appel externe. Il n’y a pas de chaîne de build active : les pages HTML sont éditées directement.
+
+Pour prévisualiser localement depuis la racine du dépôt :
 
 ```bash
-python build_pages.py
+python -m http.server 8000
 ```
 
-Aucun serveur, aucune dépendance : ouvrir `index.html` dans un navigateur suffit. Le site est 100 % statique (HTML, CSS, JavaScript et images), sans appel externe.
+Puis ouvrir <http://localhost:8000/>. On peut aussi ouvrir `index.html` directement.
+
+Avant de publier une modification :
+
+- vérifier les liens locaux et les ancres, les textes alternatifs, l’unicité des identifiants et la présence d’un seul `h1` par page ;
+- vérifier la syntaxe des scripts modifiés avec `node --check assets/js/assistant.js` ;
+- contrôler que les coordonnées et les liens sociaux restent cohérents dans l’en-tête, le pied de page et la page Contact.
 
 ## Publication
 
 Les fichiers sont publiés via **GitHub Pages** depuis la branche `main` (racine du dépôt) :
-<https://gsdiallo.github.io/fondationthiernobarro-site/>
 
-> Les montants, documents financiers et pièces internes ne sont **pas** publiés sur ce site.
+- dépôt : <https://github.com/gsdiallo/fondation-thierno-ahmad-barro>
+- adresse GitHub Pages : <https://gsdiallo.github.io/fondationthiernobarro-site/>
+- site public : <https://fondationthiernobarro.org/>
+
+## Règles éditoriales et confidentialité
+
+> Les montants, budgets prévisionnels, grilles salariales, grilles de risques, documents financiers et pièces internes ne sont **pas** publiés sur ce site. Seuls les objectifs publics et les cibles non financières du PAO sont présentés.
+
+Ne pas publier une photo ou un portrait d’enfant sans consentement, ni présenter un partenariat comme actif sans confirmation. Toute mise à jour de la feuille de route doit rester fidèle au PAO validé et distinguer clairement les ambitions des réalisations.

@@ -111,8 +111,8 @@
       a: 'Notre méthode : une mesure avant tout, la traçabilité et une évaluation honnête. Nous ne promettons pas de chiffres que nous ne pouvons pas établir — voir <a href="impact.html">Impact</a> et <a href="impact.html#transparence">Transparence</a>.'
     },
     {
-      k: ["ou", "adresse", "siege", "mbour", "contacter", "contact", "telephone", "mail", "email", "courriel", "horaire"],
-      a: 'Siège : Mbour, Sénégal. Courriel : <a href="mailto:contact@fondationthiernobarro.org">contact@fondationthiernobarro.org</a>. Téléphone : <a href="tel:+221338254813">+221 33 825 48 13</a>. Le formulaire est sur <a href="contact.html#formulaire">Contact</a>.'
+      k: ["ou", "adresse", "siege", "mbour", "contacter", "contact", "telephone", "mail", "email", "courriel", "horaire", "whatsapp"],
+      a: 'Siège : Dakar, Sénégal — l’histoire de la Fondation est née à Mbour. Courriel : <a href="mailto:contact@fondationthiernobarro.org">contact@fondationthiernobarro.org</a>. Téléphone : <a href="tel:+221338254813">+221 33 825 48 13</a>. WhatsApp : <a href="https://wa.me/221775952020">+221 77 595 20 20</a>. Le formulaire est sur <a href="contact.html#formulaire">Contact</a>.'
     },
     {
       k: ["gouvernance", "conseil", "president", "bureau", "comite", "gouverneur", "direction"],
@@ -132,7 +132,7 @@
     },
     {
       k: ["2027", "feuille", "route", "strategie", "plan", "priorite"],
-      a: 'La feuille de route 2027 tient à cinq principes publics : diagnostiquer avant de reconstruire, peu de programmes bien exécutés, la transparence dès le premier jour, des décisions collégiales écrites, prouver avant de demander. Voir <a href="actualites.html">Actualités</a>.'
+      a: 'La <a href="feuille-de-route-2027.html">feuille de route 2027</a> présente quatre priorités, quatre phases et sept chantiers, de novembre 2026 à octobre 2027 : consolider la gouvernance, professionnaliser l’organisation, traduire la Vision en programmes et diversifier les ressources. Elle fixe douze jalons mensuels et des cibles par domaine à fin 2027 — des ambitions à suivre, pas des résultats acquis.'
     },
     {
       k: ["image", "photo", "consentement", "ethique", "confidentialite", "donnees", "rgpd", "mineur", "enfant"],

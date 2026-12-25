@@ -9,3 +9,6 @@ __pycache__/
 
 # fichier de test local temporaire (sonde sous-menu)
 _hyp.html
+
+# espace de travail local (non livré)
+.ftab-work/
