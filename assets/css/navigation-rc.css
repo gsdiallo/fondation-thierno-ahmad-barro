@@ -150,6 +150,11 @@ body.ftab-refonte .rcm-head {
   max-width: none;
   filter: none;
 }
+/* styles.css applique un fond crème à tous les img ; les logos de l’en-tête restent transparents. */
+.rcm-brand img,
+.rcm-mtop__brand img {
+  background: transparent !important;
+}
 
 /* ---------------------------------------------------------------- menu desktop */
 .rcm-nav {
@@ -418,7 +423,7 @@ body.ftab-refonte .rcm-head {
     border-bottom: 1px solid #e6e6e6;
   }
   .rcm-mtop__brand { display: inline-flex; align-items: center; line-height: 0; }
-  .rcm-mtop__brand img { display: block; width: auto; height: 48px; max-width: none; }
+  .rcm-mtop__brand img { display: block; width: auto; height: 48px; max-width: none; background: transparent !important; }
   .rcm-close {
     display: inline-flex;
     align-items: center;
