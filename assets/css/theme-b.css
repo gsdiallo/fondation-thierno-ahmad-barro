@@ -1019,3 +1019,13 @@ html body.tb section.hero.hero--full div.hero__col--copy h1 .h1-part--copper{
   -webkit-text-stroke:0 !important;
   text-shadow:0 2px 10px rgba(6,30,40,.45) !important;
 }
+
+/* ===== HERO accueil : voile allege sur l'enfant (photo plus lumineuse, texte toujours lisible) ===== */
+html body.tb .hero--full::before{
+  background:linear-gradient(90deg,rgba(8,36,42,.84) 0%,rgba(8,36,42,.72) 24%,rgba(8,36,42,.46) 52%,rgba(8,36,42,.38) 78%,rgba(8,36,42,.48) 100%) !important;
+}
+html body.tb .hero--full .hero__bg{filter:saturate(.9) brightness(1.02) !important}
+
+/* ===== BANDEAU (nav) : fond vert plus clair ===== */
+html body.tb > .site-header{background:#1c6a63 !important;border-bottom-color:rgba(255,255,255,.18) !important}
+html body.tb .topbar{background:#1a615b !important}
