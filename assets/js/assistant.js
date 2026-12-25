@@ -88,7 +88,7 @@
   var KB = [
     {
       k: ["don", "donner", "dons", "soutenir", "soutien", "contribution", "contribuer", "virement", "mobile", "wave", "orange money"],
-      a: 'Pour soutenir la Fondation, la page <a href="agir.html#don">Agir</a> présente les moyens de contribuer, puis nos coordonnées pour convenir du canal et du reçu. Vous pouvez aussi écrire à <a href="mailto:contact@fondationthiernobarro.org">contact@fondationthiernobarro.org</a>.'
+      a: 'Pour contribuer, ouvrez la page <a href="contribuer.html">Contribuer</a> : vous y choisissez un montant et la cause à soutenir. Le paiement en ligne sera activé prochainement ; en attendant, le formulaire prépare un courriel pour convenir du canal et du reçu avec notre équipe.'
     },
     {
       k: ["programme", "programmes", "projet", "defi", "fite", "genre", "nutrition", "sante", "formation", "apprenti", "apprentissage", "daara"],

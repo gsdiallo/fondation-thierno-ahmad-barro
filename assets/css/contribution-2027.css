@@ -1,0 +1,560 @@
+/* ==========================================================================
+   Contribution 2027 — page « Un don, un usage clair. »
+   Chargée avant navigation-rc.css (qui doit rester la dernière feuille).
+   Préfixe don- : aucun style de composant existant n'est touché.
+   ========================================================================== */
+
+body.page-contribution { background: #fbf8f1; }
+body.page-contribution main { display: block; }
+
+body.page-contribution .don-page {
+  --don-bg: #fbf8f1;
+  --don-paper: #fffefa;
+  --don-ink: #1a4c59;
+  --don-ink-deep: #102f39;
+  --don-body: #425b60;
+  --don-soft: #61757a;
+  --don-accent: #b24b25;
+  --don-accent-dark: #8f391b;
+  --don-line: #d8d7ce;
+  --don-line-soft: #e4e2d9;
+  --don-focus: #f3ad62;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(2.7rem, 5.4vw, 5.2rem) 0 clamp(4.5rem, 8vw, 7.8rem);
+  background: var(--don-bg);
+  color: var(--don-ink);
+}
+
+body.page-contribution .don-page::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(58% 70% at 7% 0%, rgba(216, 145, 75, .09), transparent 72%),
+    radial-gradient(48% 60% at 100% 100%, rgba(26, 76, 89, .055), transparent 75%);
+}
+
+body.page-contribution .don-page .don-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: clamp(22px, 4vw, 48px);
+  box-sizing: border-box;
+}
+
+body.page-contribution .don-page .don-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+  column-gap: clamp(44px, 5.7vw, 88px);
+  align-items: start;
+}
+
+/* ---------------------------------------------------------------- éditorial */
+body.page-contribution .don-page .don-intro { padding-top: clamp(0px, .5vw, 8px); }
+
+body.page-contribution .don-page .don-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 0 0 clamp(21px, 2.5vw, 31px);
+  color: var(--don-accent);
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+  font-size: .73rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+body.page-contribution .don-page .don-eyebrow::before {
+  content: "";
+  display: block;
+  flex: none;
+  width: 34px;
+  height: 2px;
+  background: currentColor;
+}
+
+body.page-contribution .don-page h1.don-title {
+  margin: 0;
+  max-width: none;
+  color: var(--don-ink-deep);
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-size: clamp(2.8rem, 4.4vw, 3.95rem);
+  font-weight: 500;
+  font-optical-sizing: auto;
+  font-variation-settings: "opsz" 72;
+  letter-spacing: -.042em;
+  line-height: 1.01;
+  text-wrap: balance;
+}
+
+body.page-contribution .don-page .don-lead {
+  max-width: 38rem;
+  margin: clamp(22px, 2.6vw, 32px) 0 0;
+  color: var(--don-body);
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  font-size: clamp(1.04rem, 1.27vw, 1.22rem);
+  font-weight: 400;
+  letter-spacing: -.006em;
+  line-height: 1.62;
+}
+
+body.page-contribution .don-page .don-principles {
+  display: grid;
+  gap: clamp(12px, 1.2vw, 17px);
+  max-width: 41rem;
+  margin: clamp(25px, 3vw, 38px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.page-contribution .don-page .don-principles li {
+  position: relative;
+  padding-left: 31px;
+  color: var(--don-ink);
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  font-size: clamp(.96rem, 1.05vw, 1.04rem);
+  line-height: 1.6;
+}
+
+body.page-contribution .don-page .don-principles li::before,
+body.page-contribution .don-page .don-principles li::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+body.page-contribution .don-page .don-principles li::before {
+  top: .32em;
+  left: 1px;
+  width: 17px;
+  height: 17px;
+  border: 1.5px solid var(--don-accent);
+}
+
+body.page-contribution .don-page .don-principles li::after {
+  top: calc(.32em + 5px);
+  left: 6px;
+  width: 7px;
+  height: 7px;
+  background: var(--don-accent);
+}
+
+body.page-contribution .don-page .don-support {
+  max-width: 37rem;
+  margin: clamp(23px, 2.6vw, 34px) 0 0;
+  color: var(--don-soft);
+  font-size: .86rem;
+  line-height: 1.65;
+}
+
+body.page-contribution .don-page .don-support strong { color: var(--don-ink); font-weight: 600; }
+
+body.page-contribution .don-page .don-support a,
+body.page-contribution .don-page .don-form__note a {
+  color: var(--don-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(26, 76, 89, .45);
+  text-underline-offset: .2em;
+}
+
+body.page-contribution .don-page .don-support a:hover,
+body.page-contribution .don-page .don-form__note a:hover { color: var(--don-accent-dark); text-decoration-color: currentColor; }
+
+body.page-contribution .don-page .don-trace {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: clamp(21px, 2.3vw, 30px);
+  padding-bottom: 4px;
+  border-bottom: 1px solid currentColor;
+  color: var(--don-ink-deep);
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+  font-size: .84rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+body.page-contribution .don-page .don-trace:hover { color: var(--don-accent-dark); }
+body.page-contribution .don-page .don-trace .icon { transition: transform .2s ease; }
+body.page-contribution .don-page .don-trace:hover .icon { transform: translate(2px, -2px); }
+
+/* ------------------------------------------------------------------- form */
+body.page-contribution .don-page .don-form { margin: 0; padding: 0; }
+
+body.page-contribution .don-page .don-form__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-bottom: 15px;
+}
+
+body.page-contribution .don-page .don-form-title {
+  margin: 0;
+  color: var(--don-body);
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+  font-size: .71rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+body.page-contribution .don-page .don-soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #f3e7dc;
+  color: #763c1e;
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+  font-size: .58rem;
+  font-weight: 700;
+  letter-spacing: .075em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+body.page-contribution .don-page .don-soon::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--don-accent);
+}
+
+body.page-contribution .don-page .don-amounts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(9px, 1vw, 14px);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+body.page-contribution .don-page .don-amount {
+  position: relative;
+  display: block;
+  min-width: 0;
+  cursor: pointer;
+}
+
+body.page-contribution .don-page .don-amount__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.page-contribution .don-page .don-amount__box {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  block-size: 100%;
+  min-height: clamp(140px, 11.7vw, 158px);
+  padding: clamp(17px, 1.65vw, 23px) clamp(13px, 1.25vw, 20px) clamp(15px, 1.4vw, 20px);
+  border: 1px solid var(--don-line);
+  background: transparent;
+  color: var(--don-ink-deep);
+  transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+
+body.page-contribution .don-page .don-amount:hover .don-amount__box {
+  border-color: #b7a79a;
+  background: rgba(255, 254, 250, .56);
+}
+
+body.page-contribution .don-page .don-amount__input:checked + .don-amount__box {
+  border-color: var(--don-accent);
+  background: var(--don-paper);
+  box-shadow: inset 0 0 0 1px var(--don-accent);
+}
+
+body.page-contribution .don-page .don-amount__input:focus-visible + .don-amount__box {
+  outline: 3px solid var(--don-focus);
+  outline-offset: 3px;
+}
+
+body.page-contribution .don-page .don-amount__value {
+  display: block;
+  color: var(--don-ink-deep);
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+  font-size: clamp(1.28rem, 1.85vw, 1.71rem);
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: 1.08;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+body.page-contribution .don-page .don-amount__desc {
+  display: block;
+  margin-top: 13px;
+  color: var(--don-body);
+  font-size: clamp(.7rem, .79vw, .82rem);
+  line-height: 1.44;
+}
+
+body.page-contribution .don-page .don-amount__eur {
+  display: block;
+  margin-top: auto;
+  padding-top: 10px;
+  color: var(--don-accent-dark);
+  font-size: clamp(.72rem, .8vw, .83rem);
+  font-weight: 500;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+body.page-contribution .don-page .don-field { margin-top: clamp(20px, 2vw, 27px); }
+
+body.page-contribution .don-page .don-field__label {
+  display: block;
+  margin: 0 0 10px;
+  color: var(--don-body);
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+  font-size: .69rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+body.page-contribution .don-page .don-input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: clamp(56px, 4.9vw, 61px);
+  min-height: 56px;
+  margin: 0;
+  padding: 0 17px;
+  border: 1px solid var(--don-line);
+  border-radius: 0;
+  background-color: rgba(255, 254, 250, .28);
+  box-shadow: none;
+  color: var(--don-ink-deep);
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  font-size: 1.04rem;
+  font-weight: 400;
+  line-height: 1.25;
+  transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+
+body.page-contribution .don-page .don-input:hover { border-color: #b7a79a; }
+body.page-contribution .don-page .don-input:focus {
+  outline: none;
+  border-color: var(--don-accent);
+  background-color: var(--don-paper);
+  box-shadow: 0 0 0 3px rgba(178, 75, 37, .16);
+}
+body.page-contribution .don-page .don-input:focus-visible { outline: 2px solid var(--don-accent); outline-offset: 2px; }
+body.page-contribution .don-page .don-input::placeholder { color: #7f9092; opacity: 1; }
+body.page-contribution .don-page .don-input[aria-invalid="true"] { border-color: #9e3820; box-shadow: 0 0 0 3px rgba(158, 56, 32, .12); }
+
+body.page-contribution .don-page .don-select { position: relative; }
+body.page-contribution .don-page .don-select select {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  padding-right: 46px;
+}
+body.page-contribution .don-page .don-select select::-ms-expand { display: none; }
+body.page-contribution .don-page .don-select .icon {
+  position: absolute;
+  top: 50%;
+  right: 17px;
+  width: 17px;
+  height: 17px;
+  margin-top: -1px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+body.page-contribution .don-page .don-form__error {
+  margin: 13px 0 0;
+  padding: 11px 14px;
+  border: 1px solid #dfb7a2;
+  background: #f8e8de;
+  color: #7a2b16;
+  font-size: .86rem;
+  line-height: 1.55;
+}
+body.page-contribution .don-page .don-form__error[hidden] { display: none; }
+
+body.page-contribution .don-page .don-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  margin: clamp(22px, 2.4vw, 29px) 0 0;
+  padding: 15px 24px;
+  border: 1px solid var(--don-accent);
+  border-radius: 999px;
+  background: var(--don-accent);
+  box-shadow: 0 6px 16px rgba(143, 57, 27, .12);
+  color: #fffaf4;
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+  font-size: clamp(.93rem, 1vw, 1.01rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: .005em;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+body.page-contribution .don-page .don-submit:hover {
+  border-color: var(--don-accent-dark);
+  background: var(--don-accent-dark);
+  box-shadow: 0 8px 20px rgba(143, 57, 27, .19);
+  transform: translateY(-1px);
+}
+body.page-contribution .don-page .don-submit:active { transform: translateY(0); }
+body.page-contribution .don-page .don-submit:focus-visible { outline: 3px solid var(--don-focus); outline-offset: 3px; }
+body.page-contribution .don-page .don-submit .icon { width: 17px; height: 17px; flex: none; }
+
+body.page-contribution .don-page .don-form__note {
+  margin: 17px 0 0;
+  color: var(--don-soft);
+  font-size: .82rem;
+  line-height: 1.62;
+}
+
+body.page-contribution .don-page .don-status {
+  margin: 15px 0 0;
+  padding: 13px 15px;
+  border: 1px solid #b7cec7;
+  background: #edf4f1;
+  color: #153f48;
+  font-size: .86rem;
+  line-height: 1.55;
+}
+body.page-contribution .don-page .don-status[hidden] { display: none; }
+body.page-contribution .don-page .don-status p { margin: 0; }
+body.page-contribution .don-page .don-status a {
+  display: inline-block;
+  margin-top: 3px;
+  color: var(--don-accent-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+body.page-contribution .don-page .icon {
+  width: 1.05em;
+  height: 1.05em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+body.page-contribution .don-page .don-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* -------------------------------------------------------------- adaptations */
+@media (min-width: 981px) {
+  body.page-contribution .don-page h1.don-title { white-space: nowrap; }
+}
+
+@media (max-width: 1120px) and (min-width: 981px) {
+  body.page-contribution .don-page .don-layout { column-gap: 42px; }
+  body.page-contribution .don-page .don-amount__box { padding-inline: 14px; }
+  body.page-contribution .don-page .don-amount__value { font-size: 1.37rem; }
+  body.page-contribution .don-page .don-amount__desc { font-size: .72rem; }
+}
+
+@media (max-width: 980px) {
+  body.page-contribution .don-page { padding-top: clamp(2.5rem, 6vw, 3.8rem); }
+  body.page-contribution .don-page .don-layout { grid-template-columns: minmax(0, 1fr); gap: clamp(40px, 6vw, 58px); }
+  body.page-contribution .don-page h1.don-title { max-width: 14ch; }
+  body.page-contribution .don-page .don-lead,
+  body.page-contribution .don-page .don-principles,
+  body.page-contribution .don-page .don-support { max-width: 43rem; }
+  body.page-contribution .don-page .don-form { max-width: 38rem; }
+}
+
+@media (max-width: 600px) {
+  body.page-contribution .don-page { padding-top: 2.3rem; padding-bottom: 4.3rem; }
+  body.page-contribution .don-page .don-shell { padding-inline: 20px; }
+  body.page-contribution .don-page .don-eyebrow { margin-bottom: 20px; font-size: .68rem; letter-spacing: .16em; }
+  body.page-contribution .don-page .don-eyebrow::before { width: 25px; }
+  body.page-contribution .don-page h1.don-title { max-width: none; font-size: clamp(2.62rem, 12.6vw, 3.6rem); line-height: 1.01; }
+  body.page-contribution .don-page .don-lead { margin-top: 20px; font-size: 1.03rem; line-height: 1.6; }
+  body.page-contribution .don-page .don-principles { margin-top: 24px; gap: 12px; }
+  body.page-contribution .don-page .don-principles li { padding-left: 28px; font-size: .94rem; line-height: 1.58; }
+  body.page-contribution .don-page .don-principles li::before { width: 16px; height: 16px; }
+  body.page-contribution .don-page .don-principles li::after { left: 6px; top: calc(.32em + 4.5px); width: 6px; height: 6px; }
+  body.page-contribution .don-page .don-support { margin-top: 23px; font-size: .82rem; }
+  body.page-contribution .don-page .don-form__top { margin-bottom: 13px; }
+  body.page-contribution .don-page .don-amounts { gap: 8px; }
+  body.page-contribution .don-page .don-amount__box { min-height: 143px; padding: 14px 11px 13px; }
+  body.page-contribution .don-page .don-amount__value { font-size: clamp(1.15rem, 5.35vw, 1.46rem); letter-spacing: -.045em; }
+  body.page-contribution .don-page .don-amount__desc { margin-top: 11px; font-size: .68rem; line-height: 1.4; }
+  body.page-contribution .don-page .don-amount__eur { padding-top: 8px; font-size: .69rem; }
+  body.page-contribution .don-page .don-field { margin-top: 21px; }
+  body.page-contribution .don-page .don-field__label { margin-bottom: 9px; font-size: .66rem; letter-spacing: .125em; }
+  body.page-contribution .don-page .don-input { height: 56px; min-height: 56px; padding-inline: 15px; font-size: 1rem; }
+  body.page-contribution .don-page .don-submit { margin-top: 22px; min-height: 57px; padding-inline: 18px; font-size: .96rem; }
+  body.page-contribution .don-page .don-form__note { font-size: .79rem; }
+}
+
+@media (max-width: 380px) {
+  body.page-contribution .don-page .don-shell { padding-inline: 17px; }
+  body.page-contribution .don-page .don-amounts { gap: 6px; }
+  body.page-contribution .don-page .don-amount__box { min-height: 139px; padding-inline: 9px; }
+  body.page-contribution .don-page .don-amount__value { font-size: 1.1rem; }
+  body.page-contribution .don-page .don-amount__desc { font-size: .64rem; }
+  body.page-contribution .don-page .don-amount__eur { font-size: .65rem; }
+  body.page-contribution .don-page .don-soon { font-size: .55rem; padding-inline: 8px; }
+}
+
+@media print {
+  body.page-contribution .don-page::before { display: none; }
+  body.page-contribution .don-page .don-soon { border: 1px solid #777; background: none; color: #000; }
+  body.page-contribution .don-page .don-submit { color: #000; background: #eee; border-color: #000; box-shadow: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.page-contribution .don-page .don-input,
+  body.page-contribution .don-page .don-amount__box,
+  body.page-contribution .don-page .don-submit,
+  body.page-contribution .don-page .don-trace .icon { transition: none !important; }
+  body.page-contribution .don-page .don-submit:hover,
+  body.page-contribution .don-page .don-trace:hover .icon { transform: none !important; }
+}
