@@ -930,59 +930,69 @@ html body.tb section.hero.hero--full div.hero__col--copy h1{font-size:3.45rem !i
 @media (max-width:560px){ html body.tb section.hero.hero--full div.hero__col--copy h1{font-size:1.9rem !important} }
 
 
-/* HERO - verre liquide (liquid glass) sur le titre. La photo du hero est visible a
-   travers chaque lettre (fond decoupe par background-clip:text) avec des reflets
-   tonaux nets ; la couleur du texte (blanc / or) reste en degrade par-dessus. */
+
+/* ==========================================================================
+   HERO - titre en Cormorant Garamond SemiBold (600), auto-hebergee WOFF2.
+   Trois parties :
+     1. « Le soutien au D.E.F.I. »          -> droite, vert fonce
+     2. « d'une éducation de qualité »      -> blanc liquid glass (photo a travers)
+     3. « pour tous nos enfants. »          -> italique, cuivre clair
+   Police de secours : Georgia, Times New Roman, serif.
+   ========================================================================== */
 html body.tb section.hero.hero--full div.hero__col--copy h1,
-html body.tb section.hero.hero--full div.hero__col--copy h1 *,
-html body.tb .hero.hero--full .hero__col--copy h1 em{
-  -webkit-text-fill-color:transparent !important;
-  color:transparent !important;
-  background-image:
-    linear-gradient(180deg, #ffffff 0%, #ffffff 22%, rgba(255,255,255,.90) 50%, #ffffff 64%, #ffffff 80%, rgba(255,255,255,.82) 100%),
-    linear-gradient(105deg, rgba(255,255,255,0) 20%, rgba(255,255,255,.95) 32%, rgba(255,255,255,.30) 40%, rgba(255,255,255,.20) 45%),
-    linear-gradient(180deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.12) 32%, rgba(24,74,88,.32) 52%, rgba(12,44,54,.58) 78%, rgba(255,255,255,.30) 100%),
-    url("../img/photos/home-hero-main.jpg");
-  background-size:auto, 100% 100%, 100% 100%, cover;
-  background-position:0 0, 0 0, 0 0, 50% 30%;
-  background-repeat:no-repeat, no-repeat, no-repeat, no-repeat;
-  background-blend-mode:normal, normal, normal, normal;
-  -webkit-background-clip:text !important;
-  background-clip:text !important;
-  -webkit-text-stroke:1px rgba(255,255,255,.55);
-  paint-order:stroke fill;
-  text-shadow:0 3px 14px rgba(6,30,40,.50);
+html body.tb .hero.hero--full .hero__col--copy h1{
+  font-family:'Cormorant Garamond', Georgia, 'Times New Roman', serif !important;
+  font-weight:600 !important;
+  font-style:normal !important;
+  font-size:3.45rem !important;
+  line-height:1.02 !important;
+  letter-spacing:-.012em !important;
+  max-width:20ch !important;
+  margin:0 0 14px !important;
+  text-transform:none !important;
+  display:block !important;
+  -webkit-text-fill-color:initial;
+  color:inherit;
+}
+@media (max-width:1200px){
+  html body.tb section.hero.hero--full div.hero__col--copy h1{font-size:3rem !important}
 }
 @media (max-width:960px){
-  html body.tb section.hero.hero--full div.hero__col--copy h1,
-  html body.tb section.hero.hero--full div.hero__col--copy h1 *,
-  html body.tb .hero.hero--full .hero__col--copy h1 em{-webkit-text-stroke:.8px rgba(255,255,255,.55)}
+  html body.tb section.hero.hero--full div.hero__col--copy h1{font-size:2.2rem !important}
+}
+@media (max-width:560px){
+  html body.tb section.hero.hero--full div.hero__col--copy h1{font-size:1.9rem !important}
 }
 
-/* HERO - verre liquide (liquid glass) sur le titre : la photo du hero est visible a
-   travers chaque lettre (fond decoupe par background-clip:text), reflets tonaux nets ;
-   degrades translucides pour laisser passer la couleur du texte (blanc / or). */
-html body.tb section.hero.hero--full div.hero__col--copy h1,
-html body.tb section.hero.hero--full div.hero__col--copy h1 *,
-html body.tb .hero.hero--full .hero__col--copy h1 em{
-  -webkit-text-fill-color:transparent !important;
+/* 1. Grande partie : Cormorant Garamond SemiBold droite, degrade or/cuivre lisible */
+html body.tb section.hero.hero--full .h1-part--dark{
   color:transparent !important;
+  -webkit-text-fill-color:transparent !important;
+  font-style:normal !important;
+  background-image:linear-gradient(180deg,#e3cb9a 0%,#bd9852 30%,#8a5a1f 55%,#bd9852 78%,#e3cb9a 100%);
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  -webkit-text-stroke:.8px rgba(255,240,215,.55);
+  text-shadow:0 2px 8px rgba(6,30,40,.45);
+}
+/* 2. « d'une éducation de qualité » : blanc liquid glass (photo a travers les lettres) */
+html body.tb section.hero.hero--full .h1-part--dark em,
+html body.tb section.hero.hero--full h1 em{
+  color:transparent !important;
+  -webkit-text-fill-color:transparent !important;
+  font-style:italic !important;
   background-image:
-    linear-gradient(180deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.42) 46%, rgba(255,255,255,.20) 56%, rgba(255,255,255,.62) 72%, rgba(255,255,255,.96) 100%),
-    linear-gradient(100deg, rgba(255,255,255,0) 18%, rgba(255,255,255,.85) 30%, rgba(255,255,255,.12) 40%, rgba(255,255,255,.05) 46%),
-    linear-gradient(180deg, rgba(255,255,255,.28) 0%, rgba(255,255,255,.06) 28%, rgba(16,62,74,.28) 50%, rgba(8,36,46,.52) 78%, rgba(255,255,255,.18) 100%),
+    linear-gradient(180deg, rgba(255,255,255,.97) 0%, rgba(255,255,255,.62) 42%, rgba(255,255,255,.34) 55%, rgba(255,255,255,.72) 72%, rgba(255,255,255,1) 100%),
+    linear-gradient(100deg, rgba(255,255,255,0) 16%, rgba(255,255,255,.90) 30%, rgba(255,255,255,.16) 40%, rgba(255,255,255,.06) 47%),
+    linear-gradient(180deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.10) 30%, rgba(16,62,74,.30) 52%, rgba(8,36,46,.56) 78%, rgba(255,255,255,.22) 100%),
     url("../img/photos/home-hero-main.jpg");
   background-size:auto, 100% 100%, 100% 100%, cover;
   background-position:0 0, 0 0, 0 0, 50% 30%;
   background-repeat:no-repeat, no-repeat, no-repeat, no-repeat;
   -webkit-background-clip:text !important;
   background-clip:text !important;
-  -webkit-text-stroke:1.4px rgba(255,255,255,.75);
+  -webkit-text-stroke:1.2px rgba(255,255,255,.78);
   paint-order:stroke fill;
-  text-shadow:0 4px 18px rgba(6,30,40,.55);
-}
-@media (max-width:960px){
-  html body.tb section.hero.hero--full div.hero__col--copy h1,
-  html body.tb section.hero.hero--full div.hero__col--copy h1 *,
-  html body.tb .hero.hero--full .hero__col--copy h1 em{-webkit-text-stroke:1px rgba(255,255,255,.72)}
+  text-shadow:0 3px 16px rgba(6,30,40,.55);
+  white-space:normal;
 }
