@@ -132,7 +132,7 @@
     },
     {
       k: ["2027", "feuille", "route", "strategie", "plan", "priorite"],
-      a: 'La <a href="feuille-de-route-2027.html">feuille de route 2027</a> présente quatre priorités, quatre phases et sept chantiers, de novembre 2026 à octobre 2027 : consolider la gouvernance, professionnaliser l’organisation, traduire la Vision en programmes et diversifier les ressources. Elle fixe douze jalons mensuels et des cibles par domaine à fin 2027 — des ambitions à suivre, pas des résultats acquis.'
+      a: 'La <a href="feuille-de-route-2027.html">feuille de route 2027</a> présente quatre priorités, quatre phases et sept chantiers pour redynamiser l’action, renouveler les instances et élargir les programmes, dans la continuité de la mission. Elle fixe douze jalons et des cibles par domaine à fin 2027 — des ambitions à suivre, pas des résultats acquis.'
     },
     {
       k: ["image", "photo", "consentement", "ethique", "confidentialite", "donnees", "rgpd", "mineur", "enfant"],
