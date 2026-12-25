@@ -51,8 +51,8 @@ Avant de publier une modification :
 Les fichiers sont publiés via **GitHub Pages** depuis la branche `main` (racine du dépôt) :
 
 - dépôt : <https://github.com/gsdiallo/fondation-thierno-ahmad-barro>
-- adresse GitHub Pages : <https://gsdiallo.github.io/fondationthiernobarro-site/>
-- site public : <https://fondationthiernobarro.org/>
+- adresse GitHub Pages de ce dépôt : <https://gsdiallo.github.io/fondation-thierno-ahmad-barro/>
+- domaine personnalisé : <https://fondationthiernobarro.org/> — actuellement servi par un autre hébergement ; il doit être raccordé à ce déploiement GitHub Pages pour afficher cette version.
 
 ## Règles éditoriales et confidentialité
 
