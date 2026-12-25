@@ -1047,3 +1047,34 @@ html body.tb .hero.hero--full .hero__col--copy h1{text-shadow:0 2px 18px rgba(4,
 html body.tb .hero.hero--full .hero__col--copy .hero__lede,
 html body.tb .hero.hero--full .hero__col--copy .hero__motto,
 html body.tb .hero.hero--full .hero__col--copy .hero__facts{text-shadow:0 1px 10px rgba(4,22,28,.55)}
+
+/* ===== demande utilisateur : enfant ramene vers le centre sans cacher son visage ===== */
+html body.tb .hero.hero--full .hero__bg{object-position:38% 24% !important}
+/* voile homogene sur toute la photo (y compris l'enfant), mais leger */
+html body.tb .hero.hero--full::before{
+  background:linear-gradient(90deg,rgba(8,36,42,.46) 0%,rgba(8,36,42,.42) 30%,rgba(8,36,42,.40) 55%,rgba(8,36,42,.42) 78%,rgba(8,36,42,.46) 100%) !important;
+}
+/* texte plus lisible sur la photo : leger retour a droite (moins loin sur l'enfant) */
+html body.tb .hero.hero--full .hero__col--copy{margin-left:-9vw !important}
+/* sous-menu : descriptions encore plus petites */
+html body.tb .site-nav .nav__links a span{font-size:10px !important}
+html body.tb .site-nav .nav__links a strong{font-size:12px !important}
+@media (max-width:860px){
+  html body.tb .site-nav .nav__links a span{font-size:10px !important}
+  html body.tb .site-nav .nav__links a strong{font-size:12.5px !important}
+}
+
+
+/* ===== capsule Aminata : JS pose left/top en inline ; ces regles doivent gagner ===== */
+
+
+
+/* ===== capsule Aminata : mode petit (apres scroll) = la pastille ronde en bas a droite ===== */
+/* mode pastille apres scroll : uniquement quand la capsule n'a pas de position placee par JS */
+html.gh-capsule .gh-launcher.is-scrolled:not(.is-placed){
+  right:22px !important;bottom:max(18px, env(safe-area-inset-bottom)) !important;
+  left:auto !important;top:auto !important;
+  width:37px !important;height:37px !important;padding:2px !important;
+}
+html.gh-capsule .gh-launcher.is-scrolled:not(.is-placed) .gh-avatar{width:31px !important;height:31px !important}
+html.gh-capsule .gh-launcher.is-scrolled:not(.is-placed) .gh-cap-texte{display:none !important}

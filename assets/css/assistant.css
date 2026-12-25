@@ -469,10 +469,10 @@ html, body { overflow-x: clip; }
    ========================================================================== */
 html.gh-capsule .gh-launcher {
   position: fixed !important;
-  right: 22px !important;
-  bottom: max(18px, env(safe-area-inset-bottom)) !important;
-  left: auto !important;
-  top: auto !important;
+  right: 22px;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  left: auto;
+  top: auto;
   z-index: 400 !important;
   width: auto !important;
   height: auto !important;
@@ -802,3 +802,7 @@ html.gh-capsule .gh-launcher.is-dragging .gh-launcher__bubble{opacity:0 !importa
   html.gh-capsule .gh-launcher__bubble{right:0 !important;left:auto !important;bottom:calc(100% + 8px) !important;max-width:min(240px, calc(100vw - 24px)) !important}
   html.gh-capsule .gh-launcher__bubble::before{right:16px !important}
 }
+
+/* ===== position posee par JS (left/top inline) prioritaire sur le coin par defaut ===== */
+
+

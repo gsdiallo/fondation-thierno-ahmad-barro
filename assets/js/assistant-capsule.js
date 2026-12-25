@@ -171,6 +171,10 @@
   /* --------------------------------------------- position memorisee au glisser */
   var POSKEY = "ftab.assistant.capsule";
   function applyPos(x, y) {
+    launcher.style.setProperty("left", x + "px", "important");
+    launcher.style.setProperty("top", y + "px", "important");
+    launcher.style.setProperty("right", "auto", "important");
+    launcher.style.setProperty("bottom", "auto", "important");
     launcher.style.setProperty("left", Math.round(x) + "px", "important");
     launcher.style.setProperty("top", Math.round(y) + "px", "important");
     launcher.style.setProperty("right", "auto", "important");
