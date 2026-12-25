@@ -7,7 +7,7 @@
    - capsule flottante (bas a droite) : portrait du BUSTE dans un cercle a
      bordure ocre, sur un disque rond (comme Aida), texte
      « UNE QUESTION ? / Demandez à Aminata », bouton rond icone de parole ;
-   - bulle d'accueil 20 s, puis silence (retour au survol) ;
+   - aucune bulle d’accueil : le message de bienvenue reste dans le panneau ;
    - au defilement, la capsule se reduit en pastille ronde (buste seul) ;
    - glisser-deposer partout (toute la surface), position memorisee ;
    - bande d'appel de l'accueil : bouton + questions rapides.
@@ -26,7 +26,6 @@
 
   var html = document.documentElement;
   var POS_KEY = "ftab.assistant.capsule";
-  var GREET_MS = 20000;
 
   html.classList.add("gh-capsule");
 
@@ -93,21 +92,8 @@
     }, 120);
   }
 
-  /* -------------------------------------------------------- bulle d'accueil */
-  var greetTimer = window.setTimeout(function () {
-    if (!isOpen()) launcher.classList.add("is-talk");
-  }, 3000);
-  window.setTimeout(function () {
-    launcher.classList.remove("is-talk");
-    launcher.classList.add("is-quiet");
-  }, GREET_MS);
-
-  var bubble = launcher.querySelector("[data-gh-bubble]");
-  if (bubble) {
-    bubble.setAttribute("role", "button");
-    bubble.setAttribute("tabindex", "0");
-    bubble.setAttribute("aria-label", "Ouvrir la conversation avec Aminata");
-  }
+  /* Aucune bulle d’accueil : le message de bienvenue reste dans le panneau
+     de conversation, ouvert uniquement à la demande. */
 
   /* ------------------------------------------------------- defilement : rond */
   var scrolled = false;

@@ -793,15 +793,29 @@ html body.rcm-over-hero main > .rm-hero {
   }
 }
 
-/* 2. Le h1 du héros d’accueil perd exactement un quart de sa taille, à tous les
-   paliers : 3rem→2.25rem, 7.3vw→5.475vw, 7.1rem→5.325rem. */
+/* 2. Le h1 du héros d’accueil perd 20 % de plus (soit 60 % de la taille
+   initiale après la réduction précédente de 25 %) : 2.25rem→1.8rem,
+   5.475vw→4.38vw, 5.325rem→4.26rem ; sur mobile 2.0625rem→1.65rem,
+   10.125vw→8.1vw, 3rem→2.4rem. */
 html body.ftab-refonte .rc-hero h1 {
-  font-size: clamp(2.25rem, 5.475vw, 5.325rem) !important;
+  font-size: clamp(1.8rem, 4.38vw, 4.26rem) !important;
 }
 @media (max-width: 560px) {
   html body.ftab-refonte .rc-hero h1 {
-    font-size: clamp(2.0625rem, 10.125vw, 3rem) !important;
+    font-size: clamp(1.65rem, 8.1vw, 2.4rem) !important;
   }
+}
+
+/* Le CTA principal est « Soutenir la Fondation », en orange plein. Le vert
+   foncé garde un contraste de 4.83:1 sur l’ocre. Placer ce bloc avant les
+   états hover pour qu’ils gardent leur ombre et leur léger soulèvement. */
+html body.ftab-refonte .rc-hero .btn--ochre:not(.rc-glass) {
+  --btn-bg: var(--rc-ochre, #d8914b);
+  --btn-fg: var(--rc-green-deep, #0a3a35);
+  color: var(--rc-green-deep, #0a3a35);
+  background: var(--rc-ochre, #d8914b);
+  border-color: var(--rc-ochre, #d8914b);
+  text-shadow: none;
 }
 
 /* 3. Hover orange du héros. Le vert foncé de la maison garantit un contraste

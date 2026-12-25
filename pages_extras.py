@@ -147,8 +147,6 @@ CAPACITES = [
      "public et à des protocoles écrits.", "heart-pulse"),
     ("Éduquer", "Un parcours qui va du daara à la certification professionnelle, avec un suivi d'insertion.",
      "book"),
-    ("Préserver", "Eau, sols, reboisement et cadre de vie, intégrés à chaque programme plutôt que traités à part.",
-     "compass"),
 ]
 
 EXPERTISES = [
@@ -239,7 +237,7 @@ def render_renouveau():
     regles = checklist(REGLES)
 
     body = page_hero("La Fondation · Le renouveau",
-        "Nourrir, soigner, éduquer,<br>préserver.",
+        "Nourrir, soigner, éduquer.",
         "Deux ans pour reconstruire la gouvernance, élargir le champ d'action et rendre la Fondation "
         "lisible pour ceux qui la financent comme pour ceux qu'elle sert.",
         "home-hero-main.jpg",
@@ -249,7 +247,7 @@ def render_renouveau():
   <div class="shell">
     <div class="callout reveal" style="max-width:920px">
       <p><strong>Pourquoi cette page.</strong> La Fondation engage une étape nouvelle : le diagnostic a été
-        conduit, l'expérience acquise a été mise en mots, et l'action est réorganisée autour de quatre verbes.
+        conduit, l'expérience acquise a été mise en mots, et l'action est réorganisée autour de trois verbes.
         Ce qui suit décrit les choix, les méthodes et les étapes — sans chiffre, sans montant : les données
         détaillées relèvent des documents de gouvernance.</p>
     </div>
@@ -305,7 +303,7 @@ def render_renouveau():
 <section class="section" id="approches">
   <div class="shell">
     %(head_cap)s
-    <div class="grid grid--4 cards">%(capacites)s</div>
+    <div class="grid grid--3 cards">%(capacites)s</div>
     <div class="split split--top" style="margin-top:clamp(36px,5vw,64px)">
       <div class="split__body reveal">
         <h3>Quatre expertises qui traversent chaque programme</h3>
@@ -352,8 +350,8 @@ def render_renouveau():
                                 "Les politiques publiques ouvrent des portes que la Fondation peut franchir en partenaire utile, "
                                 "sans changer de mission."),
         "senegal": senegal,
-        "head_cap": section_head("Nouvelles approches", "Quatre verbes, une chaîne.",
-                                 "Nourrir, soigner, éduquer, préserver&nbsp;: la mission de la Fondation se traduit par des "
+        "head_cap": section_head("Nouvelles approches", "Trois verbes, une chaîne.",
+                                 "Nourrir, soigner et éduquer&nbsp;: la mission de la Fondation se traduit par des "
                                  "programmes qui se renforcent les uns les autres."),
         "capacites": capacites,
         "expertises": expertises,
@@ -479,7 +477,7 @@ def video_block():
       <div class="video-block__side reveal">
         <h3>La Fondation, en quelques mots.</h3>
         <p>Son histoire, sa mission et sa promesse&nbsp;: un siècle d'accueil et de formation des enfants,
-          aujourd'hui conjugué avec l'ambition de nourrir, soigner, éduquer et préserver.</p>
+          aujourd'hui conjugué avec l'ambition de nourrir, soigner et éduquer.</p>
         <ul>
           <li>%(check)s Une institution sénégalaise reconnue d'utilité publique</li>
           <li>%(check)s Un ancrage familial et communautaire à Mbour</li>

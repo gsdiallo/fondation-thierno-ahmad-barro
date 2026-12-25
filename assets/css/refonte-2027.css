@@ -210,7 +210,7 @@ body.ftab-refonte .rc-wrap { width: 100%; }
 .rc-hero {
   position: relative;
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   min-height: 100vh;
   min-height: max(100svh, 42vw);
   min-height: max(100dvh, 42vw);
