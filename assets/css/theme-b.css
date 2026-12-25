@@ -1040,3 +1040,10 @@ html body.tb .hero--full .hero__spot{
   background:radial-gradient(closest-side, rgba(255,250,233,.42) 0%, rgba(255,247,224,.28) 40%, rgba(255,245,220,.12) 66%, rgba(255,245,220,0) 100%);
   filter:blur(4px);
 }
+
+/* ===== le bloc texte revient SUR la photo de l'enfant (cote gauche) ===== */
+html body.tb .hero.hero--full .hero__col--copy{margin-left:-14vw !important}
+html body.tb .hero.hero--full .hero__col--copy h1{text-shadow:0 2px 18px rgba(4,22,28,.55)}
+html body.tb .hero.hero--full .hero__col--copy .hero__lede,
+html body.tb .hero.hero--full .hero__col--copy .hero__motto,
+html body.tb .hero.hero--full .hero__col--copy .hero__facts{text-shadow:0 1px 10px rgba(4,22,28,.55)}
