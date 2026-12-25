@@ -200,6 +200,27 @@ body.ftab-refonte .rcm-head {
 .rcm-nav__item.is-current > .rcm-nav__link,
 .rcm-nav__item.is-section > .rcm-nav__link { color: var(--rcm-ochre-dark); font-weight: 700; }
 .rcm-nav__expander { display: none; }
+/* Repère visuel des sous-menus : une flèche fine après le libellé, sur desktop.
+   Elle est décorative (pseudo-élément, invisible des lecteurs d’écran) ;
+   le bouton expander existant reste l’affordance accessible du volet mobile. */
+@media (min-width: 992px) {
+  .rcm-nav__item--has-panel > .rcm-nav__link::after {
+    content: "";
+    display: inline-block;
+    flex: 0 0 auto;
+    width: .66em;
+    height: .66em;
+    margin-left: .34em;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v15M5.5 12.5 12 19l6.5-6.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v15M5.5 12.5 12 19l6.5-6.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    transform-origin: 50% 50%;
+    transition: transform .2s var(--rcm-ease);
+  }
+  .rcm-nav__item--has-panel:hover > .rcm-nav__link::after,
+  .rcm-nav__item--has-panel:focus-within > .rcm-nav__link::after,
+  .rcm-nav__item--has-panel.is-open > .rcm-nav__link::after { transform: rotate(180deg); }
+}
 .rcm-mtop, .rcm-mutils, .rcm-mfoot { display: none; }
 
 /* ---------------------------------------------------------------- méga-panneau */
@@ -629,7 +650,7 @@ body.ftab-refonte .rcm-head {
 body.rcm-menu-open { overflow: hidden !important; touch-action: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .rcm-panel, .rcm-nav, .rcm-nav__expander svg, .rcm-panel__inner, .rcm-col, .rcm-cta, .rcm-close, .rcm-burger { transition: none !important; }
+  .rcm-panel, .rcm-nav, .rcm-nav__expander svg, .rcm-nav__link::after, .rcm-panel__inner, .rcm-col, .rcm-cta, .rcm-close, .rcm-burger { transition: none !important; }
   .rcm-panel { transition: opacity .01s linear !important; }
 }
 @media print {
