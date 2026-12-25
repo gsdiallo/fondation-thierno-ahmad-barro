@@ -1,0 +1,56 @@
+/* ==========================================================================
+   Fondation Thierno Ahmad Barro — Langues 2027
+   Ajustements de lecture pour les versions anglaise et arabe (RTL).
+   Les textes et la mise en page restent ceux des feuilles principales.
+   ========================================================================== */
+
+/* L’arabe est une écriture liée : jamais d’interlettrage négatif. */
+html[dir="rtl"] body.ftab-refonte *,
+html[dir="rtl"] .rcm-head * { letter-spacing: 0 !important; }
+html[dir="rtl"] body.ftab-refonte { font-family: "Inter", "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif; }
+html[dir="rtl"] body.ftab-refonte h1,
+html[dir="rtl"] body.ftab-refonte h2,
+html[dir="rtl"] body.ftab-refonte h3,
+html[dir="rtl"] body.ftab-refonte .btn,
+html[dir="rtl"] body.ftab-refonte .eyebrow { font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif; }
+html[dir="rtl"] body.ftab-refonte h1 { line-height: 1.14; }
+html[dir="rtl"] body.ftab-refonte h2 { line-height: 1.2; }
+html[dir="rtl"] body.ftab-refonte h3 { line-height: 1.3; }
+html[dir="rtl"] body.ftab-refonte .eyebrow,
+html[dir="rtl"] body.ftab-refonte .rcm-util__follow,
+html[dir="rtl"] .rcm-col__group,
+html[dir="rtl"] .rcm-panel__eyebrow { letter-spacing: 0 !important; }
+
+/* Alignements explicites de la navigation. */
+html[dir="rtl"] .rcm-head,
+html[dir="rtl"] .rcm-panel { text-align: right; }
+html[dir="rtl"] .rcm-panel__inner > .rcm-cols { margin-left: 0; margin-right: clamp(24px, 12.4vw, 178px); width: calc(100% - clamp(48px, 24.7vw, 356px)); }
+
+/* Filet de colonne à droite, comme le sens de lecture. */
+@media (min-width: 992px) {
+  html[dir="rtl"] .rcm-col { border-left: 0 !important; border-right: 4px solid transparent; padding: 0 34px 8px 24px; }
+  html[dir="rtl"] .rcm-col:hover,
+  html[dir="rtl"] .rcm-col:focus-within { border-right-color: var(--rcm-ochre, #d8914b); }
+}
+
+/* Le dégradé du héros accompagnait le texte à gauche : on le retourne. */
+html[dir="rtl"] body.ftab-refonte .rc-hero::before { transform: scaleX(-1); }
+html[dir="rtl"] body.ftab-refonte .rc-hero__inner { direction: rtl; }
+html[dir="rtl"] body.ftab-refonte .rc-hero__bg { object-position: 44% 20%; }
+
+/* Les listes à puces et les filets verticaux suivent le texte. */
+html[dir="rtl"] body.ftab-refonte blockquote { border-left: 0; border-right: 4px solid var(--rc-ochre, #d8914b); padding-left: 0; padding-right: 24px; }
+html[dir="rtl"] body.ftab-refonte .a11y-note { border-left: 0; border-right: 4px solid #d8914b; }
+html[dir="rtl"] .a11y-page__toc { border-right: 0; }
+html[dir="rtl"] .a11y-dialog__close { right: auto; left: 16px; }
+html[dir="rtl"] .a11y-dialog__eyebrow { margin-right: 0; margin-left: 58px; }
+html[dir="rtl"] .a11y-switch span { left: auto; right: 3px; }
+html[dir="rtl"] .a11y-switch[aria-checked="true"] span { transform: translateX(-26px); }
+
+/* Les icônes directionnelles restent compréhensibles en arabe. */
+html[dir="rtl"] body.ftab-refonte .icon-arrow,
+html[dir="rtl"] body.ftab-refonte .rc-link .icon { transform: scaleX(-1); }
+
+/* Messages et formulaires : le curseur et les champs suivent le RTL. */
+html[dir="rtl"] input, html[dir="rtl"] textarea, html[dir="rtl"] select { direction: rtl; text-align: right; }
+html[dir="rtl"] input[type="email"], html[dir="rtl"] input[type="tel"] { direction: ltr; text-align: right; }

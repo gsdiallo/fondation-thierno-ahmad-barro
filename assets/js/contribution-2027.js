@@ -4,6 +4,53 @@
 (function () {
   'use strict';
 
+  var LANG = (document.documentElement.lang || 'fr').toLowerCase().slice(0, 2);
+  var TXT = {
+  "fr": {
+    "ready": "Votre message est prêt dans votre messagerie. Si elle ne s’ouvre pas, utilisez le lien ci-dessous pour nous l’envoyer.",
+    "fallback": "Ouvrir le courriel prérempli",
+    "errorAmount": "Saisissez un montant en FCFA : un nombre entier supérieur à zéro.",
+    "errorEmail": "Saisissez une adresse e-mail valide, par exemple prenom.nom@exemple.sn.",
+    "subjectPrefix": "Demande de don — ",
+    "greeting": "Bonjour,",
+    "intro": "Je souhaite soutenir la Fondation Thierno Ahmad Barro.",
+    "amountLabel": "Montant du don : ",
+    "allocationLabel": "Affectation souhaitée : ",
+    "emailLabel": "Mon adresse e-mail : ",
+    "question": "Le paiement en ligne n’est pas encore actif : pouvez-vous m’indiquer les modalités officielles pour effectuer ce don ?",
+    "thanks": "Merci."
+  },
+  "en": {
+    "ready": "Your message is ready in your email app. If it does not open, use the link below to send it to us.",
+    "fallback": "Open the pre-filled email",
+    "errorAmount": "Enter an amount in FCFA: a whole number greater than zero.",
+    "errorEmail": "Enter a valid email address, for example firstname.lastname@example.com.",
+    "subjectPrefix": "Donation request — ",
+    "greeting": "Hello,",
+    "intro": "I would like to support the Fondation Thierno Ahmad Barro.",
+    "amountLabel": "Donation amount: ",
+    "allocationLabel": "Intended allocation: ",
+    "emailLabel": "My email address: ",
+    "question": "Online payment is not yet active: could you tell me the official ways to make this donation?",
+    "thanks": "Thank you."
+  },
+  "ar": {
+    "ready": "رسالتك جاهزة في تطبيق البريد الإلكتروني. إذا لم يفتح، استخدم الرابط أدناه لإرسالها إلينا.",
+    "fallback": "فتح البريد الإلكتروني المُعبأ مسبقًا",
+    "errorAmount": "أدخل مبلغًا بعملة الفرنك الأفريقي (FCFA): عدد صحيح أكبر من صفر.",
+    "errorEmail": "أدخل بريدًا إلكترونيًا صالحًا، مثل firstname.lastname@example.com.",
+    "subjectPrefix": "طلب تبرع — ",
+    "greeting": "مرحبًا،",
+    "intro": "أود دعم مؤسسة تيرنو أحمد بارو.",
+    "amountLabel": "مبلغ التبرع: ",
+    "allocationLabel": "التخصيص المطلوب: ",
+    "emailLabel": "بريدي الإلكتروني: ",
+    "question": "الدفع عبر الإنترنت غير مفعّل بعد: هل يمكنكم إطلاعي على الطرق الرسمية لإتمام هذا التبرع؟",
+    "thanks": "شكرًا."
+  }
+};
+  TXT = TXT[LANG] || TXT.fr;
+
   var form = document.querySelector('[data-don-form]');
   if (!form) return;
 
@@ -55,10 +102,10 @@
   function showReady(mailto) {
     status.textContent = '';
     var text = document.createElement('p');
-    text.textContent = 'Votre message est prêt dans votre messagerie. Si elle ne s’ouvre pas, utilisez le lien ci-dessous pour nous l’envoyer.';
+    text.textContent = TXT.ready;
     var link = document.createElement('a');
     link.href = mailto;
-    link.textContent = 'Ouvrir le courriel prérempli';
+    link.textContent = TXT.fallback;
     link.setAttribute('data-don-fallback', '');
     status.appendChild(text);
     status.appendChild(link);
@@ -93,30 +140,30 @@
     var raw = amount.value.trim();
     var n = Number(raw);
     if (!raw || !isFinite(n) || n <= 0 || n % 1 !== 0) {
-      fail('Saisissez un montant en FCFA : un nombre entier supérieur à zéro.', amount);
+      fail(TXT.errorAmount, amount);
       return;
     }
 
     if (!validEmail(email.value)) {
-      fail('Saisissez une adresse e-mail valide, par exemple prenom.nom@exemple.sn.', email);
+      fail(TXT.errorEmail, email);
       return;
     }
 
     var affectation = allocation.options[allocation.selectedIndex] ? allocation.options[allocation.selectedIndex].text : allocation.value;
     var montantTexte = formatAmount(n) + ' FCFA';
-    var subject = 'Demande de don — ' + montantTexte + ' — ' + affectation;
+    var subject = TXT.subjectPrefix + montantTexte + ' — ' + affectation;
     var lines = [
-      'Bonjour,',
+      TXT.greeting,
       '',
-      'Je souhaite soutenir la Fondation Thierno Ahmad Barro.',
+      TXT.intro,
       '',
-      'Montant du don : ' + montantTexte,
-      'Affectation souhaitée : ' + affectation,
-      'Mon adresse e-mail : ' + email.value.trim(),
+      TXT.amountLabel + montantTexte,
+      TXT.allocationLabel + affectation,
+      TXT.emailLabel + email.value.trim(),
       '',
-      'Le paiement en ligne n’est pas encore actif : pouvez-vous m’indiquer les modalités officielles pour effectuer ce don ?',
+      TXT.question,
       '',
-      'Merci.'
+      TXT.thanks
     ];
     var mailto = 'mailto:' + CONTACT + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\r\n'));
 

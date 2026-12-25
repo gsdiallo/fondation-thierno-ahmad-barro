@@ -8,6 +8,13 @@
 (function () {
   "use strict";
 
+  var rcLang = (document.documentElement.lang || "fr").toLowerCase().slice(0, 2);
+  var rcLabels = rcLang === "en"
+    ? { open: "Open menu", close: "Close menu" }
+    : rcLang === "ar"
+      ? { open: "فتح القائمة", close: "إغلاق القائمة" }
+      : { open: "Ouvrir le menu", close: "Fermer le menu" };
+
   var head = document.querySelector(".rcm-head");
   if (!head) return;
 
@@ -112,7 +119,7 @@
 
     if (burger) {
       burger.setAttribute("aria-expanded", "true");
-      burger.setAttribute("aria-label", "Fermer le menu");
+      burger.setAttribute("aria-label", rcLabels.close);
     }
 
     window.requestAnimationFrame(function () {
@@ -127,7 +134,7 @@
     body.classList.remove("rcm-menu-open");
     if (burger) {
       burger.setAttribute("aria-expanded", "false");
-      burger.setAttribute("aria-label", "Ouvrir le menu");
+      burger.setAttribute("aria-label", rcLabels.open);
     }
 
     closeAll();

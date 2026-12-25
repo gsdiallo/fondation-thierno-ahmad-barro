@@ -4,6 +4,16 @@
 (function () {
   "use strict";
 
+  var mainLang = (document.documentElement.lang || "fr").toLowerCase().slice(0, 2);
+  var mainText = {
+    fr: { note: "Merci. Votre logiciel de messagerie va s'ouvrir avec le message prêt à être envoyé. Si rien ne s'ouvre, écrivez-nous à contact@fondationthiernobarro.org.", subject: "Contact site — ", request: "Demande" },
+    en: { note: "Thank you. Your email program will open with the message ready to send. If nothing opens, write to us at contact@fondationthiernobarro.org.", subject: "Website enquiry — ", request: "Request" },
+    ar: { note: "شكرًا. سيفتح برنامج البريد الإلكتروني لديك برسالة جاهزة للإرسال. إذا لم يفتح أي شيء، راسلنا على contact@fondationthiernobarro.org.", subject: "استفسار عبر الموقع — ", request: "طلب" }
+  }[mainLang] || null;
+  if (!mainText) {
+    mainText = { note: "Merci. Votre logiciel de messagerie va s'ouvrir avec le message prêt à être envoyé. Si rien ne s'ouvre, écrivez-nous à contact@fondationthiernobarro.org.", subject: "Contact site — ", request: "Demande" };
+  }
+
   var body = document.body;
   var header = document.querySelector("[data-header]");
   var items = Array.prototype.slice.call(document.querySelectorAll(".nav__item.has-panel"));
@@ -198,8 +208,7 @@
       var note = form.querySelector("[data-form-note]");
       if (note) {
         note.hidden = false;
-        note.textContent = "Merci. Votre logiciel de messagerie va s'ouvrir avec le message prêt à être envoyé. "
-          + "Si rien ne s'ouvre, écrivez-nous à contact@fondationthiernobarro.org.";
+        note.textContent = mainText.note;
       }
       if (event.defaultPrevented) return;
       try {
@@ -208,7 +217,7 @@
         data.forEach(function (value, key) {
           lines.push(key + ": " + value);
         });
-        var subject = "Contact site — " + (data.get("objet") || "Demande");
+        var subject = mainText.subject + (data.get("objet") || mainText.request);
         var mailto = "mailto:contact@fondationthiernobarro.org?subject="
           + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
         event.preventDefault();
