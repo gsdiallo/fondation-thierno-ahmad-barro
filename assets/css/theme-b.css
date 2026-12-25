@@ -1043,6 +1043,29 @@ html body.tb .hero.hero--full .hero__col--copy .hero__facts{justify-content:cent
 html body.tb .hero.hero--full .hero__col--copy .hero__motto,
 html body.tb .hero.hero--full .hero__col--copy .hero__lede{margin-left:auto !important;margin-right:auto !important}
 
+/* ===== HERO accueil : voile plus leger, spot plus large et plus lumineux, hauteur augmentee, contenu centre ===== */
+html body.tb .hero.hero--full{
+  min-height:min(760px, calc(100vh - 60px)) !important;
+  padding:clamp(60px,9vh,120px) 0 clamp(70px,10vh,140px) !important;
+}
+html body.tb .hero.hero--full::before{
+  background:linear-gradient(90deg,rgba(8,36,42,.66) 0%,rgba(8,36,42,.48) 26%,rgba(8,36,42,.28) 54%,rgba(8,36,42,.22) 76%,rgba(8,36,42,.34) 100%) !important;
+}
+html body.tb .hero--full .hero__bg{filter:saturate(.92) brightness(1.06) !important}
+html body.tb .hero--full .hero__spot{
+  left:0;top:-6%;width:62%;height:112%;
+  background:radial-gradient(closest-side, rgba(255,250,232,.34) 0%, rgba(255,247,224,.22) 40%, rgba(255,245,220,.10) 66%, rgba(255,245,220,0) 100%);
+  filter:blur(3px);
+}
+html body.tb .hero.hero--full .hero__grid{align-items:center !important}
+html body.tb .hero.hero--full .hero__col--copy,
+html body.tb .hero.hero--full .hero__col--film{align-self:center !important;margin-left:auto !important;margin-right:auto !important;display:flex !important;flex-direction:column !important;justify-content:center !important}
+html body.tb .hero.hero--full .hero__col--copy{text-align:center !important}
+html body.tb .hero.hero--full .hero__col--copy .hero__actions,
+html body.tb .hero.hero--full .hero__col--copy .hero__facts{justify-content:center !important}
+html body.tb .hero.hero--full .hero__col--copy .hero__motto,
+html body.tb .hero.hero--full .hero__col--copy .hero__lede{margin-left:auto !important;margin-right:auto !important}
+
 /* ===== BANDEAU sur photo : fond cuivre tres clair ===== */
 html body.tb > .site-header,html body.tb .site-header{background:#f6e6d2 !important;border-bottom-color:rgba(120,70,20,.16) !important}
 html body.tb .topbar{background:#efd9bf !important;color:#5d3a12 !important}
@@ -1100,15 +1123,30 @@ html body.tb .section:has(> .shell > .stats) .src{color:#7a7f88 !important;margi
 html body.tb .hero.hero--full div.hero__col--copy h1{max-width:none !important}
 html body.tb .hero.hero--full .hero__col--copy{max-width:640px}
 
-/* ===== FORCE bandeau cuivre tres clair (toutes specificites) ===== */
+
+/* ===== BANDEAU : retour du vert d'origine, petits accents cuivre clair ===== */
 html body.tb > .site-header,
 html body.tb .site-header,
-html body.tb .site-header .header__inner{
-  background:#f6e6d2 !important;
-}
-html body.tb > .site-header .header__inner .nav__list,
-html body.tb > .site-header .header__inner .nav__item{background:transparent !important}
-html body.tb .topbar{background:#efd9bf !important}
+html body.tb .site-header .header__inner{background:#1c6a63 !important;border-bottom-color:rgba(246,230,210,.22) !important}
+html body.tb .topbar{background:#1a615b !important;color:#f3e3cf !important}
+html body.tb .topbar a{color:#f3e3cf !important}
+html body.tb .site-header .nav__link{color:#ffffff !important}
+html body.tb .site-header .nav__link:hover{color:#f0dcc0 !important}
+html body.tb .site-header .menu-toggle{color:#fff !important;border-color:rgba(255,255,255,.4) !important}
+html body.tb .site-header .lang-switch,html body.tb .site-header .lang-switch a{color:#fff !important;border-color:rgba(255,255,255,.35) !important}
+html body.tb .site-header .lang-switch [aria-pressed="true"]{background:#f0dcc0 !important;color:#143d43 !important}
+html body.tb > .site-header .header__inner .brand > img.brand__lock{background:transparent !important;border-radius:0 !important}
 
-/* bandeau cuivre clair : logo officiel (texte blanc) -> inhérent au PNG ; on garde le voile discret d'origine */
-html body.tb > .site-header .header__inner .brand > img.brand__lock{background:rgba(60,42,20,.06) !important;border-radius:10px !important}
+/* nav : texte blanc sur le vert */
+html body.tb > .site-header .header__inner .nav__list .nav__link,
+html body.tb > .site-header .nav__list .nav__link,
+html body.tb .site-header .nav__list .nav__item > .nav__link{color:#ffffff !important}
+html body.tb > .site-header .nav__list .nav__link:hover{color:#f0dcc0 !important}
+html body.tb .site-header .header__search,html body.tb .site-header .header__search input,
+html body.tb .site-header input[type="search"]{color:#ffffff !important}
+html body.tb .site-header .header__search{border-color:rgba(255,255,255,.35) !important;background:rgba(255,255,255,.10) !important}
+html body.tb .site-header .header__search input::placeholder{color:rgba(255,255,255,.9) !important}
+html body.tb .site-header .header__search svg,html body.tb .site-header .header__search .icon{color:#fff !important;fill:none !important;stroke:#fff !important}
+
+html body.tb .site-header .header__inner .nav__list .nav__link,html body.tb .site-header .header__inner .site-nav .nav__link{color:#ffffff !important}
+html body.tb .site-header .header__inner .lang-switch a{color:#fff !important}
