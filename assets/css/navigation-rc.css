@@ -727,3 +727,108 @@ html body.ftab-refonte .rc-hero a.btn.rc-glass .icon { width: 18px; height: 18px
   html body.ftab-refonte .rc-hero a.btn.rc-glass { transition: none !important; }
   html body.ftab-refonte .rc-hero a.btn.rc-glass::after { animation: none !important; opacity: 0 !important; }
 }
+
+/* ==========================================================================
+   Réglages du 25 décembre 2026
+   1. En-tête en verre posé sur l’image des héros (pages sans héros : opaque).
+   2. Titre principal de l’accueil réduit de 25 %.
+   3. Tous les boutons du héros passent à l’orange au survol et au focus clavier.
+   ========================================================================== */
+
+/* 1. Le header reste collant, mais l’image commence sous le bandeau utilitaire.
+   La marge négative compense la hauteur réelle publiée par navigation-rc.js. */
+html body.rcm-over-hero .rcm-head {
+  margin-bottom: calc(-1 * var(--header-h, 130px));
+}
+html body.rcm-over-hero .rcm-head .rcm-bar {
+  /* Le fond et le flou sont portés par ::before, PAS par .rcm-bar :
+     un backdrop-filter sur un ancêtre ferait de .rcm-bar le bloc conteneur
+     du volet mobile position:fixed et l’enfermerait dans la hauteur de la barre. */
+  background: transparent;
+  border-bottom-color: rgba(255, 255, 255, .44);
+  transition: border-color .25s ease;
+}
+html body.rcm-over-hero .rcm-head .rcm-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: rgba(255, 255, 255, .82);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  backdrop-filter: blur(16px) saturate(135%);
+  box-shadow: 0 10px 30px rgba(26, 76, 89, .12);
+  transition: background .25s ease, box-shadow .25s ease;
+}
+html body.rcm-over-hero .rcm-head.is-scrolled .rcm-bar {
+  background: transparent;
+  border-bottom-color: rgba(226, 228, 221, .92);
+}
+html body.rcm-over-hero .rcm-head.is-scrolled .rcm-bar::before {
+  background: rgba(255, 255, 255, .96);
+  box-shadow: 0 8px 24px rgba(26, 76, 89, .10);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html body.rcm-over-hero .rcm-head .rcm-bar::before { background: rgba(255, 255, 255, .95); }
+}
+
+/* Sous le header en surimpression, le contenu du héros ne doit jamais passer
+   dessous : on garde l’air au-dessus du titre en plus de la hauteur du header. */
+html body.rcm-over-hero main > .rc-hero,
+html body.rcm-over-hero main > .page-hero,
+html body.rcm-over-hero main > .rm-hero {
+  padding-top: calc(var(--header-h, 130px) + clamp(24px, 4vw, 56px)) !important;
+}
+@media (max-width: 991.98px) {
+  html body.rcm-over-hero .rcm-head { margin-bottom: calc(-1 * var(--header-h, 104px)); }
+  html body.rcm-over-hero main > .rc-hero,
+  html body.rcm-over-hero main > .page-hero,
+  html body.rcm-over-hero main > .rm-hero {
+    padding-top: calc(var(--header-h, 104px) + clamp(24px, 4vw, 56px)) !important;
+  }
+}
+
+/* 2. Le h1 du héros d’accueil perd exactement un quart de sa taille, à tous les
+   paliers : 3rem→2.25rem, 7.3vw→5.475vw, 7.1rem→5.325rem. */
+html body.ftab-refonte .rc-hero h1 {
+  font-size: clamp(2.25rem, 5.475vw, 5.325rem) !important;
+}
+@media (max-width: 560px) {
+  html body.ftab-refonte .rc-hero h1 {
+    font-size: clamp(2.0625rem, 10.125vw, 3rem) !important;
+  }
+}
+
+/* 3. Hover orange du héros. Le vert foncé de la maison garantit un contraste
+   de 4.83:1 sur #d8914b, y compris pour le libellé à 15,68 px en gras. */
+html body.ftab-refonte .rc-hero .btn:hover,
+html body.ftab-refonte .rc-hero .btn:focus-visible {
+  --btn-bg: var(--rc-ochre, #d8914b) !important;
+  --btn-fg: var(--rc-green-deep, #0a3a35) !important;
+  color: var(--rc-green-deep, #0a3a35) !important;
+  background: var(--rc-ochre, #d8914b) !important;
+  border-color: var(--rc-ochre, #d8914b) !important;
+  box-shadow: 0 12px 28px rgba(26, 76, 89, .26) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Le CTA « verre » garde ses reflets au survol, mais son fond devient l’orange
+   de la maison, comme les deux autres boutons. Même spécificité que le bloc
+   liquid glass ci-dessus, placé après lui pour gagner le !important. */
+html body.ftab-refonte .rc-hero a.btn.rc-glass:hover,
+html body.ftab-refonte .rc-hero a.btn.rc-glass:focus-visible {
+  --btn-bg: var(--rc-ochre, #d8914b) !important;
+  --btn-fg: var(--rc-green-deep, #0a3a35) !important;
+  color: var(--rc-green-deep, #0a3a35) !important;
+  background: var(--rc-ochre, #d8914b) !important;
+  border-color: var(--rc-ochre, #d8914b) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .42), 0 14px 32px rgba(26, 76, 89, .28) !important;
+  text-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  transform: translateY(-2px) !important;
+}
+html body.ftab-refonte .rc-hero a.btn.rc-glass:active {
+  --btn-bg: var(--rc-ochre, #d8914b) !important;
+  --btn-fg: var(--rc-green-deep, #0a3a35) !important;
+}

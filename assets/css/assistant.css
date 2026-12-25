@@ -832,3 +832,33 @@ html.gh-capsule .gh-launcher.is-dragging {
   html.gh-capsule .gh-cap-nom { font-size: 12.5px !important; }
 }
 
+/* ===== Capsule repliée : +15 % (25 décembre 2026) =====
+   Agrandit uniquement la capsule au repos et la pastille is-scrolled.
+   Le panneau ouvert, la bulle et le geste de glisser ne changent pas. */
+html.gh-capsule .gh-launcher {
+  gap: 9.2px !important;
+  padding: 3.45px 16.1px 3.45px 3.45px !important;
+}
+html.gh-capsule .gh-launcher .gh-avatar { width: 49px !important; height: 49px !important; }
+html.gh-capsule .gh-cap-kicker { font-size: 7.5px !important; }
+html.gh-capsule .gh-cap-nom { font-size: 15.6px !important; }
+html.gh-capsule .gh-cap-fleche { width: 31px !important; height: 31px !important; }
+html.gh-capsule .gh-cap-fleche svg { width: 15px !important; height: 15px !important; }
+html.gh-capsule .gh-launcher.is-scrolled { width: 43px !important; height: 43px !important; padding: 2px !important; }
+html.gh-capsule .gh-launcher.is-scrolled .gh-avatar { width: 36px !important; height: 36px !important; }
+
+@media (max-width: 720px) {
+  html.gh-capsule .gh-launcher { gap: 8px !important; padding: 3.5px 15px 3.5px 3.5px !important; }
+  html.gh-capsule .gh-launcher .gh-avatar { width: 46px !important; height: 46px !important; }
+  html.gh-capsule .gh-cap-nom { font-size: 15.5px !important; }
+  html.gh-capsule .gh-cap-kicker { font-size: 8.6px !important; }
+  html.gh-capsule .gh-cap-fleche { width: 32px !important; height: 32px !important; }
+  html.gh-capsule .gh-cap-fleche svg { width: 15px !important; height: 15px !important; }
+  html.gh-capsule .gh-launcher.is-scrolled { width: 47px !important; height: 47px !important; padding: 2px !important; }
+  html.gh-capsule .gh-launcher.is-scrolled .gh-avatar { width: 40px !important; height: 40px !important; }
+}
+@media (max-width: 360px) {
+  html.gh-capsule .gh-launcher { gap: 7px !important; padding-right: 10px !important; }
+  html.gh-capsule .gh-cap-kicker { font-size: 8px !important; }
+  html.gh-capsule .gh-cap-nom { font-size: 14.4px !important; }
+}
