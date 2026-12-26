@@ -186,7 +186,7 @@ body.ftab-refonte .rcm-head {
   padding: 28px 0;
   color: #111111;
   font-family: var(--font-display, "Montserrat", "Segoe UI", Arial, sans-serif);
-  font-size: clamp(16px, 1.35vw, 20px);
+  font-size: clamp(14.5px, 1.18vw, 17px);
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -.012em;
@@ -279,9 +279,9 @@ body.ftab-refonte .rcm-head {
   padding: 0;
   color: #111111;
   font-family: var(--font-display, "Montserrat", "Segoe UI", Arial, sans-serif);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
-  line-height: 24px;
+  line-height: 22px;
   letter-spacing: -.012em;
   text-decoration: none;
   transition: color .18s ease;
@@ -311,7 +311,7 @@ body.ftab-refonte .rcm-head {
   padding: 0;
   color: #1a4c59;
   font-family: var(--font-sans, "Inter", "Segoe UI", Arial, sans-serif);
-  font-size: 15.5px;
+  font-size: 14.5px;
   font-weight: 400;
   line-height: 1.45;
 }
@@ -330,7 +330,7 @@ body.ftab-refonte .rcm-head {
   padding: 0 0 10px;
   color: #1a1a1a;
   font-family: var(--font-sans, "Inter", "Segoe UI", Arial, sans-serif);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 400;
   line-height: 20px;
   text-decoration: none;
@@ -360,7 +360,7 @@ body.ftab-refonte .rcm-head {
   background: var(--rcm-ochre);
   color: #1a4c59 !important;
   font-family: var(--font-display, "Montserrat", "Segoe UI", Arial, sans-serif);
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: .005em;
@@ -376,7 +376,7 @@ body.ftab-refonte .rcm-head {
 @media (max-width: 1120px) and (min-width: 992px) {
   .rcm-nav { margin-left: 14px; }
   .rcm-nav__item { padding-inline: 6px; }
-  .rcm-nav__link { font-size: 15.5px; padding-block: 25px; }
+  .rcm-nav__link { font-size: 14.5px; padding-block: 25px; }
   .rcm-brand img { height: 58px; }
   .rcm-cta { padding: 10px 14px; font-size: 13.5px; }
   .rcm-util__contact { gap: 16px; }
@@ -405,7 +405,7 @@ body.ftab-refonte .rcm-head {
   .rcm-bar__inner { min-height: 72px; padding-inline: 16px; align-items: center; }
   .rcm-brand img { height: 50px; }
   .rcm-actions { gap: 6px; margin-left: 8px; }
-  .rcm-cta { padding: 11px 18px; font-size: 14px; }
+  .rcm-cta { padding: 11px 18px; font-size: 13px; }
   .rcm-burger {
     display: inline-flex;
     align-items: center;
@@ -536,7 +536,7 @@ body.ftab-refonte .rcm-head {
     padding: 14px 58px 14px 0;
     color: #111111;
     font-family: var(--font-sans, "Inter", "Segoe UI", Arial, sans-serif);
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 400;
     line-height: 24px;
     letter-spacing: -.012em;
@@ -585,10 +585,10 @@ body.ftab-refonte .rcm-head {
   .rcm-cols { display: block; padding-bottom: 8px; }
   .rcm-col { min-height: 0; padding: 0 0 14px 18px; border-left-width: 2px; }
   .rcm-col:first-child { padding-top: 2px; }
-  .rcm-col__head { margin-bottom: 7px; font-size: 17px; line-height: 22px; }
+  .rcm-col__head { margin-bottom: 7px; font-size: 16px; line-height: 22px; }
   .rcm-col__icon { width: 28px; height: 28px; margin-top: -3px; padding: 5px; border-radius: 7px; }
-  .rcm-col__desc { font-size: 15px; line-height: 1.45; padding-right: 10px; }
-  .rcm-col__links a { display: inline-block; padding: 7px 0; font-size: 16px; line-height: 20px; }
+  .rcm-col__desc { font-size: 14px; line-height: 1.45; padding-right: 10px; }
+  .rcm-col__links a { display: inline-block; padding: 7px 0; font-size: 15px; line-height: 20px; }
   .rcm-col__links li:last-child a { padding-bottom: 8px; }
 
   .rcm-mfoot {
@@ -609,7 +609,7 @@ body.ftab-refonte .rcm-head {
     background: var(--rcm-ochre);
     color: #1a4c59 !important;
     font-family: var(--font-display, "Montserrat", "Segoe UI", Arial, sans-serif);
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
     line-height: 1.25;
     text-align: center;
@@ -627,7 +627,7 @@ body.ftab-refonte .rcm-head {
   .rcm-bar__inner { min-height: 64px; padding-inline: 12px; gap: 4px; }
   .rcm-brand img { height: 44px; }
   .rcm-actions { gap: 2px; margin-left: 3px; }
-  .rcm-cta { padding: 9px 12px; font-size: 13px; }
+  .rcm-cta { padding: 9px 12px; font-size: 12.5px; }
   .rcm-burger { width: 40px; height: 40px; }
   .rcm-burger svg { width: 23px; height: 23px; }
 }
